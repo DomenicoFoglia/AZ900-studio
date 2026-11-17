@@ -1,0 +1,792 @@
+[
+  {
+    "id": "q-001",
+    "argomento": "rete",
+    "testo": "Un birrificio artigianale ha il suo negozio online su quattro VM identiche nella stessa regione. Il traffico dei clienti arriva da Internet e va diviso tra le quattro macchine, senza guardare il contenuto delle richieste.",
+    "opzioni": [
+      "Azure Load Balancer pubblico",
+      "Azure Traffic Manager",
+      "Azure Front Door",
+      "Load Balancer interno"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Nessun riferimento a HTTP o a percorsi, nessun riferimento al mondo: è bilanciamento di layer 4 in una regione, quindi Load Balancer pubblico."
+  },
+  {
+    "id": "q-002",
+    "argomento": "rete",
+    "testo": "Il portale di una scuola di musica serve gli spartiti in PDF da un gruppo di server e le lezioni registrate da un altro. La scelta dipende dal percorso dell'indirizzo richiesto.",
+    "opzioni": [
+      "Azure Load Balancer",
+      "Azure Application Gateway",
+      "Azure DNS",
+      "Application Insights"
+    ],
+    "indiceCorretto": 1,
+    "spiegazione": "Decidere in base al percorso dell'URL significa leggere la richiesta HTTP: è layer 7, quindi Application Gateway."
+  },
+  {
+    "id": "q-003",
+    "argomento": "rete",
+    "testo": "Una catena di palestre ha il portale prenotazioni replicato in Europa, Asia e Sud America. Ogni utente deve finire sull'istanza più vicina già quando il browser risolve il nome del sito.",
+    "opzioni": [
+      "Traffic Manager",
+      "Application Gateway",
+      "Load Balancer pubblico",
+      "Azure Bastion"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "La scelta avviene durante la risoluzione del nome, quindi a livello DNS: è Traffic Manager. Front Door instraderebbe il traffico HTTP vero e proprio."
+  },
+  {
+    "id": "q-004",
+    "argomento": "rete",
+    "testo": "Uno studio notarile deve collegare la propria sede alla rete virtuale in Azure. Il regolamento interno vieta che gli atti transitino sulla rete pubblica, anche se cifrati.",
+    "opzioni": [
+      "VPN Site-to-Site",
+      "ExpressRoute",
+      "VNet peering",
+      "VPN Point-to-Site"
+    ],
+    "indiceCorretto": 1,
+    "spiegazione": "Le VPN cifrano ma viaggiano comunque su Internet. Solo ExpressRoute usa una connessione privata fornita da un operatore."
+  },
+  {
+    "id": "q-005",
+    "argomento": "rete",
+    "testo": "Una cooperativa agricola deve collegare il gestionale installato in sede alle risorse in Azure. Soluzione proposta: configurare un peering tra reti virtuali. Soddisfa il requisito?",
+    "opzioni": [
+      "Sì",
+      "No"
+    ],
+    "indiceCorretto": 1,
+    "spiegazione": "No. Il peering collega reti virtuali tra loro, non arriva a una sede fisica. Servono una VPN Site-to-Site o ExpressRoute."
+  },
+  {
+    "id": "q-006",
+    "argomento": "rete",
+    "testo": "Un consulente lavora dal portatile, da casa e dagli alberghi, e deve raggiungere un'applicazione interna ospitata nella rete virtuale. È l'unica persona che deve collegarsi.",
+    "opzioni": [
+      "VPN Point-to-Site",
+      "VPN Site-to-Site",
+      "ExpressRoute",
+      "Private Endpoint"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Un singolo client che avvia la connessione dal proprio computer è il caso tipico della Point-to-Site."
+  },
+  {
+    "id": "q-007",
+    "argomento": "rete",
+    "testo": "Una ferramenta ha tre subnet in Azure. Vuole impedire che le macchine del magazzino raggiungano quelle della contabilità sulla porta del database. Qual è la scelta corretta?",
+    "opzioni": [
+      "Un network security group applicato alla subnet",
+      "Un network security group applicato alla rete virtuale",
+      "Un application security group applicato al gruppo di risorse",
+      "Azure Firewall applicato alla NIC"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Il NSG filtra il traffico e si associa a una subnet o a una NIC. Non si applica mai direttamente alla rete virtuale."
+  },
+  {
+    "id": "q-008",
+    "argomento": "rete",
+    "testo": "In un'agenzia viaggi le macchine del front-end vengono distrutte e ricreate spesso, quindi cambiano indirizzo IP. Serve una regola di sicurezza che valga per tutte le macchine di quel ruolo senza riscriverla a ogni ricreazione.",
+    "opzioni": [
+      "Application Security Group",
+      "Network Security Group basato su IP",
+      "Azure Firewall",
+      "Route table personalizzata"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Gli application security group raggruppano le macchine per ruolo: la regola segue il gruppo e non l'indirizzo, che può cambiare liberamente."
+  },
+  {
+    "id": "q-009",
+    "argomento": "rete",
+    "testo": "Una società di logistica ha carichi distribuiti su sei reti virtuali e due sottoscrizioni. Vuole un punto unico dove consentire le connessioni in uscita solo verso un elenco di nomi di dominio.",
+    "opzioni": [
+      "Un network security group per ogni subnet",
+      "Azure Firewall",
+      "Azure Front Door",
+      "Un gateway VPN condiviso"
+    ],
+    "indiceCorretto": 1,
+    "spiegazione": "Il filtro per nome di dominio e la gestione centralizzata su più reti e sottoscrizioni sono compiti di Azure Firewall. I NSG agiscono solo localmente e non ragionano per FQDN."
+  },
+  {
+    "id": "q-010",
+    "argomento": "rete",
+    "testo": "Il sito di un quotidiano locale riceve un'ondata di traffico costruita apposta per saturare la banda e far cadere il servizio. Quale protezione è pensata per questo scenario?",
+    "opzioni": [
+      "Azure DDoS Protection",
+      "Web Application Firewall",
+      "Network Security Group",
+      "Azure Key Vault"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "La saturazione della banda è un attacco volumetrico, quindi DDoS Protection. Il WAF difende invece dagli attacchi al livello applicativo."
+  },
+  {
+    "id": "q-011",
+    "argomento": "rete",
+    "testo": "Il modulo di ricerca sul portale di un comune viene preso di mira con tentativi di SQL injection. Dove si attiva la protezione adatta?",
+    "opzioni": [
+      "Web Application Firewall su Application Gateway o Front Door",
+      "Network Security Group sulla subnet",
+      "Azure DDoS Protection",
+      "Private Endpoint"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Il Web Application Firewall è pensato per gli attacchi applicativi come SQL injection e cross-site scripting, e si abilita su Application Gateway o su Front Door."
+  },
+  {
+    "id": "q-012",
+    "argomento": "calcolo",
+    "testo": "Una software house deve far girare un gestionale datato che richiede una versione precisa di Windows Server, driver particolari e accesso completo al registro di sistema.",
+    "opzioni": [
+      "Azure Virtual Machines",
+      "Azure App Service",
+      "Azure Container Instances",
+      "Azure Functions"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Quando serve il controllo totale del sistema operativo la risposta è la macchina virtuale, l'unico servizio di calcolo in modalità IaaS."
+  },
+  {
+    "id": "q-013",
+    "argomento": "calcolo",
+    "testo": "Un'associazione vuole un ambiente composto esclusivamente da servizi PaaS. Soluzione proposta: Azure App Service per il sito più una macchina virtuale per il servizio di stampa. È conforme?",
+    "opzioni": [
+      "Sì",
+      "No"
+    ],
+    "indiceCorretto": 1,
+    "spiegazione": "No. App Service è PaaS, ma la macchina virtuale è IaaS: basta un solo servizio IaaS per violare il vincolo."
+  },
+  {
+    "id": "q-014",
+    "argomento": "calcolo",
+    "testo": "Stessa associazione, stesso vincolo di soli servizi PaaS. Soluzione proposta: Azure App Service più Azure SQL Database. È conforme?",
+    "opzioni": [
+      "Sì",
+      "No"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Sì. Sia App Service sia Azure SQL Database sono servizi gestiti: Microsoft si occupa di sistema operativo, patch e infrastruttura."
+  },
+  {
+    "id": "q-015",
+    "argomento": "calcolo",
+    "testo": "Il negozio online di un vivaio deve garantire connettività ad almeno un'istanza con uno SLA del 99,95%. Soluzione proposta: una macchina virtuale inserita in un Availability Set. Soddisfa il requisito?",
+    "opzioni": [
+      "Sì",
+      "No"
+    ],
+    "indiceCorretto": 1,
+    "spiegazione": "No. Lo SLA vale solo con due o più macchine nello stesso Availability Set: con una sola istanza non esiste nessuna alternativa su cui ripiegare durante un guasto."
+  },
+  {
+    "id": "q-016",
+    "argomento": "calcolo",
+    "testo": "Un fotografo ha bisogno che a ogni caricamento di una foto parta uno script breve che ne generi l'anteprima. Non vuole mantenere nessun server e vuole pagare solo le esecuzioni effettive.",
+    "opzioni": [
+      "Azure Functions",
+      "Azure Virtual Machines",
+      "Azure App Service piano dedicato",
+      "Azure Kubernetes Service"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Esecuzione breve, innescata da un evento, pagata a consumo: è la definizione di Azure Functions."
+  },
+  {
+    "id": "q-017",
+    "argomento": "calcolo",
+    "testo": "Una startup ha diviso la piattaforma in otto microservizi containerizzati che devono scalare in modo indipendente, riavviarsi da soli in caso di errore e distribuirsi su più nodi.",
+    "opzioni": [
+      "Azure Kubernetes Service",
+      "Azure Container Instances",
+      "Azure App Service",
+      "Azure Batch"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Scalabilità per singolo servizio, auto-riparazione e distribuzione su più nodi sono compiti di un orchestratore, quindi AKS. Container Instances serve a eseguire un container singolo in fretta."
+  },
+  {
+    "id": "q-018",
+    "argomento": "calcolo",
+    "testo": "Un laboratorio di analisi vuole dare ai dipendenti una postazione Windows raggiungibile da casa e da tablet, con i dati che restano in Azure e non sul dispositivo.",
+    "opzioni": [
+      "Azure Virtual Desktop",
+      "Azure Bastion",
+      "Azure Arc",
+      "Azure Migrate"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Azure Virtual Desktop ospita i desktop in Azure e li rende raggiungibili da qualsiasi dispositivo, lasciando i dati centralizzati."
+  },
+  {
+    "id": "q-019",
+    "argomento": "storage",
+    "testo": "L'archivio di una casa editrice conserva le scansioni dei contratti firmati: vanno tenute dieci anni per obbligo, si consultano forse una volta l'anno e devono costare il meno possibile.",
+    "opzioni": [
+      "Tier Archive",
+      "Tier Hot",
+      "Tier Cool",
+      "Managed Disks Premium"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Accesso rarissimo e conservazione lunga sono il caso d'uso di Archive. In cambio il recupero richiede ore e il blob non è leggibile finché non viene riportato online."
+  },
+  {
+    "id": "q-020",
+    "argomento": "storage",
+    "testo": "Quanti giorni deve restare un blob nel tier Archive prima di poter essere eliminato senza incorrere nella penale di cancellazione anticipata?",
+    "opzioni": [
+      "30 giorni",
+      "90 giorni",
+      "180 giorni",
+      "365 giorni"
+    ],
+    "indiceCorretto": 2,
+    "spiegazione": "Archive richiede 180 giorni. Il tier Cool ne chiede 30 e il tier Cold 90."
+  },
+  {
+    "id": "q-021",
+    "argomento": "storage",
+    "testo": "È possibile impostare Archive come tier di accesso predefinito di un account di archiviazione?",
+    "opzioni": [
+      "Sì",
+      "No"
+    ],
+    "indiceCorretto": 1,
+    "spiegazione": "No. Come predefinito si possono scegliere solo Hot o Cool. Un singolo blob può comunque essere spostato in Archive manualmente o con una regola del ciclo di vita."
+  },
+  {
+    "id": "q-022",
+    "argomento": "storage",
+    "testo": "Uno studio di architettura vuole che i disegni stiano in una cartella condivisa, montabile come unità di rete sia dai computer in ufficio sia dalle macchine virtuali in Azure.",
+    "opzioni": [
+      "Azure Files",
+      "Blob Storage",
+      "Table Storage",
+      "Queue Storage"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Azure Files espone condivisioni via SMB e NFS, quindi si monta come una normale unità di rete. Il Blob Storage si raggiunge invece via HTTP e API."
+  },
+  {
+    "id": "q-023",
+    "argomento": "storage",
+    "testo": "Un servizio di consegne a domicilio opera in Europa, Asia e America. Il database deve rispondere in pochi millisecondi in tutte e tre le aree, con i dati replicati ovunque.",
+    "opzioni": [
+      "Azure Cosmos DB",
+      "Azure SQL Database",
+      "Azure Database for MySQL",
+      "Table Storage"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Distribuzione globale e latenze di pochi millisecondi sono il terreno di Cosmos DB."
+  },
+  {
+    "id": "q-024",
+    "argomento": "storage",
+    "testo": "Una clinica deve spostare in Azure un database SQL Server pieno di stored procedure e di processi pianificati, senza riscrivere l'applicazione e senza doversi occupare del sistema operativo.",
+    "opzioni": [
+      "Azure SQL Managed Instance",
+      "Azure SQL Database",
+      "SQL Server su macchina virtuale",
+      "Azure Cosmos DB"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "La Managed Instance offre la compatibilità più alta con SQL Server restando un servizio gestito. La macchina virtuale darebbe compatibilità totale ma riporterebbe in carico il sistema operativo."
+  },
+  {
+    "id": "q-025",
+    "argomento": "storage",
+    "testo": "Una casa discografica tiene il suo archivio in una sola regione. Vuole che i file restino accessibili anche se quella regione si guasta, spendendo il meno possibile.",
+    "opzioni": [
+      "GRS",
+      "ZRS",
+      "LRS",
+      "GZRS"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Serve una replica in un'altra regione, quindi LRS e ZRS sono esclusi. Tra le due opzioni geografiche la più economica è GRS: GZRS protegge di più ma costa di più."
+  },
+  {
+    "id": "q-026",
+    "argomento": "storage",
+    "testo": "Qual è la differenza tra GRS e GZRS?",
+    "opzioni": [
+      "Nella regione primaria GRS replica in un solo datacenter, GZRS su tre zone",
+      "GRS non replica fuori regione",
+      "GZRS non ha copia secondaria",
+      "Nessuna, sono sinonimi"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "In entrambi i casi esiste una copia nella regione secondaria. Cambia la primaria: LRS per GRS, tre zone di disponibilità per GZRS."
+  },
+  {
+    "id": "q-027",
+    "argomento": "governance",
+    "testo": "Il responsabile IT di una catena di supermercati vuole che nessun collaboratore possa creare risorse al di fuori delle regioni europee, nemmeno per sbaglio.",
+    "opzioni": [
+      "Azure Policy",
+      "Azure Advisor",
+      "Un blocco di risorsa",
+      "Un tag obbligatorio"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Azure Policy valuta le risorse rispetto a regole aziendali e può negare la creazione di quelle non conformi. Advisor si limita a suggerire."
+  },
+  {
+    "id": "q-028",
+    "argomento": "governance",
+    "testo": "Un gruppo editoriale ha quattro sottoscrizioni separate: redazione, stampa, sito e amministrazione. Vuole applicare a tutte le stesse regole di conformità con una sola assegnazione.",
+    "opzioni": [
+      "Gruppi di gestione",
+      "Gruppi di risorse",
+      "Tag condivisi",
+      "Azure Blueprints su ogni sottoscrizione"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "I gruppi di gestione stanno sopra le sottoscrizioni: quello che assegni lì viene ereditato da tutto ciò che contengono."
+  },
+  {
+    "id": "q-029",
+    "argomento": "governance",
+    "testo": "Dopo un errore umano costato una giornata di lavoro, un'azienda vuole rendere impossibile l'eliminazione del database di produzione, anche a chi ha permessi di amministratore.",
+    "opzioni": [
+      "Un blocco CanNotDelete sulla risorsa",
+      "Il ruolo Reader per tutti",
+      "Una policy che vieta le eliminazioni",
+      "Un backup giornaliero"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Il blocco di risorsa impedisce l'eliminazione finché non viene rimosso esplicitamente, e vale anche per il proprietario. Il backup rimedia dopo il danno, non lo previene."
+  },
+  {
+    "id": "q-030",
+    "argomento": "governance",
+    "testo": "Un'agenzia deve ricreare l'intero ambiente di collaudo in una seconda regione, identico al primo e in modo ripetibile ogni volta che serve.",
+    "opzioni": [
+      "Template ARM",
+      "Availability Set",
+      "Azure Advisor",
+      "Copia manuale dal portale"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "I template ARM descrivono l'infrastruttura in JSON dichiarativo e sono idempotenti: la stessa distribuzione produce sempre lo stesso risultato."
+  },
+  {
+    "id": "q-031",
+    "argomento": "governance",
+    "testo": "Assegnando un tag a un gruppo di risorse, le risorse contenute lo ereditano automaticamente?",
+    "opzioni": [
+      "Sì",
+      "No"
+    ],
+    "indiceCorretto": 1,
+    "spiegazione": "No. L'ereditarietà dei tag non è automatica. Si può ottenere con una policy che applica il tag del gruppo di risorse quando manca."
+  },
+  {
+    "id": "q-032",
+    "argomento": "governance",
+    "testo": "Qual è la differenza tra Azure Policy e il controllo degli accessi in base al ruolo?",
+    "opzioni": [
+      "Policy stabilisce cosa si può creare, RBAC stabilisce chi può agire",
+      "Policy riguarda solo i costi",
+      "RBAC vale solo sulle macchine virtuali",
+      "Sono due nomi dello stesso meccanismo"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Policy valuta le proprietà delle risorse, RBAC assegna permessi a persone e gruppi su un determinato ambito. Sono complementari."
+  },
+  {
+    "id": "q-033",
+    "argomento": "governance",
+    "testo": "L'ufficio acquisti di un cliente chiede le certificazioni ISO e i report di audit dei servizi Microsoft. Dove li trovi?",
+    "opzioni": [
+      "Service Trust Portal",
+      "Microsoft Defender for Cloud",
+      "Azure Policy",
+      "Azure Advisor"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Il Service Trust Portal è il sito dove Microsoft pubblica report di audit e documentazione di conformità. Non è un servizio attivo nella sottoscrizione."
+  },
+  {
+    "id": "q-034",
+    "argomento": "sicurezza",
+    "testo": "Un'azienda di trasporti vuole raccogliere i log di sicurezza da Azure, dai server in sede e dalle postazioni dei dipendenti, correlare gli allarmi e far partire risposte automatiche agli incidenti.",
+    "opzioni": [
+      "Microsoft Sentinel",
+      "Microsoft Defender for Cloud",
+      "Azure Monitor",
+      "Azure Policy"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Raccolta da più ambienti, correlazione e risposta automatica descrivono un SIEM con funzioni SOAR, cioè Sentinel. Le risposte automatiche si costruiscono con Logic Apps."
+  },
+  {
+    "id": "q-035",
+    "argomento": "sicurezza",
+    "testo": "Il responsabile sicurezza di un'assicurazione vuole un punteggio che misuri quanto l'ambiente cloud è allineato alle buone pratiche, con raccomandazioni concrete per alzarlo.",
+    "opzioni": [
+      "Microsoft Defender for Cloud",
+      "Azure Advisor",
+      "Service Trust Portal",
+      "Microsoft Purview"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Il secure score e la dashboard di conformità normativa appartengono a Defender for Cloud."
+  },
+  {
+    "id": "q-036",
+    "argomento": "sicurezza",
+    "testo": "Un'impresa ha un dominio Active Directory in sede sincronizzato con il cloud. Vuole accorgersi subito se la sincronizzazione si interrompe o rallenta.",
+    "opzioni": [
+      "Microsoft Entra Connect Health",
+      "Application Insights",
+      "Azure Service Health",
+      "Azure Monitor per le VM"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Entra Connect Health monitora proprio i componenti di identità installati in sede e manda avvisi sul loro stato."
+  },
+  {
+    "id": "q-037",
+    "argomento": "sicurezza",
+    "testo": "Un team di sviluppo deve smettere di tenere stringhe di connessione e chiavi API dentro i file di configurazione. Dove le sposta?",
+    "opzioni": [
+      "Azure Key Vault",
+      "Azure Storage in un contenitore privato",
+      "Variabili d'ambiente della macchina virtuale",
+      "Un file cifrato nel repository"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Key Vault è il deposito gestito per segreti, chiavi e certificati, con controllo degli accessi e tracciamento di chi legge cosa."
+  },
+  {
+    "id": "q-038",
+    "argomento": "sicurezza",
+    "testo": "La regola \"chi accede da una rete non aziendale deve superare una verifica aggiuntiva\" è un esempio di quale meccanismo?",
+    "opzioni": [
+      "Accesso condizionale",
+      "Controllo degli accessi in base al ruolo",
+      "Azure Policy",
+      "Blocco di risorsa"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "L'accesso condizionale valuta i segnali dell'accesso (rete, dispositivo, rischio) e applica regole del tipo se-allora."
+  },
+  {
+    "id": "q-039",
+    "argomento": "sicurezza",
+    "testo": "Nel modello di difesa in profondità, quale strato si trova più all'esterno, cioè più lontano dai dati?",
+    "opzioni": [
+      "Sicurezza fisica",
+      "Rete",
+      "Applicazione",
+      "Perimetro"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "L'ordine dall'esterno verso l'interno è: sicurezza fisica, identità e accesso, perimetro, rete, calcolo, applicazione, dati."
+  },
+  {
+    "id": "q-040",
+    "argomento": "sicurezza",
+    "testo": "Un'applicazione ospitata su una macchina virtuale deve leggere i file di un account di archiviazione senza che nessuna credenziale compaia nel codice o nella configurazione.",
+    "opzioni": [
+      "Un'identità gestita",
+      "Una chiave di accesso nel file di configurazione",
+      "Un account di servizio condiviso",
+      "Un certificato autofirmato"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "L'identità gestita viene assegnata alla risorsa e gestita da Azure: l'applicazione ottiene un token senza che esista una password da custodire."
+  },
+  {
+    "id": "q-041",
+    "argomento": "monitor",
+    "testo": "Application Insights è una funzionalità di quale servizio?",
+    "opzioni": [
+      "Azure Monitor",
+      "Azure Advisor",
+      "Azure Service Health",
+      "Azure Resource Manager"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Application Insights è la parte di Azure Monitor dedicata al monitoraggio delle applicazioni."
+  },
+  {
+    "id": "q-042",
+    "argomento": "monitor",
+    "testo": "Un team vuole essere avvisato quando un guasto o una manutenzione pianificata di Azure riguarda proprio le sue risorse nella sua regione.",
+    "opzioni": [
+      "Azure Service Health",
+      "Azure Status",
+      "Azure Monitor",
+      "Azure Advisor"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Service Health è personalizzato sulla sottoscrizione. Azure Status è la pagina pubblica globale, uguale per tutti e non filtrata."
+  },
+  {
+    "id": "q-043",
+    "argomento": "monitor",
+    "testo": "Quale servizio analizza configurazione e utilizzo delle risorse e propone miglioramenti su affidabilità, sicurezza, prestazioni, costi ed eccellenza operativa?",
+    "opzioni": [
+      "Azure Advisor",
+      "Azure Monitor",
+      "Microsoft Sentinel",
+      "Azure Policy"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Sono le cinque categorie di Azure Advisor, che suggerisce senza imporre nulla."
+  },
+  {
+    "id": "q-044",
+    "argomento": "monitor",
+    "testo": "Il responsabile IT vuole sapere quali macchine virtuali non hanno il backup attivo. Quale strumento glielo segnala?",
+    "opzioni": [
+      "Azure Advisor",
+      "Azure Backup",
+      "Azure Policy",
+      "Azure Service Health"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Advisor include tra le raccomandazioni di affidabilità proprio le macchine virtuali prive di backup. Attenzione alla direzione: segnala quelle non protette, non quelle protette."
+  },
+  {
+    "id": "q-045",
+    "argomento": "monitor",
+    "testo": "Da dove si apre Azure Cloud Shell?",
+    "opzioni": [
+      "Dal portale di Azure",
+      "Da Azure CLI installata in locale",
+      "Da Azure PowerShell",
+      "Da Azure Advisor"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Cloud Shell è una shell nel browser, già autenticata, che si apre dal portale e supporta sia Bash sia PowerShell."
+  },
+  {
+    "id": "q-046",
+    "argomento": "monitor",
+    "testo": "Un'azienda ha metà dei server in Azure e metà in un proprio datacenter, e vuole gestirli tutti con gli stessi strumenti e le stesse policy.",
+    "opzioni": [
+      "Azure Arc",
+      "Azure Migrate",
+      "Azure Stack",
+      "Azure Monitor"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Azure Arc estende la gestione e la governance di Azure a server, cluster Kubernetes e database che si trovano fuori da Azure."
+  },
+  {
+    "id": "q-047",
+    "argomento": "costi",
+    "testo": "Prima di costruire qualunque cosa, un'azienda vuole sapere quanto costerebbe al mese una soluzione fatta di due macchine virtuali, un database gestito e uno storage.",
+    "opzioni": [
+      "Pricing Calculator",
+      "TCO Calculator",
+      "Cost Management",
+      "Azure Advisor"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Il Pricing Calculator costruisce un preventivo su risorse ancora da creare. Cost Management analizza invece la spesa già avvenuta."
+  },
+  {
+    "id": "q-048",
+    "argomento": "costi",
+    "testo": "Il direttore finanziario vuole mettere a confronto quanto spende oggi per il proprio datacenter con quanto spenderebbe in Azure.",
+    "opzioni": [
+      "TCO Calculator",
+      "Pricing Calculator",
+      "Cost Management e Billing",
+      "Azure Reservations"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "La parola chiave è confronto con la situazione attuale: è il calcolatore del costo totale di proprietà."
+  },
+  {
+    "id": "q-049",
+    "argomento": "costi",
+    "testo": "Un'azienda si accorge a fine mese di spendere più del previsto. Vuole uno strumento che analizzi la spesa, imposti un tetto con avvisi e segnali le risorse poco usate.",
+    "opzioni": [
+      "Azure Cost Management e Billing",
+      "Azure Advisor",
+      "Pricing Calculator",
+      "Azure Policy"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Cost Management analizza i costi, gestisce budget e avvisi e propone ottimizzazioni sulle risorse sottoutilizzate."
+  },
+  {
+    "id": "q-050",
+    "argomento": "costi",
+    "testo": "Un'azienda sa che tre macchine virtuali resteranno accese senza interruzioni per i prossimi tre anni e vuole ridurre la spesa.",
+    "opzioni": [
+      "Azure Reservations",
+      "Spot Virtual Machines",
+      "Tier Archive",
+      "Azure Hybrid Benefit"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Con un impegno di uno o tre anni la riservazione può ridurre il costo in modo molto sensibile. Le Spot VM servono solo a carichi interrompibili."
+  },
+  {
+    "id": "q-051",
+    "argomento": "costi",
+    "testo": "Un'elaborazione notturna di rendering può essere interrotta e ripresa il giorno dopo senza conseguenze. L'obiettivo è il prezzo più basso possibile.",
+    "opzioni": [
+      "Spot Virtual Machines",
+      "Azure Reservations",
+      "Macchine virtuali serie B",
+      "Azure Hybrid Benefit"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Le Spot VM usano capacità inutilizzata a prezzo ridotto, ma Azure può revocarle in qualsiasi momento: adatte solo a carichi interrompibili."
+  },
+  {
+    "id": "q-052",
+    "argomento": "costi",
+    "testo": "Un'azienda possiede già licenze Windows Server coperte da Software Assurance e sta spostando i server in Azure.",
+    "opzioni": [
+      "Azure Hybrid Benefit",
+      "Azure Reservations",
+      "Sottoscrizione Dev/Test",
+      "Spot Virtual Machines"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "L'Hybrid Benefit permette di riusare licenze già possedute riducendo il costo delle macchine in Azure."
+  },
+  {
+    "id": "q-053",
+    "argomento": "costi",
+    "testo": "Quale affermazione sul traffico dati è corretta?",
+    "opzioni": [
+      "Il traffico in ingresso verso Azure è gratuito, quello in uscita si paga",
+      "Entrambe le direzioni sono gratuite",
+      "Entrambe le direzioni si pagano",
+      "Il traffico in ingresso si paga, quello in uscita è gratuito"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "L'ingresso è sempre gratuito. Si pagano l'uscita da Azure e il traffico tra regioni diverse. Dentro la stessa zona di disponibilità il traffico è gratuito."
+  },
+  {
+    "id": "q-054",
+    "argomento": "concetti",
+    "testo": "Un'azienda smette di acquistare server da ammortizzare e inizia a pagare una cifra mensile che varia con il consumo. Come si classifica questa spesa?",
+    "opzioni": [
+      "Spesa operativa (OpEx)",
+      "Spesa in conto capitale (CapEx)",
+      "Ammortamento pluriennale",
+      "Investimento immobilizzato"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Il pagamento a consumo è una spesa operativa ricorrente. L'acquisto di hardware sarebbe CapEx."
+  },
+  {
+    "id": "q-055",
+    "argomento": "concetti",
+    "testo": "Il sito di una biglietteria regge senza intervento umano il picco del giorno in cui escono i biglietti di un concerto, e dopo poche ore torna alla capacità normale.",
+    "opzioni": [
+      "Elasticità",
+      "Alta disponibilità",
+      "Ripristino di emergenza",
+      "Scalabilità verticale"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "L'adattamento automatico in entrambe le direzioni è elasticità. La scalabilità è la possibilità di crescere, l'elasticità è il fatto che avvenga da sola."
+  },
+  {
+    "id": "q-056",
+    "argomento": "concetti",
+    "testo": "Di che cosa resta responsabile il cliente in qualsiasi modello di servizio cloud, IaaS PaaS o SaaS?",
+    "opzioni": [
+      "Dati, dispositivi, account e identità",
+      "Rete fisica del datacenter",
+      "Host fisico",
+      "Manutenzione dei server"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Dati, dispositivi, account e identità sono sempre del cliente. Il livello fisico è sempre di Microsoft. Tutto ciò che sta in mezzo dipende dal modello."
+  },
+  {
+    "id": "q-057",
+    "argomento": "concetti",
+    "testo": "Un servizio Azure in public preview è coperto dal normale contratto di servizio?",
+    "opzioni": [
+      "Sì",
+      "No"
+    ],
+    "indiceCorretto": 1,
+    "spiegazione": "No. In public preview il servizio è aperto a tutti i clienti e il supporto esiste, ma gli SLA non si applicano. La copertura arriva con la disponibilità generale."
+  },
+  {
+    "id": "q-058",
+    "argomento": "concetti",
+    "testo": "Uno studio medico deve tenere le cartelle cliniche sui propri server per un vincolo normativo, ma vuole spostare in cloud sito, posta e gestionale degli appuntamenti.",
+    "opzioni": [
+      "Cloud ibrido",
+      "Cloud pubblico",
+      "Cloud privato",
+      "Multicloud"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "La combinazione di risorse in sede e in cloud è il modello ibrido, scelta tipica quando esistono vincoli normativi su una parte dei dati."
+  },
+  {
+    "id": "q-059",
+    "argomento": "architettura",
+    "testo": "Che cosa caratterizza una coppia di regioni Azure?",
+    "opzioni": [
+      "Stanno nella stessa area geografica e non vengono aggiornate nello stesso momento",
+      "Condividono alimentazione e raffreddamento",
+      "Si trovano nello stesso datacenter",
+      "Sono sempre nello stesso Paese"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Le coppie di regioni distano almeno 300 miglia, restano nella stessa area geografica e gli aggiornamenti pianificati non avvengono mai contemporaneamente in entrambe."
+  },
+  {
+    "id": "q-060",
+    "argomento": "architettura",
+    "testo": "Quante zone di disponibilità esistono come minimo in una regione che le supporta?",
+    "opzioni": [
+      "Tre",
+      "Una",
+      "Due",
+      "Cinque"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Minimo tre zone separate, ciascuna con alimentazione, raffreddamento e rete indipendenti."
+  },
+  {
+    "id": "q-061",
+    "argomento": "architettura",
+    "testo": "Un gruppo di risorse può contenere risorse che si trovano in regioni diverse?",
+    "opzioni": [
+      "Sì",
+      "No"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Sì. La regione indicata per il gruppo di risorse riguarda solo la memorizzazione dei suoi metadati: le risorse contenute possono stare in regioni qualsiasi."
+  },
+  {
+    "id": "q-062",
+    "argomento": "architettura",
+    "testo": "Che cosa accade quando elimini un gruppo di risorse?",
+    "opzioni": [
+      "Vengono eliminate tutte le risorse che contiene",
+      "Le risorse restano attive senza contenitore",
+      "Le risorse si spostano nella sottoscrizione",
+      "L'operazione viene rifiutata se non è vuoto"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "L'eliminazione di un gruppo di risorse cancella tutto il suo contenuto. È il motivo per cui conviene tenere gli esperimenti in un gruppo dedicato."
+  }
+]

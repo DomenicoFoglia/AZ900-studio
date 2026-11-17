@@ -1,0 +1,11 @@
+[
+  { "id": "concetti", "nome": "Concetti di cloud" },
+  { "id": "architettura", "nome": "Architettura" },
+  { "id": "calcolo", "nome": "Calcolo" },
+  { "id": "rete", "nome": "Rete" },
+  { "id": "storage", "nome": "Storage e database" },
+  { "id": "sicurezza", "nome": "Identità e sicurezza" },
+  { "id": "costi", "nome": "Costi" },
+  { "id": "governance", "nome": "Governance" },
+  { "id": "monitor", "nome": "Monitoraggio" }
+]

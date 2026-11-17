@@ -1,0 +1,730 @@
+[
+  {
+    "id": "fc-001",
+    "argomento": "concetti",
+    "fronte": "Acquisto hardware e datacenter, spesa iniziale",
+    "retro": "CapEx",
+    "nota": "Spesa in conto capitale, non ricorrente. Anche le riservazioni Azure sono trattate così"
+  },
+  {
+    "id": "fc-002",
+    "argomento": "concetti",
+    "fronte": "Bolletta mensile variabile, nessun investimento iniziale",
+    "retro": "OpEx",
+    "nota": "Spesa operativa: il modello tipico del cloud"
+  },
+  {
+    "id": "fc-003",
+    "argomento": "concetti",
+    "fronte": "Controllo totale sul sistema operativo",
+    "retro": "IaaS",
+    "nota": "Le Virtual Machine. Se lo scenario dice \"solo PaaS\", è la risposta sbagliata"
+  },
+  {
+    "id": "fc-004",
+    "argomento": "concetti",
+    "fronte": "Pubblicare un'app senza gestire server né patch",
+    "retro": "PaaS",
+    "nota": "App Service, Azure SQL Database, Container Instances, Storage account"
+  },
+  {
+    "id": "fc-005",
+    "argomento": "concetti",
+    "fronte": "Usare un software pronto come Microsoft 365",
+    "retro": "SaaS",
+    "nota": "Il cliente gestisce solo dati e utenti"
+  },
+  {
+    "id": "fc-006",
+    "argomento": "concetti",
+    "fronte": "Aggiungere altre istanze identiche",
+    "retro": "Scalabilità orizzontale",
+    "nota": "Scale out: più macchine, non macchine più grandi"
+  },
+  {
+    "id": "fc-007",
+    "argomento": "concetti",
+    "fronte": "Aumentare CPU o RAM della stessa macchina",
+    "retro": "Scalabilità verticale",
+    "nota": "Scale up: spesso richiede un riavvio"
+  },
+  {
+    "id": "fc-008",
+    "argomento": "concetti",
+    "fronte": "Il sistema si adatta da solo ai picchi e poi si riduce",
+    "retro": "Elasticità",
+    "nota": "La scalabilità è la possibilità, l'elasticità è l'automatismo"
+  },
+  {
+    "id": "fc-009",
+    "argomento": "concetti",
+    "fronte": "Nessun server da gestire, pago per esecuzione",
+    "retro": "Serverless",
+    "nota": "Azure Functions, Logic Apps"
+  },
+  {
+    "id": "fc-010",
+    "argomento": "concetti",
+    "fronte": "Dati sensibili in sede, il resto in cloud",
+    "retro": "Cloud ibrido",
+    "nota": "Tipico di vincoli normativi o sistemi legacy"
+  },
+  {
+    "id": "fc-011",
+    "argomento": "concetti",
+    "fronte": "Di cosa è sempre responsabile il cliente",
+    "retro": "Dati, dispositivi, account e identità",
+    "nota": "In qualunque modello, IaaS PaaS o SaaS"
+  },
+  {
+    "id": "fc-012",
+    "argomento": "concetti",
+    "fronte": "Di cosa è sempre responsabile Microsoft",
+    "retro": "Datacenter, rete e host fisici",
+    "nota": "Il livello fisico non è mai del cliente"
+  },
+  {
+    "id": "fc-013",
+    "argomento": "concetti",
+    "fronte": "Servizio in public preview",
+    "retro": "Disponibile a tutti, senza SLA",
+    "nota": "Il supporto c'è, la garanzia di servizio no"
+  },
+  {
+    "id": "fc-014",
+    "argomento": "concetti",
+    "fronte": "Servizio in private preview",
+    "retro": "Solo clienti invitati, nessun supporto formale",
+    "nota": null
+  },
+  {
+    "id": "fc-015",
+    "argomento": "architettura",
+    "fronte": "Insieme di datacenter entro un perimetro di latenza definita",
+    "retro": "Regione",
+    "nota": "È ciò che si sceglie creando una risorsa"
+  },
+  {
+    "id": "fc-016",
+    "argomento": "architettura",
+    "fronte": "Due regioni della stessa area geografica, distanti almeno 300 miglia",
+    "retro": "Coppia di regioni",
+    "nota": "Non vengono mai aggiornate contemporaneamente. È la base di GRS"
+  },
+  {
+    "id": "fc-017",
+    "argomento": "architettura",
+    "fronte": "Posizione fisica separata nella regione, con alimentazione e rete indipendenti",
+    "retro": "Zona di disponibilità",
+    "nota": "Minimo tre per regione abilitata"
+  },
+  {
+    "id": "fc-018",
+    "argomento": "architettura",
+    "fronte": "Livello sopra le sottoscrizioni per applicare policy a cascata",
+    "retro": "Gruppo di gestione",
+    "nota": null
+  },
+  {
+    "id": "fc-019",
+    "argomento": "architettura",
+    "fronte": "Confine di fatturazione e di quota",
+    "retro": "Sottoscrizione",
+    "nota": null
+  },
+  {
+    "id": "fc-020",
+    "argomento": "architettura",
+    "fronte": "Contenitore gratuito di risorse con ciclo di vita comune",
+    "retro": "Gruppo di risorse",
+    "nota": "Cancellandolo si cancella tutto il contenuto"
+  },
+  {
+    "id": "fc-021",
+    "argomento": "architettura",
+    "fronte": "Istanza separata di Azure per requisiti normativi",
+    "retro": "Regione sovrana",
+    "nota": "Per esempio Azure Government"
+  },
+  {
+    "id": "fc-022",
+    "argomento": "calcolo",
+    "fronte": "Controllo totale del SO, software personalizzato, lift-and-shift",
+    "retro": "Azure Virtual Machines",
+    "nota": "L'unico servizio di calcolo IaaS"
+  },
+  {
+    "id": "fc-023",
+    "argomento": "calcolo",
+    "fronte": "Molte VM identiche che crescono e si riducono da sole",
+    "retro": "Virtual Machine Scale Sets",
+    "nota": null
+  },
+  {
+    "id": "fc-024",
+    "argomento": "calcolo",
+    "fronte": "Guasto hardware dentro un datacenter, SLA 99,95%",
+    "retro": "Availability Set",
+    "nota": "Serve con due o più VM. Fault domain e update domain"
+  },
+  {
+    "id": "fc-025",
+    "argomento": "calcolo",
+    "fronte": "Guasto di un intero datacenter nella regione, SLA 99,99%",
+    "retro": "Availability Zones",
+    "nota": null
+  },
+  {
+    "id": "fc-026",
+    "argomento": "calcolo",
+    "fronte": "Web app e API REST senza gestire server",
+    "retro": "Azure App Service",
+    "nota": "PaaS con autoscaling e deploy da Git"
+  },
+  {
+    "id": "fc-027",
+    "argomento": "calcolo",
+    "fronte": "Un container singolo avviato nel modo più rapido",
+    "retro": "Azure Container Instances",
+    "nota": "Nessuna VM, nessuna orchestrazione"
+  },
+  {
+    "id": "fc-028",
+    "argomento": "calcolo",
+    "fronte": "Orchestrare molti container e microservizi",
+    "retro": "Azure Kubernetes Service",
+    "nota": "Le parole chiave sono cluster e orchestrazione"
+  },
+  {
+    "id": "fc-029",
+    "argomento": "calcolo",
+    "fronte": "Codice che parte in risposta a un evento",
+    "retro": "Azure Functions",
+    "nota": "Serverless, event-driven"
+  },
+  {
+    "id": "fc-030",
+    "argomento": "calcolo",
+    "fronte": "Workflow che collega servizi con poco codice",
+    "retro": "Azure Logic Apps",
+    "nota": "Base dei playbook di Sentinel"
+  },
+  {
+    "id": "fc-031",
+    "argomento": "calcolo",
+    "fronte": "Desktop Windows remoto, anche multisessione",
+    "retro": "Azure Virtual Desktop",
+    "nota": null
+  },
+  {
+    "id": "fc-032",
+    "argomento": "calcolo",
+    "fronte": "Valutare e spostare server e app da on-premises",
+    "retro": "Azure Migrate",
+    "nota": null
+  },
+  {
+    "id": "fc-033",
+    "argomento": "calcolo",
+    "fronte": "Trasferire molti terabyte con un dispositivo fisico",
+    "retro": "Azure Data Box",
+    "nota": "Quando la rete non basta"
+  },
+  {
+    "id": "fc-034",
+    "argomento": "rete",
+    "fronte": "Rete privata e isolamento logico in Azure",
+    "retro": "Virtual Network",
+    "nota": "Il mattone di base del networking"
+  },
+  {
+    "id": "fc-035",
+    "argomento": "rete",
+    "fronte": "Collegare due VNet tra loro",
+    "retro": "VNet peering",
+    "nota": "Mai con l'on-premises"
+  },
+  {
+    "id": "fc-036",
+    "argomento": "rete",
+    "fronte": "Collegare il datacenter aziendale via Internet cifrato",
+    "retro": "VPN Site-to-Site",
+    "nota": "Richiede un dispositivo VPN on-premises con IP pubblico"
+  },
+  {
+    "id": "fc-037",
+    "argomento": "rete",
+    "fronte": "Un portatile o un dipendente da casa verso la VNet",
+    "retro": "VPN Point-to-Site",
+    "nota": "Si avvia dal computer client"
+  },
+  {
+    "id": "fc-038",
+    "argomento": "rete",
+    "fronte": "Collegare on-premises senza passare da Internet pubblico",
+    "retro": "ExpressRoute",
+    "nota": "Connessione privata via provider"
+  },
+  {
+    "id": "fc-039",
+    "argomento": "rete",
+    "fronte": "Raggiungere un servizio PaaS con un IP privato",
+    "retro": "Private Endpoint",
+    "nota": "Azure Private Link"
+  },
+  {
+    "id": "fc-040",
+    "argomento": "rete",
+    "fronte": "Avvicinare contenuti statici agli utenti con cache",
+    "retro": "Azure CDN",
+    "nota": null
+  },
+  {
+    "id": "fc-041",
+    "argomento": "rete",
+    "fronte": "Distribuire traffico Internet verso le VM",
+    "retro": "Load Balancer pubblico",
+    "nota": "Layer 4, regionale"
+  },
+  {
+    "id": "fc-042",
+    "argomento": "rete",
+    "fronte": "Distribuire traffico solo dentro la VNet",
+    "retro": "Load Balancer interno",
+    "nota": "Layer 4, solo IP privati"
+  },
+  {
+    "id": "fc-043",
+    "argomento": "rete",
+    "fronte": "Instradare in base a URL path o host header",
+    "retro": "Application Gateway",
+    "nota": "Layer 7, regionale. Può avere il WAF"
+  },
+  {
+    "id": "fc-044",
+    "argomento": "rete",
+    "fronte": "Ingresso globale per app web con failover tra regioni",
+    "retro": "Azure Front Door",
+    "nota": "Layer 7, globale"
+  },
+  {
+    "id": "fc-045",
+    "argomento": "rete",
+    "fronte": "Bilanciare in base al DNS verso regioni diverse",
+    "retro": "Traffic Manager",
+    "nota": "Funziona anche con endpoint fuori da Azure"
+  },
+  {
+    "id": "fc-046",
+    "argomento": "rete",
+    "fronte": "Consentire o negare traffico su una subnet o una NIC",
+    "retro": "Network Security Group",
+    "nota": "Mai associato alla VNet"
+  },
+  {
+    "id": "fc-047",
+    "argomento": "rete",
+    "fronte": "Raggruppare VM per ruolo senza gestire indirizzi IP",
+    "retro": "Application Security Group",
+    "nota": "Nella stessa VNet"
+  },
+  {
+    "id": "fc-048",
+    "argomento": "rete",
+    "fronte": "Firewall centralizzato su più VNet e sottoscrizioni, filtro per FQDN",
+    "retro": "Azure Firewall",
+    "nota": "Stateful e gestito, con IP pubblico statico"
+  },
+  {
+    "id": "fc-049",
+    "argomento": "rete",
+    "fronte": "Difesa da attacchi che saturano la banda",
+    "retro": "Azure DDoS Protection",
+    "nota": "Il livello Basic è incluso e sempre attivo"
+  },
+  {
+    "id": "fc-050",
+    "argomento": "rete",
+    "fronte": "Difesa da SQL injection e attacchi OWASP",
+    "retro": "Web Application Firewall",
+    "nota": "Si usa su Application Gateway o Front Door"
+  },
+  {
+    "id": "fc-051",
+    "argomento": "storage",
+    "fronte": "File non strutturati: immagini, video, log, backup",
+    "retro": "Blob Storage",
+    "nota": "La parola chiave è unstructured"
+  },
+  {
+    "id": "fc-052",
+    "argomento": "storage",
+    "fronte": "Condivisione file montabile da più VM",
+    "retro": "Azure Files",
+    "nota": "Protocolli SMB e NFS"
+  },
+  {
+    "id": "fc-053",
+    "argomento": "storage",
+    "fronte": "Messaggi per disaccoppiare i componenti di un'app",
+    "retro": "Queue Storage",
+    "nota": null
+  },
+  {
+    "id": "fc-054",
+    "argomento": "storage",
+    "fronte": "Dati chiave-valore senza schema, molto economici",
+    "retro": "Table Storage",
+    "nota": null
+  },
+  {
+    "id": "fc-055",
+    "argomento": "storage",
+    "fronte": "Dati usati spesso, accesso economico",
+    "retro": "Tier Hot",
+    "nota": "Nessuna permanenza minima"
+  },
+  {
+    "id": "fc-056",
+    "argomento": "storage",
+    "fronte": "Dati usati raramente, permanenza minima 30 giorni",
+    "retro": "Tier Cool",
+    "nota": null
+  },
+  {
+    "id": "fc-057",
+    "argomento": "storage",
+    "fronte": "Archivio a costo minimo, recupero in ore, 180 giorni",
+    "retro": "Tier Archive",
+    "nota": "Il blob è offline e va riattivato per leggerlo"
+  },
+  {
+    "id": "fc-058",
+    "argomento": "storage",
+    "fronte": "Tre copie in un solo datacenter",
+    "retro": "LRS",
+    "nota": "L'opzione più economica"
+  },
+  {
+    "id": "fc-059",
+    "argomento": "storage",
+    "fronte": "Tre copie in tre zone della stessa regione",
+    "retro": "ZRS",
+    "nota": null
+  },
+  {
+    "id": "fc-060",
+    "argomento": "storage",
+    "fronte": "Copia in una seconda regione, soluzione economica per il disastro",
+    "retro": "GRS",
+    "nota": "Nella regione primaria le copie sono LRS"
+  },
+  {
+    "id": "fc-061",
+    "argomento": "storage",
+    "fronte": "Tre zone nella primaria più una seconda regione",
+    "retro": "GZRS",
+    "nota": "Massima protezione, costo più alto"
+  },
+  {
+    "id": "fc-062",
+    "argomento": "storage",
+    "fronte": "Database relazionale gestito, nessuna patch da applicare",
+    "retro": "Azure SQL Database",
+    "nota": "PaaS"
+  },
+  {
+    "id": "fc-063",
+    "argomento": "storage",
+    "fronte": "Compatibilità quasi totale con SQL Server locale",
+    "retro": "Azure SQL Managed Instance",
+    "nota": "Per migrare senza modifiche"
+  },
+  {
+    "id": "fc-064",
+    "argomento": "storage",
+    "fronte": "NoSQL distribuito nel mondo con latenza di pochi millisecondi",
+    "retro": "Azure Cosmos DB",
+    "nota": "Più modelli di dati"
+  },
+  {
+    "id": "fc-065",
+    "argomento": "storage",
+    "fronte": "Data warehouse e analisi su grandi volumi",
+    "retro": "Azure Synapse Analytics",
+    "nota": null
+  },
+  {
+    "id": "fc-066",
+    "argomento": "storage",
+    "fronte": "Pipeline di estrazione e trasformazione dati",
+    "retro": "Azure Data Factory",
+    "nota": null
+  },
+  {
+    "id": "fc-067",
+    "argomento": "sicurezza",
+    "fronte": "Directory cloud di utenti e gruppi con single sign-on",
+    "retro": "Microsoft Entra ID",
+    "nota": "L'ex Azure Active Directory"
+  },
+  {
+    "id": "fc-068",
+    "argomento": "sicurezza",
+    "fronte": "Sincronizzare l'Active Directory locale con il cloud",
+    "retro": "Microsoft Entra Connect",
+    "nota": "Identità ibrida"
+  },
+  {
+    "id": "fc-069",
+    "argomento": "sicurezza",
+    "fronte": "Monitorare la salute dell'identità on-premises",
+    "retro": "Microsoft Entra Connect Health",
+    "nota": null
+  },
+  {
+    "id": "fc-070",
+    "argomento": "sicurezza",
+    "fronte": "Qualcosa che sai, che hai, che sei",
+    "retro": "Autenticazione multifattore",
+    "nota": null
+  },
+  {
+    "id": "fc-071",
+    "argomento": "sicurezza",
+    "fronte": "\"Se accede da fuori rete allora chiedi un secondo fattore\"",
+    "retro": "Accesso condizionale",
+    "nota": "Regole if-then sui segnali di accesso"
+  },
+  {
+    "id": "fc-072",
+    "argomento": "sicurezza",
+    "fronte": "Dare a un utente permessi precisi su un ambito",
+    "retro": "Azure RBAC",
+    "nota": "Controlla chi può fare cosa"
+  },
+  {
+    "id": "fc-073",
+    "argomento": "sicurezza",
+    "fronte": "Permessi elevati solo quando servono, con scadenza",
+    "retro": "Privileged Identity Management",
+    "nota": "Accesso just-in-time"
+  },
+  {
+    "id": "fc-074",
+    "argomento": "sicurezza",
+    "fronte": "Far accedere una VM a uno storage senza password nel codice",
+    "retro": "Managed Identity",
+    "nota": null
+  },
+  {
+    "id": "fc-075",
+    "argomento": "sicurezza",
+    "fronte": "Conservare chiavi, segreti e certificati",
+    "retro": "Azure Key Vault",
+    "nota": "Mai segreti nel codice"
+  },
+  {
+    "id": "fc-076",
+    "argomento": "sicurezza",
+    "fronte": "Secure score e dashboard di conformità normativa",
+    "retro": "Microsoft Defender for Cloud",
+    "nota": null
+  },
+  {
+    "id": "fc-077",
+    "argomento": "sicurezza",
+    "fronte": "SIEM e SOAR con playbook automatici",
+    "retro": "Microsoft Sentinel",
+    "nota": "I playbook girano su Logic Apps"
+  },
+  {
+    "id": "fc-078",
+    "argomento": "sicurezza",
+    "fronte": "\"Non fidarti mai, verifica sempre\", presupponi la violazione",
+    "retro": "Zero Trust",
+    "nota": "È un modello, non un prodotto"
+  },
+  {
+    "id": "fc-079",
+    "argomento": "sicurezza",
+    "fronte": "Primo strato della difesa in profondità",
+    "retro": "Sicurezza fisica",
+    "nota": "Poi identità, perimetro, rete, calcolo, applicazione, dati"
+  },
+  {
+    "id": "fc-080",
+    "argomento": "costi",
+    "fronte": "Stimare il costo di una soluzione non ancora creata",
+    "retro": "Pricing Calculator",
+    "nota": null
+  },
+  {
+    "id": "fc-081",
+    "argomento": "costi",
+    "fronte": "Confrontare il costo di on-premises con quello di Azure",
+    "retro": "TCO Calculator",
+    "nota": "La parola chiave è confronto"
+  },
+  {
+    "id": "fc-082",
+    "argomento": "costi",
+    "fronte": "Analizzare la spesa, creare budget e avvisi",
+    "retro": "Cost Management e Billing",
+    "nota": "Segnala anche le risorse inattive"
+  },
+  {
+    "id": "fc-083",
+    "argomento": "costi",
+    "fronte": "Ripartire la spesa per reparto o progetto",
+    "retro": "Tag",
+    "nota": "Non si ereditano da soli dal gruppo di risorse"
+  },
+  {
+    "id": "fc-084",
+    "argomento": "costi",
+    "fronte": "Impegno di uno o tre anni per pagare meno",
+    "retro": "Azure Reservations",
+    "nota": "Fino a circa il 70% di risparmio"
+  },
+  {
+    "id": "fc-085",
+    "argomento": "costi",
+    "fronte": "Riusare licenze Windows Server già possedute",
+    "retro": "Azure Hybrid Benefit",
+    "nota": null
+  },
+  {
+    "id": "fc-086",
+    "argomento": "costi",
+    "fronte": "Carichi interrompibili al prezzo più basso",
+    "retro": "Spot Virtual Machines",
+    "nota": "Azure può revocarle in qualsiasi momento"
+  },
+  {
+    "id": "fc-087",
+    "argomento": "costi",
+    "fronte": "Traffico dati in ingresso verso Azure",
+    "retro": "Sempre gratuito",
+    "nota": "Si paga solo quello in uscita e quello tra regioni"
+  },
+  {
+    "id": "fc-088",
+    "argomento": "governance",
+    "fronte": "Impedire la creazione di risorse non conformi",
+    "retro": "Azure Policy",
+    "nota": "Controlla cosa si può creare"
+  },
+  {
+    "id": "fc-089",
+    "argomento": "governance",
+    "fronte": "Impedire cancellazioni o modifiche accidentali",
+    "retro": "Blocco di risorsa",
+    "nota": "CanNotDelete e ReadOnly, vale anche per il proprietario"
+  },
+  {
+    "id": "fc-090",
+    "argomento": "governance",
+    "fronte": "Applicare le stesse regole a più sottoscrizioni",
+    "retro": "Gruppi di gestione",
+    "nota": null
+  },
+  {
+    "id": "fc-091",
+    "argomento": "governance",
+    "fronte": "Ridistribuire la stessa infrastruttura in modo identico",
+    "retro": "Template ARM",
+    "nota": "File JSON dichiarativo e idempotente"
+  },
+  {
+    "id": "fc-092",
+    "argomento": "governance",
+    "fronte": "Pacchetto ripetibile di policy, ruoli e template",
+    "retro": "Azure Blueprints",
+    "nota": null
+  },
+  {
+    "id": "fc-093",
+    "argomento": "governance",
+    "fronte": "Classificare e catalogare i dati aziendali",
+    "retro": "Microsoft Purview",
+    "nota": "Governance dei dati, non delle risorse"
+  },
+  {
+    "id": "fc-094",
+    "argomento": "governance",
+    "fronte": "Scaricare report di audit, certificazioni ISO e SOC",
+    "retro": "Service Trust Portal",
+    "nota": "Documenti, non un servizio attivo"
+  },
+  {
+    "id": "fc-095",
+    "argomento": "monitor",
+    "fronte": "Raccogliere metriche e log da tutte le risorse",
+    "retro": "Azure Monitor",
+    "nota": "Il contenitore di tutto il monitoraggio"
+  },
+  {
+    "id": "fc-096",
+    "argomento": "monitor",
+    "fronte": "Prestazioni e anomalie di un'app web",
+    "retro": "Application Insights",
+    "nota": "È una funzionalità di Azure Monitor"
+  },
+  {
+    "id": "fc-097",
+    "argomento": "monitor",
+    "fronte": "Interrogare i log raccolti",
+    "retro": "Log Analytics",
+    "nota": "Usa il linguaggio KQL"
+  },
+  {
+    "id": "fc-098",
+    "argomento": "monitor",
+    "fronte": "Incidenti che riguardano le mie risorse",
+    "retro": "Azure Service Health",
+    "nota": "Azure Status è invece la pagina pubblica globale"
+  },
+  {
+    "id": "fc-099",
+    "argomento": "monitor",
+    "fronte": "Consigli su costo, sicurezza, affidabilità, prestazioni ed eccellenza operativa",
+    "retro": "Azure Advisor",
+    "nota": "Consiglia, non impone"
+  },
+  {
+    "id": "fc-100",
+    "argomento": "monitor",
+    "fronte": "Proteggere e ripristinare dati e VM",
+    "retro": "Azure Backup",
+    "nota": null
+  },
+  {
+    "id": "fc-101",
+    "argomento": "monitor",
+    "fronte": "Replicare i carichi per ripartire dopo un disastro",
+    "retro": "Azure Site Recovery",
+    "nota": null
+  },
+  {
+    "id": "fc-102",
+    "argomento": "monitor",
+    "fronte": "Gestire server e Kubernetes fuori da Azure",
+    "retro": "Azure Arc",
+    "nota": "Ambienti ibridi e multicloud"
+  },
+  {
+    "id": "fc-103",
+    "argomento": "monitor",
+    "fronte": "Shell nel browser già autenticata, Bash e PowerShell",
+    "retro": "Azure Cloud Shell",
+    "nota": "Si raggiunge dal portale"
+  },
+  {
+    "id": "fc-104",
+    "argomento": "monitor",
+    "fronte": "Il livello attraverso cui passano tutte le richieste",
+    "retro": "Azure Resource Manager",
+    "nota": "Portale, CLI, PowerShell e API parlano con ARM"
+  }
+]
