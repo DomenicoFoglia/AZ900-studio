@@ -13,7 +13,7 @@ interface Props {
     carte: Carta[];
 }
 
-// I due esiti possibili. "Non ancora segnata" non è un valore:
+// I due esiti possibili. "Non ancora segnata" non è un valore
 type Esito = 'sapevo' | 'nonSapevo';
 
 // Oggetto con gli id delle carte come chiavi, per esempio
@@ -36,21 +36,37 @@ function leggiRisposte(): Risposte {
     }
 }
 
+// Restituisce una copia mescolata dell'array, senza toccare l'originale.
+// Algoritmo di Fisher-Yates: parte dal fondo e scambia ogni elemento
+// con uno a caso tra quelli non ancora sistemati.
+// <T> vuol dire "funziona con array di qualunque tipo".
+function mescola<T>(array: T[]): T[]{
+    const copia = [...array];
+    for( let i = copia.length - 1; i > 0; i--){
+        const j = Math.floor(Math.random() * ( i + 1));
+        [copia[i], copia[j]] = [copia[j], copia[i]];
+    }
+    return copia;
+}
+
+
+
 export default function Flashcard({ carte }: Props) {
     const [indice, setIndice] = useState(0);
     const [girata, setGirata] = useState(false);
     const [risposte, setRisposte] = useState<Risposte>({});
+    const [mazzo, setMazzo] = useState(carte);
 
     useEffect(() => {
         setRisposte(leggiRisposte());
     }, []);
 
     // argomento senza carte
-    if (carte.length === 0) {
+    if (mazzo.length === 0) {
         return <p>Nessuna flashcard per questo argomento</p>;
     }
 
-    const carta = carte[indice];
+    const carta = mazzo[indice];
     const esito = risposte[carta.id];
 
     // Segna la carta corrente. Non si modifica l'oggetto esistente:
@@ -67,9 +83,14 @@ export default function Flashcard({ carte }: Props) {
         setGirata(false);
     }
 
+    function mescolaMazzo(){
+        setMazzo(mescola(mazzo));
+        vaiA(0);
+    }
+
     return (
         <div>
-            <p>Carta {indice + 1} di {carte.length}</p>
+            <p>Carta {indice + 1} di {mazzo.length}</p>
 
             <div>
                 <p>{carta.fronte}</p>
@@ -98,11 +119,14 @@ export default function Flashcard({ carte }: Props) {
             <button type="button" onClick={() => vaiA(indice - 1)} disabled={indice === 0}>
                 Precedente
             </button>
-            <button type="button" onClick={() => vaiA(indice + 1)} disabled={indice === carte.length - 1}>
+            <button type="button" onClick={() => vaiA(indice + 1)} disabled={indice === mazzo.length - 1}>
                 Successiva
             </button>
             <button type="button" onClick={() => vaiA(0)} disabled={indice === 0}>
                 Ricomincia
+            </button>
+            <button type="button" onClick={() => mescolaMazzo()}>
+                Mescola
             </button>
         </div>
     );
