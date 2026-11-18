@@ -49,6 +49,9 @@ export default function Flashcard({ carte }: Props){
             <button type="button" onClick={() => vaiA(indice + 1)} disabled={indice === carte.length - 1}>
                 Successiva
             </button>
+            <button type="button" onClick={() => vaiA(0)} disabled={indice === 0}>
+                Ricomincia
+            </button>
         </div>
     );
 
