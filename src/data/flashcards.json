@@ -726,5 +726,12 @@
     "fronte": "Il livello attraverso cui passano tutte le richieste",
     "retro": "Azure Resource Manager",
     "nota": "Portale, CLI, PowerShell e API parlano con ARM"
+  },
+  {
+    "id": "fc-105",
+    "argomento": "storage",
+    "fronte": "Dati letti quasi mai ma subito disponibili, permanenza minima 90 giorni",
+    "retro": "Tier Cold",
+    "nota": "Online come Cool, archiviazione più economica ma accesso più caro"
   }
 ]
