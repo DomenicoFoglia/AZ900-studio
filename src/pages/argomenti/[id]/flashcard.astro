@@ -1,0 +1,38 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Flashcard, { type Carta } from '../../../components/Flashcard';
+
+export async function getStaticPaths() {
+    const argomenti = await getCollection('argomenti');
+    const flashcards = await getCollection('flashcards');
+
+    return argomenti.map((argomento) => {
+        const carte: Carta[] = flashcards
+            .filter((fc) => fc.data.argomento.id === argomento.id)
+            .map((fc) => ({
+                id: fc.id,
+                fronte: fc.data.fronte,
+                retro: fc.data.retro,
+                nota: fc.data.nota,
+            }));
+
+        return {
+            params: { id: argomento.id }, // Quale URL ha la pagina (/argomenti/argomento.id/flashcard/)
+            props: { nome: argomento.data.nome, carte }, // i dati passati a quella pagina
+        };
+    });
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { id } = Astro.params;
+const { nome, carte } = Astro.props;
+---
+
+<Base titolo={`Flashcard: ${nome}`}>
+    <h1>Flashcard: {nome}</h1>
+    <p><a href={`/argomenti/${id}`}>Torna al ripasso</a></p>
+    <Flashcard client:load carte={carte} />
+</Base>

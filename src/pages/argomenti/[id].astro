@@ -24,6 +24,7 @@ const { nome, flashcards } = Astro.props;
 <Base titolo={nome}>
     <h1>{nome}</h1>
     <p>{flashcards.length} flashcard</p>
+    <p><a href={`/argomenti/${Astro.params.id}/flashcard`}>Studia con le flashcard</a></p>
     <dl>
         {flashcards.map((fc) => (
             <div>

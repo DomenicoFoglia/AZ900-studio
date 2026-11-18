@@ -52,6 +52,4 @@ export default function Flashcard({ carte }: Props){
         </div>
     );
 
-
-
 }
