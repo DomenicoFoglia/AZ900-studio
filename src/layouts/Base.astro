@@ -1,0 +1,30 @@
+--- 
+interface Props {
+    titolo: string;
+}
+
+const { titolo } = Astro.props;
+
+---
+
+<!doctype html>
+<html lang="it">
+    <head>
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{titolo} · AZ-900 Studio</title>
+    </head>
+    <body>
+        <header>
+            <a href="/">AZ-900 Studio</a>
+        </header>
+        <main>
+            <slot />
+        </main>
+        <footer>
+            <p>Materiale di studio non ufficiale, non affiliato a Microsoft né approvato da Microsoft.</p>
+        </footer>
+    </body>
+</html>
