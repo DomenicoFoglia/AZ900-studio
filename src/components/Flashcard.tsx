@@ -1,27 +1,68 @@
-import { useState } from "react";
+import { useState, useEffect } from 'react';
 
-export interface Carta{
-    id:string;
+// Forma di una carta passata dalla pagina .astro.
+// Contiene solo campi semplici perché le props vengono serializzate nell'HTML.
+export interface Carta {
+    id: string;
     fronte: string;
     retro: string;
     nota: string | null;
 }
 
-interface Props{
+interface Props {
     carte: Carta[];
 }
 
-export default function Flashcard({ carte }: Props){
+// I due esiti possibili. "Non ancora segnata" non è un valore:
+type Esito = 'sapevo' | 'nonSapevo';
+
+// Oggetto con gli id delle carte come chiavi, per esempio
+// { "fc-012": "sapevo", "fc-013": "nonSapevo" }.
+// Legato all'id e non alla posizione, resta valido anche se l'ordine cambia.
+type Risposte = Record<string, Esito>;
+
+// Nome della voce in localStorage.
+const CHIAVE = 'az900-risposte';
+
+// Legge le risposte salvate. localStorage conserva solo stringhe,
+// quindi serve JSON.parse per riavere l'oggetto.
+// Se non c'è niente, o il dato è rovinato, si riparte da un oggetto vuoto.
+function leggiRisposte(): Risposte {
+    try {
+        const testo = localStorage.getItem(CHIAVE);
+        return testo ? JSON.parse(testo) : {};
+    } catch {
+        return {};
+    }
+}
+
+export default function Flashcard({ carte }: Props) {
     const [indice, setIndice] = useState(0);
     const [girata, setGirata] = useState(false);
+    const [risposte, setRisposte] = useState<Risposte>({});
 
-    if(carte.length === 0){
-        return <p>Nessuna flashcard per questo argomento</p>
+    useEffect(() => {
+        setRisposte(leggiRisposte());
+    }, []);
+
+    // argomento senza carte
+    if (carte.length === 0) {
+        return <p>Nessuna flashcard per questo argomento</p>;
     }
 
     const carta = carte[indice];
+    const esito = risposte[carta.id];
 
-    function vaiA(nuovoIndice: number){
+    // Segna la carta corrente. Non si modifica l'oggetto esistente:
+    // se ne crea uno nuovo, altrimenti React non si accorge del cambiamento.
+    // ...risposte copia tutto, [carta.id] sovrascrive solo questa carta.
+    function segna(nuovoEsito: Esito) {
+        const nuove = { ...risposte, [carta.id]: nuovoEsito };
+        setRisposte(nuove);
+        localStorage.setItem(CHIAVE, JSON.stringify(nuove));
+    }
+
+    function vaiA(nuovoIndice: number) {
         setIndice(nuovoIndice);
         setGirata(false);
     }
@@ -38,11 +79,22 @@ export default function Flashcard({ carte }: Props){
                         {carta.nota && <small> ({carta.nota})</small>}
                     </p>
                 )}
+
+                {/* Ogni riga compare solo se il suo confronto è vero. */}
+                <p>
+                    {esito === 'sapevo' && 'La sapevi'}
+                    {esito === 'nonSapevo' && 'Non la sapevi'}
+                    {esito === undefined && 'Non ancora segnata'}
+                </p>
+                <button type="button" onClick={() => segna('sapevo')}>La sapevo</button>
+                <button type="button" onClick={() => segna('nonSapevo')}>Non la sapevo</button>
             </div>
 
             <button type="button" onClick={() => setGirata(!girata)}>
                 {girata ? 'Nascondi' : 'Gira'}
             </button>
+
+            {/* disabled ai bordi: niente indici fuori dall'array. */}
             <button type="button" onClick={() => vaiA(indice - 1)} disabled={indice === 0}>
                 Precedente
             </button>
@@ -54,5 +106,4 @@ export default function Flashcard({ carte }: Props){
             </button>
         </div>
     );
-
 }
