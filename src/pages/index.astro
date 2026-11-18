@@ -1,7 +1,28 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+
+const argomenti = await getCollection('argomenti');
+const flashcards = await getCollection('flashcards');
+const domande = await getCollection('domande');
+
+const elenco = argomenti.map((argomento) => ({
+	id: argomento.id,
+	nome: argomento.data.nome,
+	numFlashcard: flashcards.filter((fc) => fc.data.argomento.id === argomento.id).length,
+	numDomande: domande.filter((d) => d.data.argomento.id === argomento.id).length,
+}))
 ---
 
 <Base titolo="Home">
     <h1>AZ-900 Studio</h1>
+	<p>Ripasso per l'esame Microsoft Azure Fundamentals.</p>
+	<ul>
+		{elenco.map((argomento) => (
+			<li>
+				<a href={`/argomenti/${argomento.id}`}>{argomento.nome}</a>
+				({argomento.numFlashcard} flashcard, {argomento.numDomande} domande)
+			</li>
+		))}
+	</ul>
 </Base>
