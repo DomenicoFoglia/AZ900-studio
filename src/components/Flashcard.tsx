@@ -67,8 +67,8 @@ export default function Flashcard({ carte }: Props) {
     const carta = mazzo[indice];
     const esito = risposte[carta.id];
     const sapute = mazzo.filter((c) => risposte[c.id] === 'sapevo').length;
-    const nonSapute = carte.filter((c) => risposte[c.id] === 'nonSapevo').length;
-    
+    const nonSapute = mazzo.filter((c) => risposte[c.id] === 'nonSapevo').length;
+    const segnate = mazzo.filter((c) => risposte[c.id] !== undefined).length;
 
     // Segna la carta corrente. Non si modifica l'oggetto esistente:
     // se ne crea uno nuovo, altrimenti React non si accorge del cambiamento.
@@ -97,6 +97,15 @@ export default function Flashcard({ carte }: Props) {
     function tutteLeCarte(){
         setMazzo(carte);
         vaiA(0);
+    }
+
+    function azzeraRisposte(){
+        const copiaRisposte = { ...risposte };
+        for(let i = 0; i < carte.length; i++){
+            delete copiaRisposte[carte[i].id];
+        }
+        setRisposte(copiaRisposte);
+        localStorage.setItem(CHIAVE, JSON.stringify(copiaRisposte));
     }
 
     return (
@@ -145,6 +154,9 @@ export default function Flashcard({ carte }: Props) {
             </button>
             <button type="button" onClick={() => tutteLeCarte()}>
                 Ripristina carte originali
+            </button>
+            <button type="button" onClick={() => azzeraRisposte()} disabled={segnate === 0}>
+                Azzera risposte
             </button>
         </div>
     );
