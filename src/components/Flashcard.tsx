@@ -13,7 +13,7 @@ interface Props {
     carte: Carta[];
 }
 
-// I due esiti possibili. "Non ancora segnata" non è un valore
+// I due esiti possibili.
 type Esito = 'sapevo' | 'nonSapevo';
 
 // Oggetto con gli id delle carte come chiavi, per esempio
@@ -49,8 +49,6 @@ function mescola<T>(array: T[]): T[]{
     return copia;
 }
 
-
-
 export default function Flashcard({ carte }: Props) {
     const [indice, setIndice] = useState(0);
     const [girata, setGirata] = useState(false);
@@ -68,6 +66,8 @@ export default function Flashcard({ carte }: Props) {
 
     const carta = mazzo[indice];
     const esito = risposte[carta.id];
+    const sapute = mazzo.filter((c) => risposte[c.id] === 'sapevo').length;
+    
 
     // Segna la carta corrente. Non si modifica l'oggetto esistente:
     // se ne crea uno nuovo, altrimenti React non si accorge del cambiamento.
@@ -91,6 +91,7 @@ export default function Flashcard({ carte }: Props) {
     return (
         <div>
             <p>Carta {indice + 1} di {mazzo.length}</p>
+            <p>Sapute: {sapute} su: {mazzo.length}</p>
 
             <div>
                 <p>{carta.fronte}</p>
