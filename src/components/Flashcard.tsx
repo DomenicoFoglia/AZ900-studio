@@ -67,6 +67,7 @@ export default function Flashcard({ carte }: Props) {
     const carta = mazzo[indice];
     const esito = risposte[carta.id];
     const sapute = mazzo.filter((c) => risposte[c.id] === 'sapevo').length;
+    const nonSapute = carte.filter((c) => risposte[c.id] === 'nonSapevo').length;
     
 
     // Segna la carta corrente. Non si modifica l'oggetto esistente:
@@ -88,11 +89,21 @@ export default function Flashcard({ carte }: Props) {
         vaiA(0);
     }
 
+    function soloNonSapute(){
+        setMazzo(carte.filter((c) => risposte[c.id] === 'nonSapevo'));
+        vaiA(0);
+    }
+
+    function tutteLeCarte(){
+        setMazzo(carte);
+        vaiA(0);
+    }
+
     return (
         <div>
             <p>Carta {indice + 1} di {mazzo.length}</p>
-            <p>Sapute: {sapute} su: {mazzo.length}</p>
-
+            <p>Sapute: {sapute} su {mazzo.length}</p>
+            <p>Non Sapute: {nonSapute} su {mazzo.length}</p>
             <div>
                 <p>{carta.fronte}</p>
                 {girata && (
@@ -128,6 +139,12 @@ export default function Flashcard({ carte }: Props) {
             </button>
             <button type="button" onClick={() => mescolaMazzo()}>
                 Mescola
+            </button>
+            <button type="button" onClick={() => soloNonSapute()} disabled={nonSapute === 0}>
+                Visualizza non sapute
+            </button>
+            <button type="button" onClick={() => tutteLeCarte()}>
+                Ripristina carte originali
             </button>
         </div>
     );
