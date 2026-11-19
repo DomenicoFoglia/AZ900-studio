@@ -1,0 +1,87 @@
+/* Stili globali */
+:root {
+    --colore-sfondo: #f6f7f9;
+    --colore-superficie: #ffffff;   /* sfondo di schede e carte */
+    --colore-testo: #1f2933;
+    --colore-testo-tenue: #5f6b7a;  /* testi secondari, note */
+    --colore-bordo: #dde2e8;
+    --colore-accento: #0f766e;      /* verde acqua: link e pulsanti principali */
+    --colore-successo: #15803d;     /* La sapevo */
+    --colore-errore: #b91c1c;       /* Non la sapevo */
+
+    --raggio: 10px;                 /* angoli arrotondati */
+    --ombra: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --larghezza-massima: 720px;     /* righe non troppo lunghe da leggere */
+
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.5;
+    color: var(--colore-testo);
+    background: var(--colore-sfondo);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+/* Contenuto centrato e con un margine laterale anche su telefono. */
+header,
+main,
+footer {
+    max-width: var(--larghezza-massima);
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+footer {
+    color: var(--colore-testo-tenue);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--colore-bordo);
+    margin-top: 2rem;
+}
+
+h1 {
+    font-size: 1.75rem;
+    line-height: 1.2;
+}
+
+a {
+    color: var(--colore-accento);
+}
+
+/* Pulsanti */
+button {
+    font: inherit;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--colore-bordo);
+    border-radius: var(--raggio);
+    background: var(--colore-superficie);
+    color: var(--colore-testo);
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+    border-color: var(--colore-accento);
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Nome del sito nell'intestazione */
+header a {
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+    color: var(--colore-testo);
+}
+
+header {
+    border-bottom: 1px solid var(--colore-bordo);
+}
