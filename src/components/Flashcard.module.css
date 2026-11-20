@@ -1,0 +1,146 @@
+.flashcard {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.intestazione {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--colore-testo-tenue);
+}
+
+.testoSapute { color: var(--colore-successo); }
+.testoNonSapute { color: var(--colore-errore); }
+
+.barra {
+    display: flex;
+    height: 6px;
+    border-radius: 3px;
+    overflow: hidden;
+    background: var(--colore-bordo);
+}
+
+.barraSapute { background: var(--colore-successo); }
+.barraNonSapute { background: var(--colore-errore); }
+
+.carta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-height: 14rem;
+    padding: 2rem 1.5rem;
+    background: var(--colore-superficie);
+    border: 1px solid var(--colore-bordo);
+    border-radius: var(--raggio);
+    box-shadow: var(--ombra);
+}
+
+.etichetta {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--colore-testo-tenue);
+}
+
+.fronte {
+    margin: 0.5rem 0 0;
+    font-size: 1.25rem;
+}
+
+.retro {
+    width: 100%;
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px dashed var(--colore-bordo);
+}
+
+.termine {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--colore-accento);
+}
+
+.nota {
+    margin: 0.4rem 0 0;
+    color: var(--colore-testo-tenue);
+}
+
+.esito {
+    margin: 1rem 0 0;
+    padding: 0.2rem 0.7rem;
+    border-radius: var(--raggio);
+    font-size: 0.8rem;
+}
+
+.esitoSi {
+    background: color-mix(in srgb, var(--colore-successo) 12%, white);
+    color: var(--colore-successo);
+}
+
+.esitoNo {
+    background: color-mix(in srgb, var(--colore-errore) 12%, white);
+    color: var(--colore-errore);
+}
+
+.esitoNessuno {
+    color: var(--colore-testo-tenue);
+}
+
+.risposte {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.risposte button {
+    min-height: 44px;
+    font-weight: 600;
+}
+
+.sapevo {
+    border-color: var(--colore-successo);
+    color: var(--colore-successo);
+}
+
+.nonSapevo {
+    border-color: var(--colore-errore);
+    color: var(--colore-errore);
+}
+
+.navigazione {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.navigazione button {
+    min-height: 44px;
+}
+
+.strumenti {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 1rem;
+    margin-top: 0.5rem;
+}
+
+.strumenti button {
+    border: none;
+    background: none;
+    padding: 0.25rem;
+    font-size: 0.9rem;
+    color: var(--colore-testo-tenue);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.strumenti button:hover:not(:disabled) {
+    background: none;
+    color: var(--colore-accento);
+}

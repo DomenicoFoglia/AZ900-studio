@@ -7,7 +7,7 @@ const argomenti = await getCollection('argomenti');
 const flashcards = await getCollection('flashcards');
 const domande = await getCollection('domande');
 
-type NomeIcona = CollectionEntry<'argomenti'>['data']['icona'];
+type NomeIcona = CollectionEntry<'argomenti'>['data']['icona']; //come fare argomenti.data.icon
 const icone: Record<NomeIcona, typeof Cloud> = {
 	Cloud, Globe, Cpu, Network, Database, ShieldCheck, PiggyBank, Scale, Activity,
 }
