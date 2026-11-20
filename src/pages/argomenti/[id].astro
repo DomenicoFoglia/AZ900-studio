@@ -5,13 +5,13 @@ import Base from '../../layouts/Base.astro'
 
 export async function getStaticPaths(){
     const argomenti = await getCollection('argomenti');
-    const flascards = await getCollection('flashcards');
+    const flashcards = await getCollection('flashcards');
 
     return argomenti.map((argomento) => ({
         params: { id: argomento.id },
         props: {
             nome: argomento.data.nome,
-            flashcards: flascards.filter((fc) => fc.data.argomento.id === argomento.id), 
+            flashcards: flashcards.filter((fc) => fc.data.argomento.id === argomento.id), 
         },
     }));
 }
@@ -23,17 +23,81 @@ const { nome, flashcards } = Astro.props;
 
 <Base titolo={nome}>
     <h1>{nome}</h1>
-    <p>{flashcards.length} flashcard</p>
-    <p><a href={`/argomenti/${Astro.params.id}/flashcard`}>Studia con le flashcard</a></p>
-    <dl>
+    <p class="azioni">
+        <span>{flashcards.length} flashcard</span>
+        <a class="pulsante" href={`/argomenti/${Astro.params.id}/flashcard`}>Studia con le flashcard</a>
+    </p>
+    <dl class="glossario">
         {flashcards.map((fc) => (
-            <div>
+            <div class="voce">
                 <dt>{fc.data.fronte}</dt>
                 <dd>
                     {fc.data.retro}
-                    {fc.data.nota && <small>({fc.data.nota})</small>}
+                    {fc.data.nota && <small class="nota">{fc.data.nota}</small>}
                 </dd>
             </div>
         ))}
     </dl>
 </Base>
+
+<style>
+    .azioni {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        color: var(--colore-testo-tenue);
+    }
+/
+    .pulsante {
+        padding: 0.6rem 1.1rem;
+        background: var(--colore-accento);
+        color: #fff;
+        border-radius: var(--raggio);
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .pulsante:hover {
+        filter: brightness(1.15);
+    }
+
+    .glossario {
+        margin: 2rem 0 0;
+    }
+
+    .voce {
+        display: grid;
+        gap: 0.25rem;
+        padding: 1rem 0;
+        border-top: 1px solid var(--colore-bordo);
+    }
+
+    .voce:last-child {
+        border-bottom: 1px solid var(--colore-bordo);
+    }
+
+    dt {
+        color: var(--colore-testo-tenue);
+    }
+
+    dd {
+        margin: 0;
+        font-weight: 600;
+    }
+
+    .nota {
+        display: block;
+        margin-top: 0.25rem;
+        font-weight: 400;
+        color: var(--colore-testo-tenue);
+    }
+
+    @media (min-width: 600px) {
+        .voce {
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+    }
+</style>
