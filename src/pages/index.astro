@@ -1,12 +1,14 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry  } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { Cloud, Globe, Cpu, Network, Database, ShieldCheck, PiggyBank, Scale, Activity } from '@lucide/astro';
 
 const argomenti = await getCollection('argomenti');
 const flashcards = await getCollection('flashcards');
 const domande = await getCollection('domande');
-const icone: Record<string, typeof Cloud> = {
+
+type NomeIcona = CollectionEntry<'argomenti'>['data']['icona'];
+const icone: Record<NomeIcona, typeof Cloud> = {
 	Cloud, Globe, Cpu, Network, Database, ShieldCheck, PiggyBank, Scale, Activity,
 }
 
