@@ -15,6 +15,7 @@ const argomenti = defineCollection({
     loader: file('src/data/argomenti.json'),
     schema: z.object({
         nome: z.string().min(1),
+        icona: z.string().min(1),
     }),
 });
 
