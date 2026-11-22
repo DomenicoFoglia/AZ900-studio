@@ -122,7 +122,7 @@ export default function Flashcard({ carte }: Props) {
                 </span>
             </div>
 
-            {/* Barra di avanzamento: la larghezza arriva da JavaScript */}
+            {/* Barra di avanzamento */}
             <div className={styles.barra}>
                 <div className={styles.barraSapute} style={{ width: `${percSapute}%` }} />
                 <div className={styles.barraNonSapute} style={{ width: `${percNonSapute}%` }} />
@@ -139,7 +139,6 @@ export default function Flashcard({ carte }: Props) {
                     </div>
                 )}
 
-                {/* Due classi insieme: la base comune e la variante di colore */}
                 {esito === 'sapevo' && <p className={`${styles.esito} ${styles.esitoSi}`}>La sapevi</p>}
                 {esito === 'nonSapevo' && <p className={`${styles.esito} ${styles.esitoNo}`}>Non la sapevi</p>}
                 {esito === undefined && <p className={`${styles.esito} ${styles.esitoNessuno}`}>Non ancora segnata</p>}
