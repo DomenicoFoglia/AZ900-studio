@@ -18,12 +18,18 @@ export default function Quiz( { domande }: Props){
 
     const finito = indice === domande.length;
 
+    function ricomincia(){
+        setIndice(0);
+        setRisposte({});
+    }
+
     if(finito){
         const giuste = domande.filter( (d) => d.id in risposte && risposte[d.id] === d.indiceCorretto).length;
         return (
             <div>
                 <h2>Quiz finito</h2>
                 <p>Hai risposto correttamente a {giuste} domande su {domande.length}.</p>
+                <button type="button" onClick={() => ricomincia()}>Ricomincia</button>
             </div>
         );
     }
