@@ -35,5 +35,5 @@ const { nome, quiz } = Astro.props;
 <Base titolo={`Quiz: ${nome}`}>
     <h1>Quiz: {nome}</h1>
     <p><a href={`/argomenti/${id}`}>Torna al ripasso</a></p>
-    <Quiz client:load domande={quiz} />
+    <Quiz client:only="react" domande={quiz} />
 </Base>

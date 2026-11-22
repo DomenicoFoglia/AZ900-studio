@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect  } from "react";
+import { mescola } from "../lib/mescola";
 
 export interface Domanda {
     id: string;
@@ -12,29 +13,45 @@ interface Props {
     domande: Domanda[];
 }
 
+function mescolaOpzioni(d: Domanda): Domanda{
+    const opzioneGiusta = d.opzioni[d.indiceCorretto];
+    const opzioni = mescola(d.opzioni);
+    return {
+        ...d,
+        opzioni,
+        indiceCorretto: opzioni.indexOf(opzioneGiusta),
+    };
+}
+
 export default function Quiz( { domande }: Props){
     const [indice, setIndice] = useState(0);
     const [risposte, setRisposte] = useState<Record<string, number>>({});
+    const [quiz, setQuiz] = useState(() => domande.map(mescolaOpzioni)); 
 
-    const finito = indice === domande.length;
+    useEffect(() => {
+        setQuiz(domande.map(mescolaOpzioni));
+    },[]);
+
+    const finito = indice === quiz.length;
 
     function ricomincia(){
         setIndice(0);
         setRisposte({});
+        setQuiz(domande.map(mescolaOpzioni));
     }
 
     if(finito){
-        const giuste = domande.filter( (d) => d.id in risposte && risposte[d.id] === d.indiceCorretto).length;
+        const giuste = quiz.filter( (d) => d.id in risposte && risposte[d.id] === d.indiceCorretto).length;
         return (
             <div>
                 <h2>Quiz finito</h2>
-                <p>Hai risposto correttamente a {giuste} domande su {domande.length}.</p>
+                <p>Hai risposto correttamente a {giuste} domande su {quiz.length}.</p>
                 <button type="button" onClick={() => ricomincia()}>Ricomincia</button>
             </div>
         );
     }
 
-    const domanda = domande[indice];
+    const domanda = quiz[indice];
     const haRisposto = risposte[domanda.id] !== undefined;
     const giusta = risposte[domanda.id] === domanda.indiceCorretto;
 
@@ -70,7 +87,7 @@ export default function Quiz( { domande }: Props){
                     <p>{domanda.spiegazione}</p>
 
                     <button onClick={ () => setIndice(indice + 1)}>
-                        {indice === domande.length - 1? 'Vedi il risultato del quiz' : 'Successiva'}
+                        {indice === quiz.length - 1? 'Vedi il risultato del quiz' : 'Successiva'}
                     </button>
                 </div>
             )}
