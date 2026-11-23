@@ -13,7 +13,9 @@ const SCELTE = [10, 15, 20, 25, 30, 40, 50, 60];
 export default function Simulazione ( {domande}: Props){
     const [numeroDomande, setNumeroDomande] = useState(20);
     const [minuti, setMinuti] = useState(20);
-    const [prova, setProva] = useState<Domanda[] | null>(null); 
+    const [prova, setProva] = useState<Domanda[] | null>(null);
+    const [indice, setIndice] = useState(0);
+    const [risposte, setRisposte] = useState<Record<string, number>>({}); 
 
     const scelteValide = SCELTE.filter((n) => n <= domande.length);
 
@@ -26,11 +28,56 @@ export default function Simulazione ( {domande}: Props){
         setProva(mescola(domande).slice(0,numeroDomande).map(mescolaOpzioni));
     }
 
-    if(prova){
+    if (prova !== null) {
+        const domanda = prova[indice];
+        const numeroRisposte = Object.keys(risposte).length;
+
+        function rispondi(scelta: number) {
+            setRisposte({ ...risposte, [domanda.id]: scelta });
+        }
+
         return (
             <div>
-                <h2>Numero domande estratte {prova.length}</h2>
-                <h5>{prova[0].testo}</h5>
+                <p>
+                    Domanda {indice + 1} di {prova.length}, risposte date: {numeroRisposte}
+                </p>
+
+                <h2>{domanda.testo}</h2>
+                <ul>
+                    {domanda.opzioni.map((opzione, i) => (
+                        <li key={i}>
+                            <label>
+                                <input
+                                    type="radio"
+                                    name={domanda.id}
+                                    checked={risposte[domanda.id] === i}
+                                    // Niente disabled: fino alla consegna si può cambiare idea
+                                    onChange={() => rispondi(i)}
+                                />
+                                {opzione}
+                            </label>
+                        </li>
+                    ))}
+                </ul>
+
+                <div>
+                    <button
+                        type="button"
+                        onClick={() => setIndice(indice - 1)}
+                        disabled={indice === 0}
+                    >
+                        Precedente
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => setIndice(indice + 1)}
+                        disabled={indice === prova.length - 1}
+                    >
+                        Successiva
+                    </button>
+                </div>
+
+                <button type="button">Consegna</button>
             </div>
         );
     }
@@ -63,8 +110,9 @@ export default function Simulazione ( {domande}: Props){
 
             <p>Tempo consigliato: {numeroDomande} minuti. Domande disponibili: {domande.length}.</p>
 
-            <button type="button" onClick={() => estraiDomande()}>Inizia</button>
+            <button type="button" onClick={estraiDomande}>Inizia</button>
         </div>
     );
+
 }
 
