@@ -2,7 +2,8 @@
 import type { InferGetStaticPropsType } from 'astro';
 import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
-import Quiz, { type Domanda} from '../../../components/Quiz';
+import Quiz from '../../../components/Quiz';
+import { type Domanda } from '../../../lib/quiz'
 
 export async function getStaticPaths() {
     const argomenti = await getCollection('argomenti');
