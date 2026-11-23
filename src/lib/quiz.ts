@@ -1,7 +1,5 @@
 import { mescola } from "./mescola";
 
-
-
 export interface Domanda {
     id: string;
     testo: string;
