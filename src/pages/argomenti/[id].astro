@@ -26,6 +26,7 @@ const { nome, flashcards } = Astro.props;
     <p class="azioni">
         <span>{flashcards.length} flashcard</span>
         <a class="pulsante" href={`/argomenti/${Astro.params.id}/flashcard`}>Studia con le flashcard</a>
+        <a class="pulsante" href={`/argomenti/${Astro.params.id}/quiz`}>Esercitati con il  quiz</a>
     </p>
     <dl class="glossario">
         {flashcards.map((fc) => (
@@ -49,7 +50,7 @@ const { nome, flashcards } = Astro.props;
         gap: 1rem;
         color: var(--colore-testo-tenue);
     }
-/
+
     .pulsante {
         padding: 0.6rem 1.1rem;
         background: var(--colore-accento);
