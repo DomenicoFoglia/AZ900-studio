@@ -60,7 +60,8 @@
       "No"
     ],
     "indiceCorretto": 1,
-    "spiegazione": "No. Il peering collega reti virtuali tra loro, non arriva a una sede fisica. Servono una VPN Site-to-Site o ExpressRoute."
+    "spiegazione": "No. Il peering collega reti virtuali tra loro, non arriva a una sede fisica. Servono una VPN Site-to-Site o ExpressRoute.",
+    "ordineFisso": true
   },
   {
     "id": "q-006",
@@ -162,7 +163,8 @@
       "No"
     ],
     "indiceCorretto": 1,
-    "spiegazione": "No. App Service è PaaS, ma la macchina virtuale è IaaS: basta un solo servizio IaaS per violare il vincolo."
+    "spiegazione": "No. App Service è PaaS, ma la macchina virtuale è IaaS: basta un solo servizio IaaS per violare il vincolo.",
+    "ordineFisso": true
   },
   {
     "id": "q-014",
@@ -173,7 +175,8 @@
       "No"
     ],
     "indiceCorretto": 0,
-    "spiegazione": "Sì. Sia App Service sia Azure SQL Database sono servizi gestiti: Microsoft si occupa di sistema operativo, patch e infrastruttura."
+    "spiegazione": "Sì. Sia App Service sia Azure SQL Database sono servizi gestiti: Microsoft si occupa di sistema operativo, patch e infrastruttura.",
+    "ordineFisso": true
   },
   {
     "id": "q-015",
@@ -184,7 +187,8 @@
       "No"
     ],
     "indiceCorretto": 1,
-    "spiegazione": "No. Lo SLA vale solo con due o più macchine nello stesso Availability Set: con una sola istanza non esiste nessuna alternativa su cui ripiegare durante un guasto."
+    "spiegazione": "No. Lo SLA vale solo con due o più macchine nello stesso Availability Set: con una sola istanza non esiste nessuna alternativa su cui ripiegare durante un guasto.",
+    "ordineFisso": true
   },
   {
     "id": "q-016",
@@ -260,7 +264,8 @@
       "No"
     ],
     "indiceCorretto": 1,
-    "spiegazione": "No. Come predefinito si possono scegliere solo Hot o Cool. Un singolo blob può comunque essere spostato in Archive manualmente o con una regola del ciclo di vita."
+    "spiegazione": "No. Come predefinito si possono scegliere solo Hot o Cool. Un singolo blob può comunque essere spostato in Archive manualmente o con una regola del ciclo di vita.",
+    "ordineFisso": true
   },
   {
     "id": "q-022",
@@ -388,7 +393,8 @@
       "No"
     ],
     "indiceCorretto": 1,
-    "spiegazione": "No. L'ereditarietà dei tag non è automatica. Si può ottenere con una policy che applica il tag del gruppo di risorse quando manca."
+    "spiegazione": "No. L'ereditarietà dei tag non è automatica. Si può ottenere con una policy che applica il tag del gruppo di risorse quando manca.",
+    "ordineFisso": true
   },
   {
     "id": "q-032",
@@ -724,7 +730,8 @@
       "No"
     ],
     "indiceCorretto": 1,
-    "spiegazione": "No. In public preview il servizio è aperto a tutti i clienti e il supporto esiste, ma gli SLA non si applicano. La copertura arriva con la disponibilità generale."
+    "spiegazione": "No. In public preview il servizio è aperto a tutti i clienti e il supporto esiste, ma gli SLA non si applicano. La copertura arriva con la disponibilità generale.",
+    "ordineFisso": true
   },
   {
     "id": "q-058",
@@ -774,7 +781,8 @@
       "No"
     ],
     "indiceCorretto": 0,
-    "spiegazione": "Sì. La regione indicata per il gruppo di risorse riguarda solo la memorizzazione dei suoi metadati: le risorse contenute possono stare in regioni qualsiasi."
+    "spiegazione": "Sì. La regione indicata per il gruppo di risorse riguarda solo la memorizzazione dei suoi metadati: le risorse contenute possono stare in regioni qualsiasi.",
+    "ordineFisso": true
   },
   {
     "id": "q-062",

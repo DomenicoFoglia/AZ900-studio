@@ -1,4 +1,4 @@
-import { useState, useEffect  } from "react";
+import { useState  } from "react";
 import { mescola } from "../lib/mescola";
 
 export interface Domanda {
@@ -7,6 +7,7 @@ export interface Domanda {
     opzioni: string[];
     indiceCorretto: number;
     spiegazione: string;
+    ordineFisso: boolean;
 }
 
 interface Props {
@@ -14,6 +15,7 @@ interface Props {
 }
 
 function mescolaOpzioni(d: Domanda): Domanda{
+    if (d.ordineFisso) return d;
     const opzioneGiusta = d.opzioni[d.indiceCorretto];
     const opzioni = mescola(d.opzioni);
     return {
@@ -27,10 +29,6 @@ export default function Quiz( { domande }: Props){
     const [indice, setIndice] = useState(0);
     const [risposte, setRisposte] = useState<Record<string, number>>({});
     const [quiz, setQuiz] = useState(() => domande.map(mescolaOpzioni)); 
-
-    useEffect(() => {
-        setQuiz(domande.map(mescolaOpzioni));
-    },[]);
 
     const finito = indice === quiz.length;
 

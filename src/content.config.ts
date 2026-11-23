@@ -38,6 +38,7 @@ const domande = defineCollection({
         argomento: riferimentoArgomento,
         testo: z.string().min(1),
         opzioni: z.array(z.string().min(1)).min(2),
+        ordineFisso: z.boolean().default(false),
         indiceCorretto: z.number().int().min(0),
         spiegazione: z.string().min(1),
     })
