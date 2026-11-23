@@ -1,0 +1,22 @@
+---
+import { getCollection } from "astro:content";
+import { type Domanda } from "../lib/quiz";
+import Base from "../layouts/Base.astro";
+import Simulazione from "../components/Simulazione"
+
+const domande = await getCollection('domande');
+
+const tutte: Domanda[] = domande.map((d) => ({
+    id: d.id,
+    testo: d.data.testo,
+    opzioni: d.data.opzioni,
+    indiceCorretto: d.data.indiceCorretto,
+    spiegazione: d.data.spiegazione,
+    ordineFisso: d.data.ordineFisso
+}));
+
+---
+
+<Base titolo={`Simulazione`}>
+    <Simulazione client:load domande={tutte} />
+</Base>
