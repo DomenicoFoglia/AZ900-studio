@@ -34,6 +34,14 @@ export default function Simulazione ( {domande}: Props){
         setAdesso(ora);
     }
 
+    function nuovaSimulazione(){
+        setProva(null);
+        setScadenza(null);
+        setConsegnato(false);
+        setIndice(0);
+        setRisposte({});
+    }
+
     useEffect(() => {
         if (scadenza === null || consegnato) {
             return;
@@ -41,7 +49,7 @@ export default function Simulazione ( {domande}: Props){
 
         const id = setInterval(() => {
             const ora = Date.now();
-            setAdesso(Date.now());
+            setAdesso(ora);
             if((scadenza - ora) <= 0)
                 setConsegnato(true);
         }, 1000);
@@ -52,6 +60,15 @@ export default function Simulazione ( {domande}: Props){
     if (prova !== null) {
         const domanda = prova[indice];
         const numeroRisposte = Object.keys(risposte).length;
+
+        const secondiRimasti = scadenza !== null
+            ? Math.max(0, Math.round((scadenza - adesso) / 1000))
+            : 0;
+
+        const minutiRimasti = Math.floor(secondiRimasti / 60);
+        const secondiDelMinuto = secondiRimasti % 60;
+
+        const tempoRimasto = `${minutiRimasti}:${String(secondiDelMinuto).padStart(2, '0')}`;
 
         function rispondi(scelta: number) {
             setRisposte({ ...risposte, [domanda.id]: scelta });
@@ -89,6 +106,7 @@ export default function Simulazione ( {domande}: Props){
                             </ul>
                         </>
                     )}
+                    <button type="button" onClick={() => nuovaSimulazione()}>Ricomincia</button>
                 </div>
             );
         }
@@ -96,9 +114,9 @@ export default function Simulazione ( {domande}: Props){
         return (
             <div>
                 <p>
-                    Domanda {indice + 1} di {prova.length}, risposte date: {numeroRisposte} {scadenza !== null && Math.round((scadenza - adesso) / 1000)}
+                    Domanda {indice + 1} di {prova.length}, risposte date: {numeroRisposte} 
                 </p>
-
+                <p>Tempo rimasto: {tempoRimasto}</p>
                 <h2>{domanda.testo}</h2>
                 <ul>
                     {domanda.opzioni.map((opzione, i) => (
