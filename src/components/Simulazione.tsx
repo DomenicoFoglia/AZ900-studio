@@ -16,6 +16,7 @@ export default function Simulazione ( {domande}: Props){
     const [prova, setProva] = useState<Domanda[] | null>(null);
     const [indice, setIndice] = useState(0);
     const [risposte, setRisposte] = useState<Record<string, number>>({}); 
+    const [consegnato, setConsegnato] = useState(false);
 
     const scelteValide = SCELTE.filter((n) => n <= domande.length);
 
@@ -36,6 +37,12 @@ export default function Simulazione ( {domande}: Props){
             setRisposte({ ...risposte, [domanda.id]: scelta });
         }
 
+        if (consegnato) {
+            const giuste = prova.filter((d) => risposte[d.id] === d.indiceCorretto).length;
+            const superato = (giuste / prova.length) * 100 >= 70;
+            return <p>Prova consegnata: {giuste} giuste su {prova.length} la prova e' {superato ? `Superata` : `Non superata`}</p>;
+        }
+
         return (
             <div>
                 <p>
@@ -51,7 +58,6 @@ export default function Simulazione ( {domande}: Props){
                                     type="radio"
                                     name={domanda.id}
                                     checked={risposte[domanda.id] === i}
-                                    // Niente disabled: fino alla consegna si può cambiare idea
                                     onChange={() => rispondi(i)}
                                 />
                                 {opzione}
@@ -77,7 +83,7 @@ export default function Simulazione ( {domande}: Props){
                     </button>
                 </div>
 
-                <button type="button">Consegna</button>
+                <button type="button" onClick={() => setConsegnato(true)}>Consegna</button>
             </div>
         );
     }
