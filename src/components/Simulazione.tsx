@@ -1,5 +1,5 @@
 import { type Domanda } from "../lib/quiz";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { mescolaOpzioni } from '../lib/quiz'
 import { mescola } from '../lib/mescola'
 
@@ -17,6 +17,8 @@ export default function Simulazione ( {domande}: Props){
     const [indice, setIndice] = useState(0);
     const [risposte, setRisposte] = useState<Record<string, number>>({}); 
     const [consegnato, setConsegnato] = useState(false);
+    const [scadenza, setScadenza] = useState<number | null>(null);
+    const [adesso, setAdesso] =useState<number>(Date.now());
 
     const scelteValide = SCELTE.filter((n) => n <= domande.length);
 
@@ -27,7 +29,22 @@ export default function Simulazione ( {domande}: Props){
 
     function estraiDomande(){
         setProva(mescola(domande).slice(0,numeroDomande).map(mescolaOpzioni));
+        const ora = Date.now();
+        setScadenza(ora + (minuti * 60 * 1000) );
+        setAdesso(ora);
     }
+
+    useEffect(() => {
+        if (scadenza === null || consegnato) {
+            return;
+        }
+
+        const id = setInterval(() => {
+            setAdesso(Date.now());
+        }, 1000);
+
+        return () => clearInterval(id);
+    }, [scadenza, consegnato]);
 
     if (prova !== null) {
         const domanda = prova[indice];
@@ -76,7 +93,7 @@ export default function Simulazione ( {domande}: Props){
         return (
             <div>
                 <p>
-                    Domanda {indice + 1} di {prova.length}, risposte date: {numeroRisposte}
+                    Domanda {indice + 1} di {prova.length}, risposte date: {numeroRisposte} {scadenza !== null && Math.round((scadenza - adesso) / 1000)}
                 </p>
 
                 <h2>{domanda.testo}</h2>
