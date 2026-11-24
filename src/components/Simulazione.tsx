@@ -39,8 +39,38 @@ export default function Simulazione ( {domande}: Props){
 
         if (consegnato) {
             const giuste = prova.filter((d) => risposte[d.id] === d.indiceCorretto).length;
+            const incorrette = prova.filter((d) => risposte[d.id] !== d.indiceCorretto);
             const superato = (giuste / prova.length) * 100 >= 70;
-            return <p>Prova consegnata: {giuste} giuste su {prova.length} la prova e' {superato ? `Superata` : `Non superata`}</p>;
+            return (
+                <div>
+                    <h2>Risultato</h2>
+                    <p>
+                        Hai risposto correttamente a {giuste} domande su {prova.length}:
+                        prova {superato ? 'superata' : 'non superata'} (soglia 70%).
+                    </p>
+
+                    {incorrette.length > 0 && (
+                        <>
+                            <h3>Da ripassare</h3>
+                            <ul>
+                                {incorrette.map((d) => (
+                                    <li key={d.id}>
+                                        <p>{d.testo}</p>
+                                        <p>
+                                            La tua risposta:{' '}
+                                            {risposte[d.id] !== undefined
+                                                ? d.opzioni[risposte[d.id]]
+                                                : 'nessuna risposta'}
+                                        </p>
+                                        <p>Risposta corretta: {d.opzioni[d.indiceCorretto]}</p>
+                                        <p>{d.spiegazione}</p>
+                                    </li>
+                                ))}
+                            </ul>
+                        </>
+                    )}
+                </div>
+            );
         }
 
         return (
