@@ -40,7 +40,10 @@ export default function Simulazione ( {domande}: Props){
         }
 
         const id = setInterval(() => {
+            const ora = Date.now();
             setAdesso(Date.now());
+            if((scadenza - ora) <= 0)
+                setConsegnato(true);
         }, 1000);
 
         return () => clearInterval(id);
