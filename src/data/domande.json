@@ -1143,5 +1143,417 @@
     ],
     "indiceCorretto": 1,
     "spiegazione": "Microsoft 365 è un software pronto, usato in abbonamento. Le macchine virtuali sono IaaS, App Service è PaaS e AKS è un servizio di orchestrazione dei container."
+  },
+  {
+    "id": "q-090",
+    "argomento": "architettura",
+    "testo": "Qual è l'ordine corretto della gerarchia di Azure, dal livello più alto al più basso?",
+    "opzioni": [
+      "Sottoscrizioni, gruppi di gestione, gruppi di risorse, risorse",
+      "Gruppi di risorse, sottoscrizioni, gruppi di gestione, risorse",
+      "Gruppi di gestione, sottoscrizioni, gruppi di risorse, risorse",
+      "Sottoscrizioni, gruppi di risorse, gruppi di gestione, risorse"
+    ],
+    "indiceCorretto": 2,
+    "spiegazione": "I gruppi di gestione contengono le sottoscrizioni, le sottoscrizioni contengono i gruppi di risorse, i gruppi di risorse contengono le risorse. Policy e permessi assegnati a un livello vengono ereditati da quelli sotto."
+  },
+  {
+    "id": "q-091",
+    "argomento": "architettura",
+    "testo": "Una macchina virtuale può appartenere contemporaneamente a due gruppi di risorse?",
+    "opzioni": [
+      "Sì",
+      "No"
+    ],
+    "indiceCorretto": 1,
+    "spiegazione": "No. Ogni risorsa sta in un solo gruppo di risorse alla volta. Molte risorse si possono spostare da un gruppo all'altro, ma non condividere.",
+    "ordineFisso": true
+  },
+  {
+    "id": "q-092",
+    "argomento": "architettura",
+    "testo": "Un gruppo di risorse può contenere al suo interno un altro gruppo di risorse?",
+    "opzioni": [
+      "Sì",
+      "No"
+    ],
+    "indiceCorretto": 1,
+    "spiegazione": "No. I gruppi di risorse non si annidano. Gli unici contenitori che si possono annidare sono i gruppi di gestione.",
+    "ordineFisso": true
+  },
+  {
+    "id": "q-093",
+    "argomento": "architettura",
+    "testo": "Un'agenzia governativa statunitense deve usare un'istanza di Azure separata fisicamente e logicamente da quella pubblica, gestita da personale sottoposto a controlli specifici.",
+    "opzioni": [
+      "Una coppia di regioni",
+      "Una regione sovrana come Azure Government",
+      "Le zone di disponibilità della regione più vicina",
+      "Un gruppo di gestione dedicato"
+    ],
+    "indiceCorretto": 1,
+    "spiegazione": "Le regioni sovrane sono istanze di Azure isolate dalla versione pubblica, pensate per requisiti normativi e di conformità. Azure Government serve le agenzie governative statunitensi."
+  },
+  {
+    "id": "q-094",
+    "argomento": "architettura",
+    "testo": "Un'azienda vuole fatture distinte per il reparto ricerca e per il reparto vendite, e permessi di accesso separati tra i due ambienti. Che cosa crea?",
+    "opzioni": [
+      "Due sottoscrizioni",
+      "Due gruppi di risorse nella stessa sottoscrizione",
+      "Due zone di disponibilità",
+      "Due tag diversi sulle risorse"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "La sottoscrizione è sia un confine di fatturazione sia un confine di controllo degli accessi: Azure produce report e fatture separate per ciascuna. I tag aiutano a ripartire i costi, ma non creano fatture distinte."
+  },
+  {
+    "id": "q-095",
+    "argomento": "architettura",
+    "testo": "Quale affermazione sui datacenter di Azure è corretta?",
+    "opzioni": [
+      "Quando crea una risorsa, il cliente sceglie il singolo datacenter",
+      "Ogni regione contiene esattamente un datacenter",
+      "I clienti possono accedere ai datacenter per installare hardware proprio",
+      "Non sono accessibili direttamente: sono raggruppati in regioni e zone di disponibilità"
+    ],
+    "indiceCorretto": 3,
+    "spiegazione": "I datacenter sono strutture fisiche non accessibili ai clienti. Il cliente sceglie una regione ed eventualmente una zona di disponibilità, mai il singolo edificio."
+  },
+  {
+    "id": "q-096",
+    "argomento": "calcolo",
+    "testo": "Quando si crea una macchina virtuale in Azure, quali risorse servono oltre alla macchina stessa?",
+    "opzioni": [
+      "Nessuna: disco e rete sono inclusi e non compaiono come risorse",
+      "Un account di archiviazione con tier Archive e un gruppo di gestione",
+      "Un cluster Kubernetes e un Load Balancer",
+      "Almeno un disco, un'interfaccia di rete in una rete virtuale e, se serve, un indirizzo IP pubblico"
+    ],
+    "indiceCorretto": 3,
+    "spiegazione": "Una VM ha bisogno di dischi per sistema operativo e dati, di un'interfaccia di rete collegata a una rete virtuale e, per essere raggiungibile da Internet, di un IP pubblico. Sono risorse separate, che si vedono nel gruppo di risorse e si pagano a parte."
+  },
+  {
+    "id": "q-097",
+    "argomento": "calcolo",
+    "testo": "Una piattaforma che trasmette eventi sportivi deve gestire centinaia di macchine virtuali identiche, che aumentano e diminuiscono da sole in base al carico.",
+    "opzioni": [
+      "Availability Set",
+      "Virtual Machine Scale Sets",
+      "Azure Virtual Desktop",
+      "Azure Container Instances"
+    ],
+    "indiceCorretto": 1,
+    "spiegazione": "I Virtual Machine Scale Sets gestiscono un gruppo di VM identiche e ne cambiano il numero in automatico in base al carico o a una pianificazione. L'Availability Set protegge dai guasti hardware, ma non aggiunge macchine."
+  },
+  {
+    "id": "q-098",
+    "argomento": "calcolo",
+    "testo": "Un team vuole impacchettare l'applicazione con tutte le sue dipendenze, così che giri identica sul portatile dello sviluppatore e in Azure. Vuole qualcosa di più leggero di una macchina virtuale, senza un sistema operativo completo da gestire.",
+    "opzioni": [
+      "Un container",
+      "Una macchina virtuale",
+      "Un Availability Set",
+      "Un gruppo di risorse"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Un container contiene l'applicazione e le sue dipendenze, ma condivide il kernel del sistema ospite: è più leggero di una VM e si avvia in pochi secondi. La VM virtualizza invece un intero sistema operativo."
+  },
+  {
+    "id": "q-099",
+    "argomento": "storage",
+    "testo": "Un amministratore deve copiare ogni notte migliaia di file da un server verso un account di archiviazione, con uno script lanciato dalla riga di comando.",
+    "opzioni": [
+      "Azure Storage Explorer",
+      "Azure File Sync",
+      "AzCopy",
+      "Azure Data Box"
+    ],
+    "indiceCorretto": 2,
+    "spiegazione": "AzCopy è lo strumento da riga di comando per copiare file da e verso lo storage, quindi si presta agli script. Storage Explorer fa operazioni simili ma con un'interfaccia grafica, pensata per l'uso manuale."
+  },
+  {
+    "id": "q-100",
+    "argomento": "storage",
+    "testo": "Uno studio di commercialisti vuole tenere il file server Windows in ufficio, ma sincronizzato con Azure Files, così che i file usati spesso restino in locale e gli altri stiano nel cloud.",
+    "opzioni": [
+      "Azure File Sync",
+      "AzCopy",
+      "Azure Storage Explorer",
+      "Azure Migrate"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Azure File Sync trasforma il file server Windows in una cache di una condivisione Azure Files: i file più usati restano in sede, la copia completa sta nel cloud. AzCopy e Storage Explorer copiano file, ma non mantengono una sincronizzazione continua."
+  },
+  {
+    "id": "q-101",
+    "argomento": "sicurezza",
+    "testo": "Un'azienda sposta su macchine virtuali Azure un'applicazione datata che richiede l'aggiunta al dominio, LDAP e Kerberos. Non vuole installare né gestire controller di dominio propri.",
+    "opzioni": [
+      "Microsoft Entra Connect",
+      "Microsoft Entra Domain Services",
+      "Accesso condizionale",
+      "Azure Key Vault"
+    ],
+    "indiceCorretto": 1,
+    "spiegazione": "Entra Domain Services offre servizi di dominio gestiti (aggiunta al dominio, LDAP, Kerberos, Criteri di gruppo) senza controller di dominio da mantenere. Entra Connect invece sincronizza un Active Directory già esistente con il cloud."
+  },
+  {
+    "id": "q-102",
+    "argomento": "sicurezza",
+    "testo": "Una società di consulenza deve dare ai collaboratori di un'azienda partner l'accesso a un'applicazione interna. I collaboratori devono entrare con le proprie credenziali aziendali, senza ricevere nuovi account e password.",
+    "opzioni": [
+      "Creare per ognuno un account interno con password condivisa",
+      "Microsoft Entra Domain Services",
+      "Le identità esterne di Microsoft Entra, con la collaborazione B2B",
+      "Privileged Identity Management"
+    ],
+    "indiceCorretto": 2,
+    "spiegazione": "Con le identità esterne e la collaborazione B2B si invitano utenti di altre organizzazioni, che accedono con le proprie credenziali. L'azienda decide a cosa possono accedere senza gestire le loro password."
+  },
+  {
+    "id": "q-103",
+    "argomento": "sicurezza",
+    "testo": "Un'azienda vuole che i dipendenti accedano al PC aziendale senza digitare una password, usando il riconoscimento del volto o l'impronta digitale.",
+    "opzioni": [
+      "Single sign-on",
+      "Controllo degli accessi in base al ruolo",
+      "Accesso condizionale",
+      "Windows Hello for Business"
+    ],
+    "indiceCorretto": 3,
+    "spiegazione": "Windows Hello for Business è uno dei metodi senza password supportati da Microsoft Entra, insieme all'app Microsoft Authenticator e alle chiavi di sicurezza FIDO2. Il single sign-on riduce il numero di accessi, ma non elimina la password."
+  },
+  {
+    "id": "q-104",
+    "argomento": "costi",
+    "testo": "La stessa macchina virtuale, con la stessa taglia e lo stesso sistema operativo, ha un prezzo orario diverso in due regioni. Perché?",
+    "opzioni": [
+      "In una delle due regioni la macchina riceve più CPU",
+      "I prezzi variano da regione a regione, per costi locali come energia, tasse e infrastruttura",
+      "Una delle due regioni è sempre in anteprima",
+      "Il prezzo dipende dal numero di utenti che usano il portale"
+    ],
+    "indiceCorretto": 1,
+    "spiegazione": "La regione è uno dei fattori che influenzano i costi: la stessa risorsa può costare di più o di meno a seconda di dove la si crea. Per questo il Pricing Calculator chiede sempre la regione."
+  },
+  {
+    "id": "q-105",
+    "argomento": "costi",
+    "testo": "Quale di queste scelte fa aumentare il costo di un account di archiviazione?",
+    "opzioni": [
+      "Aggiungere un tag con il nome del reparto",
+      "Spostarlo in un altro gruppo di risorse",
+      "Passare dalla ridondanza LRS alla ridondanza GRS",
+      "Consultarne la spesa in Cost Management"
+    ],
+    "indiceCorretto": 2,
+    "spiegazione": "Più copie e in più regioni significano più costo: GRS costa più di LRS. Tag, gruppi di risorse e Cost Management non hanno costo proprio."
+  },
+  {
+    "id": "q-106",
+    "argomento": "costi",
+    "testo": "Una macchina virtuale viene spenta dall'interno del sistema operativo, ma non viene deallocata dal portale. Si continua a pagare il calcolo?",
+    "opzioni": [
+      "Sì",
+      "No"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Sì. Se la macchina è solo arrestata, Azure le tiene riservate CPU e memoria e il calcolo continua a costare. Per smettere di pagarlo bisogna deallocarla, per esempio con il pulsante Arresta del portale.",
+    "ordineFisso": true
+  },
+  {
+    "id": "q-107",
+    "argomento": "costi",
+    "testo": "Alla fine di un progetto di prova restano in giro dischi, indirizzi IP pubblici e macchine dimenticate, che continuano a costare. Quale abitudine evita il problema?",
+    "opzioni": [
+      "Tenere ogni progetto in un gruppo di risorse dedicato ed eliminarlo a fine progetto",
+      "Creare tutte le risorse nella stessa regione",
+      "Usare solo macchine virtuali Spot",
+      "Assegnare il ruolo Reader a tutti gli utenti"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Eliminando il gruppo di risorse si eliminano tutte le risorse che contiene, comprese quelle dimenticate. Un budget con avviso in Cost Management aiuta ad accorgersene in tempo."
+  },
+  {
+    "id": "q-108",
+    "argomento": "costi",
+    "testo": "Un'azienda usa una soluzione di un fornitore terzo acquistata dall'Azure Marketplace. Che cosa paga?",
+    "opzioni": [
+      "Solo le risorse Azure, perché il software del Marketplace è sempre gratuito",
+      "Solo il fornitore, perché le risorse Azure sono incluse",
+      "Nulla per il primo anno",
+      "Le risorse Azure usate e, in aggiunta, il software o il servizio del fornitore"
+    ],
+    "indiceCorretto": 3,
+    "spiegazione": "Il Marketplace è uno dei fattori di costo: oltre ai servizi Azure su cui gira la soluzione, si può pagare anche la licenza o il servizio del fornitore terzo."
+  },
+  {
+    "id": "q-109",
+    "argomento": "governance",
+    "testo": "Un'azienda vuole sapere dove si trovano i dati sensibili, come i numeri di carta di credito, sparsi tra Azure, database in sede e Microsoft 365, e classificarli in un unico catalogo.",
+    "opzioni": [
+      "Azure Policy",
+      "Microsoft Defender for Cloud",
+      "Microsoft Purview",
+      "Azure Key Vault"
+    ],
+    "indiceCorretto": 2,
+    "spiegazione": "Microsoft Purview scopre, classifica e cataloga i dati in ambienti diversi, anche fuori da Azure, e mostra dove si trovano quelli sensibili."
+  },
+  {
+    "id": "q-110",
+    "argomento": "governance",
+    "testo": "Qual è la differenza principale tra Microsoft Purview e Azure Policy?",
+    "opzioni": [
+      "Purview governa i dati, Policy governa la configurazione delle risorse",
+      "Purview governa le risorse, Policy governa i dati",
+      "Purview riguarda solo i costi, Policy solo la sicurezza",
+      "Nessuna, Purview è il nuovo nome di Azure Policy"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Purview si occupa dei dati: dove sono, come sono classificati, da dove arrivano. Azure Policy si occupa delle risorse: come devono essere configurate e quali si possono creare."
+  },
+  {
+    "id": "q-111",
+    "argomento": "governance",
+    "testo": "Che cosa si intende per infrastruttura come codice?",
+    "opzioni": [
+      "Scrivere il codice dell'applicazione direttamente su una macchina virtuale",
+      "Descrivere l'infrastruttura in file di codice, versionabili, da cui viene creata in modo ripetibile",
+      "Creare le risorse a mano dal portale e documentarle in un file di testo",
+      "Usare solo servizi serverless, senza infrastruttura"
+    ],
+    "indiceCorretto": 1,
+    "spiegazione": "Con l'infrastruttura come codice le risorse sono descritte in file che si salvano in un repository come il resto del codice. Lo stesso file produce sempre lo stesso ambiente, senza passaggi manuali."
+  },
+  {
+    "id": "q-112",
+    "argomento": "governance",
+    "testo": "Un template ARM descrive lo stato finale che si vuole ottenere, non la sequenza di comandi per arrivarci. Come si chiama questo approccio?",
+    "opzioni": [
+      "Imperativo",
+      "Interattivo",
+      "Manuale",
+      "Dichiarativo"
+    ],
+    "indiceCorretto": 3,
+    "spiegazione": "È l'approccio dichiarativo: si dice cosa si vuole, e Resource Manager decide come crearlo e in che ordine. Uno script di comandi, che elenca i passi uno dopo l'altro, sarebbe imperativo."
+  },
+  {
+    "id": "q-113",
+    "argomento": "governance",
+    "testo": "Che si usi il portale, Azure CLI, PowerShell o un SDK, ogni richiesta di creare o modificare una risorsa passa sempre dallo stesso servizio. Quale?",
+    "opzioni": [
+      "Azure Resource Manager",
+      "Azure Monitor",
+      "Azure Advisor",
+      "Microsoft Entra ID"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Azure Resource Manager è il livello di distribuzione e gestione di Azure: riceve tutte le richieste, verifica l'autenticazione e i permessi, poi agisce sulle risorse. Per questo il risultato è lo stesso qualunque strumento si usi."
+  },
+  {
+    "id": "q-114",
+    "argomento": "governance",
+    "testo": "Su un gruppo di risorse viene applicato un blocco ReadOnly. Che cosa si può ancora fare sulle risorse che contiene?",
+    "opzioni": [
+      "Modificarle, ma non eliminarle",
+      "Solo leggerle: niente modifiche e niente eliminazioni",
+      "Eliminarle, ma non modificarle",
+      "Tutto, se si ha il ruolo di proprietario"
+    ],
+    "indiceCorretto": 1,
+    "spiegazione": "ReadOnly permette solo la lettura. CanNotDelete invece permette di modificare ma non di eliminare. I blocchi valgono per tutti, proprietari compresi, e vengono ereditati dalle risorse del gruppo."
+  },
+  {
+    "id": "q-115",
+    "argomento": "monitor",
+    "testo": "Il team di un e-commerce vuole ricevere un'email quando la CPU di una macchina virtuale resta sopra l'80% per più di 10 minuti.",
+    "opzioni": [
+      "Azure Service Health",
+      "Gli avvisi di Azure Monitor",
+      "Azure Advisor",
+      "Azure Policy"
+    ],
+    "indiceCorretto": 1,
+    "spiegazione": "Gli avvisi di Azure Monitor controllano metriche e log e, quando una condizione si verifica, avviano un'azione come un'email o un SMS. Service Health avvisa invece sui problemi della piattaforma Azure, non sul carico delle tue macchine."
+  },
+  {
+    "id": "q-116",
+    "argomento": "monitor",
+    "testo": "Un amministratore vuole scrivere interrogazioni sui log raccolti da decine di risorse, per esempio per trovare tutti gli errori dell'ultima notte.",
+    "opzioni": [
+      "Azure Advisor",
+      "Service Trust Portal",
+      "Log Analytics",
+      "Azure Service Health"
+    ],
+    "indiceCorretto": 2,
+    "spiegazione": "Log Analytics è lo strumento di Azure Monitor per interrogare i log raccolti, con il linguaggio KQL (Kusto Query Language)."
+  },
+  {
+    "id": "q-117",
+    "argomento": "monitor",
+    "testo": "Gli sviluppatori di una web app vogliono vedere i tempi di risposta delle pagine, le eccezioni e le chiamate lente verso il database.",
+    "opzioni": [
+      "Application Insights",
+      "Azure Arc",
+      "Azure Policy",
+      "Azure Advisor"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Application Insights, parte di Azure Monitor, misura le prestazioni delle applicazioni: richieste, tempi di risposta, errori e dipendenze come database e API esterne."
+  },
+  {
+    "id": "q-118",
+    "argomento": "monitor",
+    "testo": "Un amministratore abituato a Bash vuole gestire Azure dalla riga di comando, con comandi come az vm create.",
+    "opzioni": [
+      "Azure PowerShell",
+      "Il portale di Azure",
+      "Azure Advisor",
+      "Azure CLI"
+    ],
+    "indiceCorretto": 3,
+    "spiegazione": "I comandi che iniziano con az appartengono ad Azure CLI, comoda per chi usa Bash. Azure PowerShell usa invece cmdlet come New-AzVM. Le due fanno le stesse cose: cambia la sintassi."
+  },
+  {
+    "id": "q-119",
+    "argomento": "monitor",
+    "testo": "In Azure Cloud Shell si possono usare sia Azure CLI sia Azure PowerShell senza installare nulla sul proprio computer?",
+    "opzioni": [
+      "Sì",
+      "No"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Sì. Cloud Shell gira nel browser, è già autenticata e offre sia Bash con Azure CLI sia PowerShell con i moduli di Azure.",
+    "ordineFisso": true
+  },
+  {
+    "id": "q-120",
+    "argomento": "monitor",
+    "testo": "Quale affermazione sul portale di Azure è corretta?",
+    "opzioni": [
+      "È un'interfaccia web per creare, gestire e monitorare le risorse, con dashboard personalizzabili",
+      "Va installato su ogni computer da cui si vuole gestire Azure",
+      "Serve solo a consultare le risorse, non a crearle",
+      "È disponibile solo per le regioni sovrane"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Il portale è l'interfaccia web di Azure: si apre dal browser, permette di creare e gestire le risorse e di comporre dashboard. Da lì si apre anche Cloud Shell."
+  },
+  {
+    "id": "q-121",
+    "argomento": "monitor",
+    "testo": "Un amministratore vuole sapere se una sua specifica macchina virtuale non è raggiungibile per un problema della piattaforma Azure.",
+    "opzioni": [
+      "Azure Status",
+      "Log Analytics",
+      "Resource Health, parte di Azure Service Health",
+      "Azure Advisor"
+    ],
+    "indiceCorretto": 2,
+    "spiegazione": "Azure Service Health ha tre livelli: Azure Status mostra lo stato globale per tutti, Service Health i problemi che toccano i tuoi servizi e le tue regioni, Resource Health lo stato delle tue singole risorse."
   }
 ]
