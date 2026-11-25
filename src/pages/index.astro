@@ -1,5 +1,5 @@
 ---
-import { getCollection, type CollectionEntry  } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { Cloud, Globe, Cpu, Network, Database, ShieldCheck, PiggyBank, Scale, Activity } from '@lucide/astro';
 
@@ -9,44 +9,103 @@ const domande = await getCollection('domande');
 
 type NomeIcona = CollectionEntry<'argomenti'>['data']['icona']; //come fare argomenti.data.icon
 const icone: Record<NomeIcona, typeof Cloud> = {
-	Cloud, Globe, Cpu, Network, Database, ShieldCheck, PiggyBank, Scale, Activity,
+    Cloud, Globe, Cpu, Network, Database, ShieldCheck, PiggyBank, Scale, Activity,
 }
 
 const elenco = argomenti.map((argomento) => ({
-	id: argomento.id,
-	nome: argomento.data.nome,
-	Icona: icone[argomento.data.icona],
-	numFlashcard: flashcards.filter((fc) => fc.data.argomento.id === argomento.id).length,
-	numDomande: domande.filter((d) => d.data.argomento.id === argomento.id).length,
+    id: argomento.id,
+    nome: argomento.data.nome,
+    Icona: icone[argomento.data.icona],
+    numFlashcard: flashcards.filter((fc) => fc.data.argomento.id === argomento.id).length,
+    numDomande: domande.filter((d) => d.data.argomento.id === argomento.id).length,
 }))
 ---
 
 <Base titolo="Home">
     <h1>AZ-900 Studio</h1>
-	<p>Ripasso per l'esame Microsoft Azure Fundamentals.</p>
-    <a href="/simulazione">Simulazione</a>
-	<ul class="griglia">
-		{elenco.map((argomento) => (
-			<li>
-				<a class="scheda" href={`/argomenti/${argomento.id}`}>
-					<span class="icona">
-						<argomento.Icona size={28} stroke-width={1.75} />
-					</span>
-					<span class="nome">{argomento.nome}</span>
-					<span class="conteggi">
-						{argomento.numFlashcard} flashcard | {argomento.numDomande} domande
-					</span>
-				</a>
-			</li>
-		))}
-	</ul>
+    <p class="introduzione">Ripasso per l'esame Microsoft Azure Fundamentals.</p>
+
+    <!-- Riquadro della simulazione: fuori dalla griglia, quindi niente link dentro link -->
+    <section class="simulazione">
+        <div>
+            <h2>Simulazione d'esame</h2>
+            <p>
+                Domande da tutti gli argomenti con timer e il punteggio alla fine della simulazione.
+                In archivio {domande.length} domande.
+            </p>
+        </div>
+        <a class="pulsante" href="/simulazione">Inizia una simulazione</a>
+    </section>
+
+    <h2 class="titolo-sezione">Argomenti</h2>
+    <ul class="griglia">
+        {elenco.map((argomento) => (
+            <li>
+                <a class="scheda" href={`/argomenti/${argomento.id}`}>
+                    <span class="icona">
+                        <argomento.Icona size={28} stroke-width={1.75} />
+                    </span>
+                    <span class="nome">{argomento.nome}</span>
+                    <span class="conteggi">
+                        {argomento.numFlashcard} flashcard | {argomento.numDomande} domande
+                    </span>
+                </a>
+            </li>
+        ))}
+    </ul>
 </Base>
 
 <style>
+    .introduzione {
+        margin-top: -0.5rem;
+        color: var(--colore-testo-tenue);
+    }
+
+    .simulazione {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-top: 1.5rem;
+        padding: 1.25rem 1.5rem;
+        /* verde acqua molto chiaro: si distingue dalle schede bianche */
+        background: color-mix(in srgb, var(--colore-accento) 8%, white);
+        border: 1px solid color-mix(in srgb, var(--colore-accento) 35%, white);
+        border-radius: var(--raggio);
+    }
+
+    .simulazione h2 {
+        margin: 0 0 0.35rem;
+        font-size: 1.2rem;
+    }
+
+    .simulazione p {
+        margin: 0;
+        color: var(--colore-testo-tenue);
+    }
+
+    /* Da 600px in su testo a sinistra e pulsante a destra */
+    @media (min-width: 600px) {
+        .simulazione {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .simulazione .pulsante {
+            flex-shrink: 0;
+        }
+    }
+
+    .titolo-sezione {
+        margin: 2rem 0 0;
+        font-size: 1.2rem;
+    }
+
     .griglia {
         list-style: none;
         padding: 0;
-        margin: 1.5rem 0 0;
+        margin: 1rem 0 0;
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
         gap: 1rem;
@@ -69,7 +128,7 @@ const elenco = argomenti.map((argomento) => ({
 
     .scheda:hover {
         border-color: var(--colore-accento);
-        transform: translateY(-2px); 
+        transform: translateY(-2px);
     }
 
     .scheda:focus-visible {
@@ -86,8 +145,8 @@ const elenco = argomenti.map((argomento) => ({
         color: var(--colore-testo-tenue);
     }
 
-	.icona {
-		display: flex;
-		color: var(--colore-accento);
-	}
+    .icona {
+        display: flex;
+        color: var(--colore-accento);
+    }
 </style>

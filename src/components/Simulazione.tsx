@@ -1,7 +1,8 @@
 import { type Domanda } from "../lib/quiz";
 import { useState, useEffect } from "react";
-import { mescolaOpzioni } from '../lib/quiz'
-import { mescola } from '../lib/mescola'
+import { mescolaOpzioni } from '../lib/quiz';
+import { mescola } from '../lib/mescola';
+import stili from "./Quiz.module.css";
 
 interface Props {
     domande: Domanda[];
@@ -10,15 +11,15 @@ interface Props {
 // Scelte possibili per il numero di domande
 const SCELTE = [10, 15, 20, 25, 30, 40, 50, 60];
 
-export default function Simulazione ( {domande}: Props){
+export default function Simulazione({ domande }: Props) {
     const [numeroDomande, setNumeroDomande] = useState(20);
     const [minuti, setMinuti] = useState(20);
     const [prova, setProva] = useState<Domanda[] | null>(null);
     const [indice, setIndice] = useState(0);
-    const [risposte, setRisposte] = useState<Record<string, number>>({}); 
+    const [risposte, setRisposte] = useState<Record<string, number>>({});
     const [consegnato, setConsegnato] = useState(false);
     const [scadenza, setScadenza] = useState<number | null>(null);
-    const [adesso, setAdesso] =useState<number>(Date.now());
+    const [adesso, setAdesso] = useState<number>(Date.now());
 
     const scelteValide = SCELTE.filter((n) => n <= domande.length);
 
@@ -27,14 +28,14 @@ export default function Simulazione ( {domande}: Props){
         setMinuti(n);
     }
 
-    function estraiDomande(){
-        setProva(mescola(domande).slice(0,numeroDomande).map(mescolaOpzioni));
+    function estraiDomande() {
+        setProva(mescola(domande).slice(0, numeroDomande).map(mescolaOpzioni));
         const ora = Date.now();
-        setScadenza(ora + (minuti * 60 * 1000) );
+        setScadenza(ora + (minuti * 60 * 1000));
         setAdesso(ora);
     }
 
-    function nuovaSimulazione(){
+    function nuovaSimulazione() {
         setProva(null);
         setScadenza(null);
         setConsegnato(false);
@@ -50,7 +51,7 @@ export default function Simulazione ( {domande}: Props){
         const id = setInterval(() => {
             const ora = Date.now();
             setAdesso(ora);
-            if((scadenza - ora) <= 0)
+            if ((scadenza - ora) <= 0)
                 setConsegnato(true);
         }, 1000);
 
@@ -70,6 +71,9 @@ export default function Simulazione ( {domande}: Props){
 
         const tempoRimasto = `${minutiRimasti}:${String(secondiDelMinuto).padStart(2, '0')}`;
 
+        // Percentuale di domande a cui hai già risposto, per la barra
+        const avanzamento = (numeroRisposte / prova.length) * 100;
+
         function rispondi(scelta: number) {
             setRisposte({ ...risposte, [domanda.id]: scelta });
         }
@@ -78,63 +82,92 @@ export default function Simulazione ( {domande}: Props){
             const giuste = prova.filter((d) => risposte[d.id] === d.indiceCorretto).length;
             const incorrette = prova.filter((d) => risposte[d.id] !== d.indiceCorretto);
             const superato = (giuste / prova.length) * 100 >= 70;
+            const percentuale = Math.round((giuste / prova.length) * 100);
             return (
-                <div>
-                    <h2>Risultato</h2>
-                    <p>
-                        Hai risposto correttamente a {giuste} domande su {prova.length}:
-                        prova {superato ? 'superata' : 'non superata'} (soglia 70%).
-                    </p>
+                <div className={stili.quiz}>
+                    <div className={stili.carta}>
+                        <h2 className={stili.testo}>Risultato</h2>
+                        <p className={stili.punteggio}>
+                            <span className={stili.percentuale}>{percentuale}%</span>
+                            <span className={`${stili.badge} ${superato ? stili.badgeSi : stili.badgeNo}`}>
+                                {superato ? 'Superata' : 'Non superata'}
+                            </span>
+                        </p>
+                        <p className={stili.spiegazione}>
+                            {giuste} risposte giuste su {prova.length}, soglia 70%.
+                        </p>
+                    </div>
 
                     {incorrette.length > 0 && (
                         <>
-                            <h3>Da ripassare</h3>
-                            <ul>
+                            <h3 className={stili.sottotitolo}>Da ripassare</h3>
+                            <ul className={stili.ripasso}>
                                 {incorrette.map((d) => (
-                                    <li key={d.id}>
-                                        <p>{d.testo}</p>
+                                    <li key={d.id} className={stili.voce}>
+                                        <p className={stili.voceTesto}>{d.testo}</p>
                                         <p>
                                             La tua risposta:{' '}
-                                            {risposte[d.id] !== undefined
-                                                ? d.opzioni[risposte[d.id]]
-                                                : 'nessuna risposta'}
+                                            <span className={stili.tuaRisposta}>
+                                                {risposte[d.id] !== undefined
+                                                    ? d.opzioni[risposte[d.id]]
+                                                    : 'nessuna risposta'}
+                                            </span>
                                         </p>
-                                        <p>Risposta corretta: {d.opzioni[d.indiceCorretto]}</p>
-                                        <p>{d.spiegazione}</p>
+                                        <p>
+                                            Risposta corretta:{' '}
+                                            <span className={stili.rispostaCorretta}>{d.opzioni[d.indiceCorretto]}</span>
+                                        </p>
+                                        <p className={stili.spiegazione}>{d.spiegazione}</p>
                                     </li>
                                 ))}
                             </ul>
                         </>
                     )}
-                    <button type="button" onClick={() => nuovaSimulazione()}>Ricomincia</button>
+
+                    <div className={stili.azioni}>
+                        <button type="button" className={stili.primario} onClick={() => nuovaSimulazione()}>
+                            Ricomincia
+                        </button>
+                    </div>
                 </div>
             );
         }
 
         return (
-            <div>
-                <p>
-                    Domanda {indice + 1} di {prova.length}, risposte date: {numeroRisposte} 
-                </p>
-                <p>Tempo rimasto: {tempoRimasto}</p>
-                <h2>{domanda.testo}</h2>
-                <ul>
-                    {domanda.opzioni.map((opzione, i) => (
-                        <li key={i}>
-                            <label>
-                                <input
-                                    type="radio"
-                                    name={domanda.id}
-                                    checked={risposte[domanda.id] === i}
-                                    onChange={() => rispondi(i)}
-                                />
-                                {opzione}
-                            </label>
-                        </li>
-                    ))}
-                </ul>
+            <div className={stili.quiz}>
+                <div className={stili.intestazione}>
+                    <span>Domanda {indice + 1} di {prova.length}, risposte date: {numeroRisposte}</span>
+                    {/* Nell'ultimo minuto il timer diventa rosso */}
+                    <span className={`${stili.timer} ${secondiRimasti < 60 ? stili.timerUrgente : ''}`}>
+                        Tempo rimasto: {tempoRimasto}
+                    </span>
+                </div>
+                <div className={stili.barra}>
+                    <div className={stili.barraPiena} style={{ width: `${avanzamento}%` }} />
+                </div>
 
-                <div>
+                <div className={stili.carta}>
+                    <h2 className={stili.testo}>{domanda.testo}</h2>
+                    <ul className={stili.opzioni}>
+                        {domanda.opzioni.map((opzione, i) => (
+                            <li key={i}>
+                                <label
+                                    className={`${stili.opzione} ${risposte[domanda.id] === i ? stili.opzioneScelta : ''}`}
+                                >
+                                    <input
+                                        type="radio"
+                                        name={domanda.id}
+                                        checked={risposte[domanda.id] === i}
+                                        onChange={() => rispondi(i)}
+                                    />
+                                    {opzione}
+                                </label>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+
+                <div className={stili.navigazione}>
                     <button
                         type="button"
                         onClick={() => setIndice(indice - 1)}
@@ -151,42 +184,52 @@ export default function Simulazione ( {domande}: Props){
                     </button>
                 </div>
 
-                <button type="button" onClick={() => setConsegnato(true)}>Consegna</button>
+                <div className={stili.azioni}>
+                    <button type="button" className={stili.primario} onClick={() => setConsegnato(true)}>
+                        Consegna
+                    </button>
+                </div>
             </div>
         );
     }
 
     return (
-        <div>
-            <h2>Prepara la simulazione</h2>
+        <div className={stili.quiz}>
+            <div className={stili.carta}>
+                <h2 className={stili.testo}>Prepara la simulazione</h2>
 
-            <label>
-                Numero di domande{' '}
-                <select
-                    value={numeroDomande}
-                    onChange={(e) => cambiaNumero(Number(e.target.value))}
-                >
-                    {scelteValide.map((n) => (
-                        <option key={n} value={n}>{n}</option>
-                    ))}
-                </select>
-            </label>
+                <div className={stili.campi}>
+                    <label className={stili.campo}>
+                        Numero di domande
+                        <select
+                            value={numeroDomande}
+                            onChange={(e) => cambiaNumero(Number(e.target.value))}
+                        >
+                            {scelteValide.map((n) => (
+                                <option key={n} value={n}>{n}</option>
+                            ))}
+                        </select>
+                    </label>
 
-            <label>
-                Minuti{' '}
-                <input
-                    type="number"
-                    min={1}
-                    value={minuti}
-                    onChange={(e) => setMinuti(Number(e.target.value))}
-                />
-            </label>
+                    <label className={stili.campo}>
+                        Minuti
+                        <input
+                            type="number"
+                            min={1}
+                            value={minuti}
+                            onChange={(e) => setMinuti(Number(e.target.value))}
+                        />
+                    </label>
+                </div>
 
-            <p>Tempo consigliato: {numeroDomande} minuti. Domande disponibili: {domande.length}.</p>
+                <p className={stili.suggerimento}>
+                    Tempo consigliato: {numeroDomande} minuti. Domande disponibili: {domande.length}.
+                </p>
+            </div>
 
-            <button type="button" onClick={estraiDomande}>Inizia</button>
+            <div className={stili.azioni}>
+                <button type="button" className={stili.primario} onClick={estraiDomande}>Inizia</button>
+            </div>
         </div>
     );
-
 }
-

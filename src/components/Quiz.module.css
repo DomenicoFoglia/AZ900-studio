@@ -1,0 +1,272 @@
+/* Stili condivisi da Quiz.tsx e Simulazione.tsx */
+
+.quiz {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.intestazione {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--colore-testo-tenue);
+}
+
+.timer {
+    font-weight: 600;
+    color: var(--colore-testo);
+    font-variant-numeric: tabular-nums;
+}
+
+.timerUrgente {
+    color: var(--colore-errore);
+}
+
+.barra {
+    height: 6px;
+    border-radius: 3px;
+    overflow: hidden;
+    background: var(--colore-bordo);
+}
+
+.barraPiena {
+    height: 100%;
+    background: var(--colore-accento);
+    transition: width 0.2s;
+}
+
+.carta {
+    padding: 1.5rem;
+    background: var(--colore-superficie);
+    border: 1px solid var(--colore-bordo);
+    border-radius: var(--raggio);
+    box-shadow: var(--ombra);
+}
+
+.testo {
+    margin: 0 0 1rem;
+    font-size: 1.15rem;
+    line-height: 1.4;
+    font-weight: 600;
+}
+
+.opzioni {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.opzione {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 44px;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid var(--colore-bordo);
+    border-radius: var(--raggio);
+    cursor: pointer;
+    transition: border-color 0.15s, background-color 0.15s;
+}
+
+.opzione:hover {
+    border-color: var(--colore-accento);
+}
+
+.opzione input {
+    flex-shrink: 0;
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0;
+    accent-color: var(--colore-accento);
+}
+
+.opzione:has(input:focus-visible) {
+    outline: 2px solid var(--colore-accento);
+    outline-offset: 2px;
+}
+
+.opzione.opzioneScelta {
+    border-color: var(--colore-accento);
+    background: color-mix(in srgb, var(--colore-accento) 8%, white);
+}
+
+.opzione.opzioneGiusta {
+    border-color: var(--colore-successo);
+    background: color-mix(in srgb, var(--colore-successo) 10%, white);
+}
+
+.opzione.opzioneSbagliata {
+    border-color: var(--colore-errore);
+    background: color-mix(in srgb, var(--colore-errore) 10%, white);
+}
+
+.feedback {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--colore-bordo);
+}
+
+.esito {
+    margin: 0;
+    font-weight: 700;
+}
+
+.esitoGiusto {
+    color: var(--colore-successo);
+}
+
+.esitoSbagliato {
+    color: var(--colore-errore);
+}
+
+.spiegazione {
+    margin: 0.5rem 0 0;
+    color: var(--colore-testo-tenue);
+}
+
+.navigazione {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.azioni {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.navigazione button,
+.azioni button {
+    min-height: 44px;
+}
+
+.primario {
+    background: var(--colore-accento);
+    border-color: var(--colore-accento);
+    color: white;
+    font-weight: 600;
+}
+
+.primario:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--colore-accento) 85%, black);
+    border-color: color-mix(in srgb, var(--colore-accento) 85%, black);
+}
+
+.campi {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+@media (min-width: 480px) {
+    .campi {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.campo select,
+.campo input {
+    min-height: 44px;
+    padding: 0.4rem 0.6rem;
+    font: inherit;
+    font-weight: normal;
+    color: var(--colore-testo);
+    background: var(--colore-superficie);
+    border: 1px solid var(--colore-bordo);
+    border-radius: var(--raggio);
+}
+
+.campo select:focus-visible,
+.campo input:focus-visible {
+    outline: 2px solid var(--colore-accento);
+    outline-offset: 2px;
+}
+
+.suggerimento {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--colore-testo-tenue);
+}
+
+.punteggio {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 0.75rem;
+    margin: 0;
+}
+
+.percentuale {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.badge {
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.badgeSi {
+    background: color-mix(in srgb, var(--colore-successo) 12%, white);
+    color: var(--colore-successo);
+}
+
+.badgeNo {
+    background: color-mix(in srgb, var(--colore-errore) 12%, white);
+    color: var(--colore-errore);
+}
+
+.sottotitolo {
+    margin: 0.5rem 0 0;
+    font-size: 1.1rem;
+}
+
+.ripasso {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.voce {
+    padding: 1rem 1.25rem;
+    background: var(--colore-superficie);
+    border: 1px solid var(--colore-bordo);
+    border-radius: var(--raggio);
+}
+
+.voce p {
+    margin: 0.35rem 0 0;
+}
+
+.voce .voceTesto {
+    margin: 0;
+    font-weight: 600;
+}
+
+.tuaRisposta {
+    color: var(--colore-errore);
+}
+
+.rispostaCorretta {
+    color: var(--colore-successo);
+}

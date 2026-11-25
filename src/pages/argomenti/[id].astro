@@ -11,7 +11,7 @@ export async function getStaticPaths(){
         params: { id: argomento.id },
         props: {
             nome: argomento.data.nome,
-            flashcards: flashcards.filter((fc) => fc.data.argomento.id === argomento.id), 
+            flashcards: flashcards.filter((fc) => fc.data.argomento.id === argomento.id),
         },
     }));
 }
@@ -23,10 +23,11 @@ const { nome, flashcards } = Astro.props;
 
 <Base titolo={nome}>
     <h1>{nome}</h1>
+    <!-- .pulsante è definito in global.css: è lo stesso della home -->
     <p class="azioni">
         <span>{flashcards.length} flashcard</span>
         <a class="pulsante" href={`/argomenti/${Astro.params.id}/flashcard`}>Studia con le flashcard</a>
-        <a class="pulsante" href={`/argomenti/${Astro.params.id}/quiz`}>Esercitati con il  quiz</a>
+        <a class="pulsante" href={`/argomenti/${Astro.params.id}/quiz`}>Esercitati con il quiz</a>
     </p>
     <dl class="glossario">
         {flashcards.map((fc) => (
@@ -49,19 +50,6 @@ const { nome, flashcards } = Astro.props;
         justify-content: space-between;
         gap: 1rem;
         color: var(--colore-testo-tenue);
-    }
-
-    .pulsante {
-        padding: 0.6rem 1.1rem;
-        background: var(--colore-accento);
-        color: #fff;
-        border-radius: var(--raggio);
-        font-weight: 600;
-        text-decoration: none;
-    }
-
-    .pulsante:hover {
-        filter: brightness(1.15);
     }
 
     .glossario {
