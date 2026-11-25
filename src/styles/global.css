@@ -106,3 +106,27 @@ header {
     outline: 2px solid var(--colore-accento);
     outline-offset: 2px;
 }
+
+.salta {
+    position: absolute;
+    left: 1rem;
+    top: -3rem;
+    padding: 0.5rem 1rem;
+    background: var(--colore-accento);
+    color: #fff;
+    border-radius: var(--raggio);
+    z-index: 10;
+}
+
+.salta:focus {
+    top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}

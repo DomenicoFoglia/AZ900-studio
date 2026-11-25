@@ -44,15 +44,12 @@ export default function Quiz({ domande }: Props) {
     const haRisposto = risposte[domanda.id] !== undefined;
     const giusta = risposte[domanda.id] === domanda.indiceCorretto;
 
-    // Percentuale di domande a cui hai già risposto, per la barra
     const avanzamento = (Object.keys(risposte).length / quiz.length) * 100;
 
     function rispondi(scelta: number) {
         setRisposte({ ...risposte, [domanda.id]: scelta });
     }
 
-    // Classi CSS di un'opzione. Prima della risposta: evidenzia quella scelta.
-    // Dopo: la corretta in verde e, se hai sbagliato, la tua in rosso.
     function classeOpzione(i: number) {
         const classi = [stili.opzione];
         if (risposte[domanda.id] === i) classi.push(stili.opzioneScelta);
@@ -89,7 +86,6 @@ export default function Quiz({ domande }: Props) {
                     ))}
                 </ul>
 
-                {/* aria-live: il lettore di schermo legge l'esito quando compare */}
                 <div aria-live="polite">
                     {haRisposto && (
                         <div className={stili.feedback}>
