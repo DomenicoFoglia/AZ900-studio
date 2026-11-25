@@ -796,5 +796,352 @@
     ],
     "indiceCorretto": 0,
     "spiegazione": "L'eliminazione di un gruppo di risorse cancella tutto il suo contenuto. È il motivo per cui conviene tenere gli esperimenti in un gruppo dedicato."
+  },
+  {
+    "id": "q-063",
+    "argomento": "concetti",
+    "testo": "Quale descrizione corrisponde meglio al cloud computing?",
+    "opzioni": [
+      "Server, storage, rete e software forniti via Internet e pagati in base all'uso",
+      "Server acquistati dall'azienda e installati nel proprio datacenter",
+      "Hardware dedicato noleggiato con un canone fisso pluriennale",
+      "Software installato solo sui computer dei dipendenti"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Il cloud computing è la fornitura di servizi di calcolo tramite Internet, con pagamento legato al consumo. Le altre opzioni descrivono modelli in cui l'azienda compra o immobilizza l'hardware."
+  },
+  {
+    "id": "q-064",
+    "argomento": "concetti",
+    "testo": "Una banca vuole offrire ai propri reparti risorse di calcolo in self-service, ma l'infrastruttura deve essere usata esclusivamente dalla banca e restare nel suo datacenter.",
+    "opzioni": [
+      "Cloud pubblico",
+      "Cloud privato",
+      "Cloud ibrido",
+      "Software as a Service"
+    ],
+    "indiceCorretto": 1,
+    "spiegazione": "Infrastruttura dedicata a una sola organizzazione, con i vantaggi del self-service: è il cloud privato. In cambio la banca resta responsabile dell'hardware e della sua manutenzione."
+  },
+  {
+    "id": "q-065",
+    "argomento": "concetti",
+    "testo": "Una startup appena nata non ha soldi da investire in hardware, vuole partire in pochi giorni e pagare solo quello che usa.",
+    "opzioni": [
+      "Cloud privato",
+      "Cloud ibrido",
+      "Cloud pubblico",
+      "Datacenter in sede"
+    ],
+    "indiceCorretto": 2,
+    "spiegazione": "Nel cloud pubblico l'infrastruttura è del provider e condivisa tra più clienti: nessuna spesa iniziale, avvio rapido, pagamento a consumo."
+  },
+  {
+    "id": "q-066",
+    "argomento": "concetti",
+    "testo": "Un'azienda ha creato una macchina virtuale Windows in Azure. Chi deve installare gli aggiornamenti di sicurezza del sistema operativo?",
+    "opzioni": [
+      "Il cliente",
+      "Microsoft",
+      "Il produttore dell'hardware del datacenter",
+      "Nessuno, si aggiorna da sola per contratto"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "La macchina virtuale è IaaS: Microsoft gestisce il livello fisico e la virtualizzazione, il cliente il sistema operativo, le applicazioni e i dati. Le patch del sistema operativo sono quindi del cliente."
+  },
+  {
+    "id": "q-067",
+    "argomento": "concetti",
+    "testo": "Un gestionale usa Azure SQL Database. Chi si occupa delle patch del motore del database e del sistema operativo sottostante?",
+    "opzioni": [
+      "Il cliente",
+      "Microsoft",
+      "Il cliente per il motore, Microsoft per il sistema operativo",
+      "Lo sviluppatore dell'applicazione"
+    ],
+    "indiceCorretto": 1,
+    "spiegazione": "Azure SQL Database è PaaS: sistema operativo e motore del database sono gestiti da Microsoft. Al cliente restano i dati, gli accessi e la configurazione del database."
+  },
+  {
+    "id": "q-068",
+    "argomento": "concetti",
+    "testo": "Quale affermazione descrive il modello basato sul consumo?",
+    "opzioni": [
+      "Si paga un canone fisso indipendentemente dall'uso",
+      "Si acquista in anticipo la capacità necessaria per i picchi",
+      "Si paga solo per le risorse usate, senza costi iniziali per l'hardware",
+      "Le risorse sono gratuite per il primo anno e poi si comprano"
+    ],
+    "indiceCorretto": 2,
+    "spiegazione": "Nel modello a consumo non ci sono investimenti iniziali: si paga quello che si usa e si smette di pagare quando non serve più. È ciò che rende la spesa cloud una spesa operativa."
+  },
+  {
+    "id": "q-069",
+    "argomento": "concetti",
+    "testo": "Una macchina virtuale Azure resta arrestata e deallocata per tutto il mese. Nel modello a consumo, si paga il calcolo di quella macchina?",
+    "opzioni": [
+      "Sì",
+      "No"
+    ],
+    "indiceCorretto": 1,
+    "spiegazione": "No. Da deallocata la macchina non usa CPU e memoria, quindi il calcolo non si paga. Si continua però a pagare lo storage dei suoi dischi.",
+    "ordineFisso": true
+  },
+  {
+    "id": "q-070",
+    "argomento": "concetti",
+    "testo": "Un negozio online stagionale ha un traffico imprevedibile e non vuole prendere nessun impegno di durata. Quale modello di prezzo è il più adatto?",
+    "opzioni": [
+      "Riservazione di tre anni",
+      "Pagamento a consumo (pay-as-you-go)",
+      "Acquisto di server propri",
+      "Licenza perpetua del software"
+    ],
+    "indiceCorretto": 1,
+    "spiegazione": "Il pay-as-you-go non richiede impegni e segue l'uso reale. La riservazione costa meno all'ora, ma ha senso solo per carichi stabili e prevedibili per uno o tre anni."
+  },
+  {
+    "id": "q-071",
+    "argomento": "concetti",
+    "testo": "Quale affermazione sul serverless è corretta?",
+    "opzioni": [
+      "Il codice non gira su nessun server fisico",
+      "Bisogna prenotare in anticipo la capacità necessaria",
+      "Il codice gira solo sul dispositivo dell'utente",
+      "I server esistono, ma li gestisce il provider, che scala da solo e fa pagare per esecuzione"
+    ],
+    "indiceCorretto": 3,
+    "spiegazione": "\"Senza server\" vale dal punto di vista del cliente: i server ci sono, ma provisioning, scalabilità e manutenzione sono del provider. Si paga in base alle esecuzioni, come con Azure Functions."
+  },
+  {
+    "id": "q-072",
+    "argomento": "concetti",
+    "testo": "Il servizio di prenotazione delle visite di un ospedale deve restare raggiungibile anche quando un singolo componente si guasta, con un tempo di attività garantito da un contratto di servizio. Quale vantaggio del cloud descrive questo requisito?",
+    "opzioni": [
+      "Elasticità",
+      "Prevedibilità dei costi",
+      "Alta disponibilità",
+      "Gestibilità"
+    ],
+    "indiceCorretto": 2,
+    "spiegazione": "Restare raggiungibili nonostante i guasti, con una percentuale di attività garantita dallo SLA, è l'alta disponibilità."
+  },
+  {
+    "id": "q-073",
+    "argomento": "concetti",
+    "testo": "Il database di un'agenzia immobiliare rallenta. L'amministratore sposta la macchina virtuale su una taglia con più CPU e più memoria. Che tipo di intervento è?",
+    "opzioni": [
+      "Scalabilità verticale",
+      "Scalabilità orizzontale",
+      "Elasticità",
+      "Alta disponibilità"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Rendere più potente la stessa macchina è scalabilità verticale (scale up). Aggiungere altre macchine sarebbe scalabilità orizzontale."
+  },
+  {
+    "id": "q-074",
+    "argomento": "concetti",
+    "testo": "Durante i saldi un negozio online passa da 3 a 10 istanze identiche dell'applicazione, e alla fine dei saldi torna a 3.",
+    "opzioni": [
+      "Scalabilità verticale",
+      "Scalabilità orizzontale",
+      "Ripristino di emergenza",
+      "Prevedibilità delle prestazioni"
+    ],
+    "indiceCorretto": 1,
+    "spiegazione": "Aggiungere o togliere istanze identiche è scalabilità orizzontale (scale out e scale in). Se avvenisse da sola in base al carico, si parlerebbe anche di elasticità."
+  },
+  {
+    "id": "q-075",
+    "argomento": "concetti",
+    "testo": "Un'azienda replica la propria applicazione in un'altra regione Azure, così da poter ripartire se la regione principale subisce un disastro. Quale vantaggio del cloud sta sfruttando?",
+    "opzioni": [
+      "Prevedibilità dei costi",
+      "Gestibilità",
+      "Governance",
+      "Affidabilità"
+    ],
+    "indiceCorretto": 3,
+    "spiegazione": "L'affidabilità è la capacità di riprendersi da un guasto e continuare a funzionare. La presenza globale di Azure permette di distribuire le risorse in più regioni proprio per questo."
+  },
+  {
+    "id": "q-076",
+    "argomento": "concetti",
+    "testo": "Prima di approvare un progetto, il direttore finanziario vuole stimare con buona precisione la spesa mensile, usando il Pricing Calculator e i dati di consumo storici.",
+    "opzioni": [
+      "Prevedibilità dei costi",
+      "Prevedibilità delle prestazioni",
+      "Elasticità",
+      "Affidabilità"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Poter stimare e tenere sotto controllo la spesa è la prevedibilità dei costi. La prevedibilità delle prestazioni riguarda invece l'esperienza degli utenti, per esempio i tempi di risposta."
+  },
+  {
+    "id": "q-077",
+    "argomento": "concetti",
+    "testo": "Un portale per le iscrizioni universitarie mantiene tempi di risposta costanti anche quando migliaia di studenti si collegano insieme, grazie al bilanciamento del carico e alla scalabilità automatica.",
+    "opzioni": [
+      "Prevedibilità dei costi",
+      "Governance",
+      "Prevedibilità delle prestazioni",
+      "Sicurezza fisica"
+    ],
+    "indiceCorretto": 2,
+    "spiegazione": "Offrire un'esperienza costante a prescindere dal carico è la prevedibilità delle prestazioni, ottenuta con strumenti come autoscaling e bilanciamento del carico."
+  },
+  {
+    "id": "q-078",
+    "argomento": "concetti",
+    "testo": "Un'azienda usa template e policy per garantire che tutte le nuove risorse rispettino gli standard interni, e riceve segnalazioni su quelle che non li rispettano. Quale vantaggio del cloud descrive meglio questa situazione?",
+    "opzioni": [
+      "Elasticità",
+      "Governance",
+      "Alta disponibilità",
+      "Scalabilità orizzontale"
+    ],
+    "indiceCorretto": 1,
+    "spiegazione": "Far rispettare regole e standard aziendali, e individuare ciò che non è conforme, è governance. Nel cloud la si ottiene con template e policy applicati in modo automatico."
+  },
+  {
+    "id": "q-079",
+    "argomento": "concetti",
+    "testo": "Un amministratore crea e modifica le risorse sia dal portale web, sia dalla riga di comando, sia tramite API. A quale aspetto della gestibilità del cloud si riferisce?",
+    "opzioni": [
+      "Gestione del cloud: scalare, monitorare e distribuire le risorse in automatico",
+      "Gestione nel cloud: i modi in cui si interagisce con l'ambiente e le risorse",
+      "Governance: il rispetto delle regole aziendali",
+      "Alta disponibilità: il tempo di attività garantito"
+    ],
+    "indiceCorretto": 1,
+    "spiegazione": "La gestione nel cloud riguarda come si lavora con le risorse: portale, riga di comando, API, PowerShell. La gestione del cloud riguarda cosa si fa sulle risorse, per esempio autoscaling, monitoraggio e avvisi."
+  },
+  {
+    "id": "q-080",
+    "argomento": "concetti",
+    "testo": "Se Microsoft non rispetta il tempo di attività promesso nello SLA di un servizio in disponibilità generale, il cliente può ottenere un credito sul servizio?",
+    "opzioni": [
+      "Sì",
+      "No"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Sì. Lo SLA indica la percentuale di attività garantita e prevede crediti sul servizio quando non viene rispettata. I servizi in anteprima invece non hanno SLA.",
+    "ordineFisso": true
+  },
+  {
+    "id": "q-081",
+    "argomento": "concetti",
+    "testo": "Un'azienda deve chiudere il proprio datacenter entro tre mesi e vuole spostare i server in cloud così come sono, senza modificare le applicazioni. Quale modello di servizio è il più adatto?",
+    "opzioni": [
+      "SaaS",
+      "PaaS",
+      "IaaS",
+      "Serverless"
+    ],
+    "indiceCorretto": 2,
+    "spiegazione": "Spostare i server senza modifiche (lift-and-shift) richiede di replicare macchine e sistemi operativi esistenti: è il caso tipico dell'IaaS."
+  },
+  {
+    "id": "q-082",
+    "argomento": "concetti",
+    "testo": "Il team di sviluppo di un'agenzia web vuole concentrarsi solo sul codice: pubblica l'applicazione e lascia alla piattaforma sistema operativo, patch e runtime.",
+    "opzioni": [
+      "PaaS",
+      "IaaS",
+      "SaaS",
+      "Datacenter in sede"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Nel PaaS il provider gestisce infrastruttura, sistema operativo e runtime, mentre il cliente porta il proprio codice. È il modello pensato per chi sviluppa."
+  },
+  {
+    "id": "q-083",
+    "argomento": "concetti",
+    "testo": "Uno studio dentistico vuole posta elettronica, calendario condiviso e documenti online, pagando un abbonamento mensile per utente e senza installare né gestire nulla.",
+    "opzioni": [
+      "IaaS",
+      "PaaS",
+      "Cloud privato",
+      "SaaS"
+    ],
+    "indiceCorretto": 3,
+    "spiegazione": "Un software pronto, usato tramite abbonamento e gestito interamente dal fornitore, è SaaS. Lo studio si occupa solo di utenti, dati e dispositivi."
+  },
+  {
+    "id": "q-084",
+    "argomento": "concetti",
+    "testo": "Quale di questi scenari è un caso d'uso tipico dell'IaaS?",
+    "opzioni": [
+      "Usare un servizio di posta elettronica pronto",
+      "Creare e distruggere in fretta ambienti di test con sistemi operativi diversi",
+      "Pubblicare un'app web senza occuparsi del sistema operativo",
+      "Usare un CRM in abbonamento dal browser"
+    ],
+    "indiceCorretto": 1,
+    "spiegazione": "Gli ambienti di test e sviluppo sono un uso classico dell'IaaS: si scelgono sistema operativo e configurazione, e si eliminano quando non servono più. Le altre opzioni sono SaaS o PaaS."
+  },
+  {
+    "id": "q-085",
+    "argomento": "concetti",
+    "testo": "In quale modello di servizio il cliente ha più responsabilità di gestione?",
+    "opzioni": [
+      "IaaS",
+      "PaaS",
+      "SaaS",
+      "Hanno tutti le stesse responsabilità"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Nell'IaaS il cliente gestisce sistema operativo, rete virtuale, applicazioni e dati. Passando a PaaS e SaaS sempre più livelli diventano responsabilità del provider."
+  },
+  {
+    "id": "q-086",
+    "argomento": "concetti",
+    "testo": "In quale modello il cliente gestisce solo dati, utenti e dispositivi, mentre tutto il resto, applicazione compresa, è del provider?",
+    "opzioni": [
+      "IaaS",
+      "PaaS",
+      "SaaS",
+      "Cloud ibrido"
+    ],
+    "indiceCorretto": 2,
+    "spiegazione": "Nel SaaS il provider gestisce anche l'applicazione. Restano al cliente i dati, gli account e i dispositivi da cui accede, come in ogni modello."
+  },
+  {
+    "id": "q-087",
+    "argomento": "concetti",
+    "testo": "Un'azienda usa dal browser un CRM a pagamento, pronto all'uso e gestito interamente dal fornitore. Soluzione proposta: classificarlo come PaaS. È corretto?",
+    "opzioni": [
+      "Sì",
+      "No"
+    ],
+    "indiceCorretto": 1,
+    "spiegazione": "No. Un'applicazione completa usata in abbonamento è SaaS. Il PaaS offre una piattaforma su cui il cliente pubblica il proprio codice.",
+    "ordineFisso": true
+  },
+  {
+    "id": "q-088",
+    "argomento": "concetti",
+    "testo": "In un servizio IaaS il cliente sceglie e gestisce il sistema operativo delle proprie macchine. È corretto?",
+    "opzioni": [
+      "Sì",
+      "No"
+    ],
+    "indiceCorretto": 0,
+    "spiegazione": "Sì. Nell'IaaS Microsoft fornisce hardware, rete fisica e virtualizzazione, mentre sistema operativo, aggiornamenti e software installato sono del cliente.",
+    "ordineFisso": true
+  },
+  {
+    "id": "q-089",
+    "argomento": "concetti",
+    "testo": "Quale di questi è un esempio di SaaS?",
+    "opzioni": [
+      "Azure Virtual Machines",
+      "Microsoft 365",
+      "Azure App Service",
+      "Azure Kubernetes Service"
+    ],
+    "indiceCorretto": 1,
+    "spiegazione": "Microsoft 365 è un software pronto, usato in abbonamento. Le macchine virtuali sono IaaS, App Service è PaaS e AKS è un servizio di orchestrazione dei container."
   }
 ]
