@@ -1,20 +1,22 @@
-/* Stili globali */
 :root {
-    --colore-sfondo: #f6f7f9;
-    --colore-superficie: #ffffff;   /* sfondo di schede e carte */
-    --colore-testo: #1f2933;
-    --colore-testo-tenue: #5f6b7a;  /* testi secondari, note */
-    --colore-bordo: #dde2e8;
-    --colore-accento: #0f766e;      /* verde acqua: link e pulsanti principali */
-    --colore-successo: #15803d;     /* La sapevo */
-    --colore-errore: #b91c1c;       /* Non la sapevo */
+    --colore-sfondo: #f7f4ee;
+    --colore-superficie: #fffdf8;
+    --colore-testo: #1c1b19;
+    --colore-testo-tenue: #5f5a52;
+    --colore-bordo: #ddd6c8;
+    --colore-accento: #2a4a8c;
+    --colore-successo: #166534;
+    --colore-errore: #b91c1c;
 
-    --raggio: 10px;                 /* angoli arrotondati */
-    --ombra: 0 2px 8px rgba(0, 0, 0, 0.08);
-    --larghezza-massima: 720px;     /* righe non troppo lunghe da leggere */
+    --font-titoli: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+    --font-testo: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono Variable', Consolas, 'Courier New', monospace;
 
-    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    line-height: 1.5;
+    --raggio: 4px;
+    --ombra: none; 
+    --larghezza-massima: 720px;
+    font-family: var(--font-testo);
+    line-height: 1.55;
     color: var(--colore-testo);
     background: var(--colore-sfondo);
 }
@@ -29,7 +31,6 @@ body {
     margin: 0;
 }
 
-/* Contenuto centrato e con un margine laterale anche su telefono. */
 header,
 main,
 footer {
@@ -38,23 +39,68 @@ footer {
     padding: 1rem;
 }
 
-footer {
-    color: var(--colore-testo-tenue);
-    font-size: 0.85rem;
-    border-top: 1px solid var(--colore-bordo);
-    margin-top: 2rem;
+h1,
+h2,
+h3 {
+    font-family: var(--font-titoli);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
 }
 
 h1 {
-    font-size: 1.75rem;
-    line-height: 1.2;
+    font-size: 2.25rem;
+    margin: 1.5rem 0 0.75rem;
+}
+
+h2 {
+    font-size: 1.5rem;
+}
+
+h3 {
+    font-size: 1.2rem;
 }
 
 a {
     color: var(--colore-accento);
+    text-underline-offset: 0.15em;
 }
 
-/* Pulsanti */
+code,
+kbd,
+.mono {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+}
+
+.etichetta {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--colore-testo-tenue);
+}
+
+header {
+    border-bottom: 1px solid var(--colore-bordo);
+}
+
+header a {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    color: var(--colore-testo);
+}
+
+footer {
+    color: var(--colore-testo-tenue);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--colore-bordo);
+    margin-top: 3rem;
+}
+
 button {
     font: inherit;
     padding: 0.5rem 1rem;
@@ -69,20 +115,14 @@ button:hover:not(:disabled) {
     border-color: var(--colore-accento);
 }
 
+button:focus-visible {
+    outline: 2px solid var(--colore-accento);
+    outline-offset: 2px;
+}
+
 button:disabled {
     opacity: 0.45;
     cursor: not-allowed;
-}
-
-header a {
-    font-weight: 700;
-    font-size: 1.1rem;
-    text-decoration: none;
-    color: var(--colore-testo);
-}
-
-header {
-    border-bottom: 1px solid var(--colore-bordo);
 }
 
 .pulsante {

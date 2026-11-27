@@ -1,63 +1,67 @@
 ---
-import { getCollection, type CollectionEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { Cloud, Globe, Cpu, Network, Database, ShieldCheck, PiggyBank, Scale, Activity } from '@lucide/astro';
 
 const argomenti = await getCollection('argomenti');
 const flashcards = await getCollection('flashcards');
 const domande = await getCollection('domande');
 
-type NomeIcona = CollectionEntry<'argomenti'>['data']['icona']; //come fare argomenti.data.icon
-const icone: Record<NomeIcona, typeof Cloud> = {
-    Cloud, Globe, Cpu, Network, Database, ShieldCheck, PiggyBank, Scale, Activity,
-}
-
-const elenco = argomenti.map((argomento) => ({
+const elenco = argomenti.map((argomento, indice) => ({
     id: argomento.id,
+    numero: String(indice + 1).padStart(2, '0'),
     nome: argomento.data.nome,
-    Icona: icone[argomento.data.icona],
     numFlashcard: flashcards.filter((fc) => fc.data.argomento.id === argomento.id).length,
     numDomande: domande.filter((d) => d.data.argomento.id === argomento.id).length,
-}))
+}));
 ---
 
 <Base titolo="Home">
+    <p class="etichetta">Ripasso AZ-900</p>
     <h1>AZ-900 Studio</h1>
-    <p class="introduzione">Ripasso per l'esame Microsoft Azure Fundamentals.</p>
+    <p class="introduzione">
+        Glossario, flashcard e quiz per preparare l'esame Microsoft Azure Fundamentals.
+    </p>
 
-    <!-- Riquadro della simulazione: fuori dalla griglia, quindi niente link dentro link -->
-    <section class="simulazione">
+    <section class="simulazione" aria-labelledby="titolo-simulazione">
         <div>
-            <h2>Simulazione d'esame</h2>
-            <p>
-                Domande da tutti gli argomenti con timer e il punteggio alla fine della simulazione.
-                In archivio {domande.length} domande.
+            <p class="etichetta">Prova completa</p>
+            <h2 id="titolo-simulazione">Simulazione d'esame</h2>
+            <p class="descrizione">
+                Domande da tutti gli argomenti, con timer e punteggio finale.
             </p>
+            <p class="dato mono">{domande.length} domande in archivio</p>
         </div>
         <a class="pulsante" href="/simulazione">Inizia una simulazione</a>
     </section>
 
-    <h2 class="titolo-sezione">Argomenti</h2>
-    <ul class="griglia">
+    <h2 class="etichetta titolo-sezione">Argomenti</h2>
+    <ol class="indice">
         {elenco.map((argomento) => (
             <li>
-                <a class="scheda" href={`/argomenti/${argomento.id}`}>
-                    <span class="icona">
-                        <argomento.Icona size={28} stroke-width={1.75} />
-                    </span>
+                <a class="voce" href={`/argomenti/${argomento.id}`}>
+                    <span class="numero mono" aria-hidden="true">{argomento.numero}</span>
                     <span class="nome">{argomento.nome}</span>
-                    <span class="conteggi">
-                        {argomento.numFlashcard} flashcard | {argomento.numDomande} domande
+                    <span class="conteggi mono">
+                        {argomento.numFlashcard} flashcard, {argomento.numDomande} domande
                     </span>
                 </a>
             </li>
         ))}
-    </ul>
+    </ol>
 </Base>
 
 <style>
+    .etichetta {
+        margin: 0;
+    }
+
+    h1 {
+        margin-top: 0.25rem;
+    }
+
     .introduzione {
-        margin-top: -0.5rem;
+        margin: 0;
+        font-size: 1.1rem;
         color: var(--colore-testo-tenue);
     }
 
@@ -65,30 +69,33 @@ const elenco = argomenti.map((argomento) => ({
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        gap: 1rem;
-        margin-top: 1.5rem;
-        padding: 1.25rem 1.5rem;
-        /* verde acqua molto chiaro: si distingue dalle schede bianche */
-        background: color-mix(in srgb, var(--colore-accento) 8%, white);
-        border: 1px solid color-mix(in srgb, var(--colore-accento) 35%, white);
+        gap: 1.25rem;
+        margin-top: 2rem;
+        padding: 1.5rem;
+        background: var(--colore-superficie);
+        border: 1px solid var(--colore-bordo);
         border-radius: var(--raggio);
     }
 
     .simulazione h2 {
-        margin: 0 0 0.35rem;
-        font-size: 1.2rem;
+        margin: 0.25rem 0 0.5rem;
     }
 
-    .simulazione p {
+    .descrizione {
         margin: 0;
         color: var(--colore-testo-tenue);
     }
 
-    /* Da 600px in su testo a sinistra e pulsante a destra */
+    .dato {
+        margin: 0.75rem 0 0;
+        font-size: 0.85rem;
+        color: var(--colore-accento);
+    }
+
     @media (min-width: 600px) {
         .simulazione {
             flex-direction: row;
-            align-items: center;
+            align-items: flex-end;
             justify-content: space-between;
         }
 
@@ -98,55 +105,73 @@ const elenco = argomenti.map((argomento) => ({
     }
 
     .titolo-sezione {
-        margin: 2rem 0 0;
-        font-size: 1.2rem;
+        margin: 3rem 0 0.5rem;
     }
 
-    .griglia {
+    .indice {
         list-style: none;
         padding: 0;
-        margin: 1rem 0 0;
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-        gap: 1rem;
+        margin: 0;
+        border-top: 1px solid var(--colore-testo);
     }
 
-    .scheda {
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-        height: 100%;
-        padding: 1rem 1.25rem;
-        background: var(--colore-superficie);
-        border: 1px solid var(--colore-bordo);
-        border-radius: var(--raggio);
-        box-shadow: var(--ombra);
+    .indice li {
+        border-bottom: 1px solid var(--colore-bordo);
+    }
+
+    .voce {
+        display: grid;
+        grid-template-columns: 2.5rem 1fr;
+        column-gap: 0.75rem;
+        row-gap: 0.15rem;
+        align-items: baseline;
+        min-height: 44px;
+        padding: 0.9rem 0.5rem;
         color: var(--colore-testo);
         text-decoration: none;
-        transition: border-color 0.15s, transform 0.15s;
+        transition: background-color 0.15s;
     }
 
-    .scheda:hover {
-        border-color: var(--colore-accento);
-        transform: translateY(-2px);
+    .voce:hover {
+        background: var(--colore-superficie);
     }
 
-    .scheda:focus-visible {
+    .voce:hover .nome {
+        color: var(--colore-accento);
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+    }
+
+    .voce:focus-visible {
         outline: 2px solid var(--colore-accento);
         outline-offset: 2px;
     }
 
-    .nome {
-        font-weight: 600;
-    }
-
-    .conteggi {
-        font-size: 0.9rem;
+    .numero {
+        grid-row: span 2;
+        font-size: 0.85rem;
         color: var(--colore-testo-tenue);
     }
 
-    .icona {
-        display: flex;
-        color: var(--colore-accento);
+    .nome {
+        font-family: var(--font-titoli);
+        font-size: 1.25rem;
+        font-weight: 500;
+        line-height: 1.25;
+    }
+
+    .conteggi {
+        font-size: 0.8rem;
+        color: var(--colore-testo-tenue);
+    }
+
+    @media (min-width: 600px) {
+        .voce {
+            grid-template-columns: 2.5rem 1fr auto;
+        }
+
+        .numero {
+            grid-row: auto;
+        }
     }
 </style>
