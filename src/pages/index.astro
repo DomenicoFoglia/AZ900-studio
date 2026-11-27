@@ -16,7 +16,6 @@ const elenco = argomenti.map((argomento, indice) => ({
 ---
 
 <Base titolo="Home">
-    <p class="etichetta">Ripasso AZ-900</p>
     <h1>AZ-900 Studio</h1>
     <p class="introduzione">
         Glossario, flashcard e quiz per preparare l'esame Microsoft Azure Fundamentals.
@@ -24,7 +23,6 @@ const elenco = argomenti.map((argomento, indice) => ({
 
     <section class="simulazione" aria-labelledby="titolo-simulazione">
         <div>
-            <p class="etichetta">Prova completa</p>
             <h2 id="titolo-simulazione">Simulazione d'esame</h2>
             <p class="descrizione">
                 Domande da tutti gli argomenti, con timer e punteggio finale.
@@ -34,7 +32,7 @@ const elenco = argomenti.map((argomento, indice) => ({
         <a class="pulsante" href="/simulazione">Inizia una simulazione</a>
     </section>
 
-    <h2 class="etichetta titolo-sezione">Argomenti</h2>
+    <h2 class="titolo-sezione">Argomenti</h2>
     <ol class="indice">
         {elenco.map((argomento) => (
             <li>
@@ -48,17 +46,25 @@ const elenco = argomenti.map((argomento, indice) => ({
             </li>
         ))}
     </ol>
+        <section class="firma" aria-labelledby="titolo-firma">
+            <h2 id="titolo-firma">Perché questo sito</h2>
+            <p>
+                Ho costruito questo sito per preparare l'esame AZ-900. <br>Volevo un posto mio
+                dove raccogliere quello che studiavo, esercitarmi e ritrovare subito un
+                concetto quando mi serve.
+            </p>
+            <p>
+                Nel costruirlo ho approfondito Astro e
+                React, e l'ho messo online sul mio server, con il deploy automatico
+                a ogni modifica.
+            </p>
+            <p class="autore">
+                <a href="https://domenicofoglia.dev">Domenico Foglia</a>
+            </p>
+        </section>
 </Base>
 
 <style>
-    .etichetta {
-        margin: 0;
-    }
-
-    h1 {
-        margin-top: 0.25rem;
-    }
-
     .introduzione {
         margin: 0;
         font-size: 1.1rem;
@@ -78,7 +84,7 @@ const elenco = argomenti.map((argomento, indice) => ({
     }
 
     .simulazione h2 {
-        margin: 0.25rem 0 0.5rem;
+        margin: 0 0 0.5rem;
     }
 
     .descrizione {
@@ -105,7 +111,7 @@ const elenco = argomenti.map((argomento, indice) => ({
     }
 
     .titolo-sezione {
-        margin: 3rem 0 0.5rem;
+        margin: 3rem 0 0.75rem;
     }
 
     .indice {
@@ -173,5 +179,30 @@ const elenco = argomenti.map((argomento, indice) => ({
         .numero {
             grid-row: auto;
         }
+    }
+
+        /* Firma: una nota scritta a mano in fondo al quaderno */
+    .firma {
+        margin-top: 3.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--colore-bordo);
+        max-width: 34rem;
+    }
+
+    .firma p {
+        font-family: var(--font-titoli);
+        font-size: 1.15rem;
+        line-height: 1.5;
+        margin: 0.75rem 0 0;
+    }
+
+    .firma h2 {
+        margin: 0;
+    }
+
+    .firma .autore {
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        margin-top: 1rem;
     }
 </style>
