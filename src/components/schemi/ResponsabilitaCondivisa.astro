@@ -1,0 +1,173 @@
+---
+type Chi = 'cliente' | 'condivisa' | 'microsoft';
+
+interface Riga {
+    voce: string;
+    valori: [Chi, Chi, Chi, Chi]; // on-premises, IaaS, PaaS, SaaS
+}
+
+const colonne = ['On-premises', 'IaaS', 'PaaS', 'SaaS'];
+
+const etichette: Record<Chi, string> = {
+    cliente: 'Tu',
+    condivisa: 'Insieme',
+    microsoft: 'Microsoft',
+};
+
+const gruppi: { titolo: string; righe: Riga[] }[] = [
+    {
+        titolo: 'Sempre a carico tuo',
+        righe: [
+            { voce: 'Informazioni e dati', valori: ['cliente', 'cliente', 'cliente', 'cliente'] },
+            { voce: 'Dispositivi (PC e telefoni)', valori: ['cliente', 'cliente', 'cliente', 'cliente'] },
+            { voce: 'Account e identità', valori: ['cliente', 'cliente', 'cliente', 'cliente'] },
+        ],
+    },
+    {
+        titolo: 'Dipende dal tipo di servizio',
+        righe: [
+            { voce: 'Infrastruttura di identità e directory', valori: ['cliente', 'cliente', 'condivisa', 'condivisa'] },
+            { voce: 'Applicazioni', valori: ['cliente', 'cliente', 'condivisa', 'microsoft'] },
+            { voce: 'Controlli di rete', valori: ['cliente', 'cliente', 'condivisa', 'microsoft'] },
+            { voce: 'Sistema operativo', valori: ['cliente', 'cliente', 'microsoft', 'microsoft'] },
+        ],
+    },
+    {
+        titolo: 'Passa a Microsoft appena entri nel cloud',
+        righe: [
+            { voce: 'Host fisici', valori: ['cliente', 'microsoft', 'microsoft', 'microsoft'] },
+            { voce: 'Rete fisica', valori: ['cliente', 'microsoft', 'microsoft', 'microsoft'] },
+            { voce: 'Datacenter fisico', valori: ['cliente', 'microsoft', 'microsoft', 'microsoft'] },
+        ],
+    },
+];
+---
+
+<section class="schema" aria-labelledby="titolo-schema">
+    <h2 id="titolo-schema">Chi è responsabile di cosa</h2>
+    <p class="intro">
+        Più passi da IaaS a SaaS, più cose gestisce Microsoft. Alcune però restano sempre tue.
+    </p>
+
+    <div class="scorrimento" role="region" aria-labelledby="titolo-schema" tabindex="0">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Responsabilità</th>
+                    {colonne.map((colonna) => <th scope="col">{colonna}</th>)}
+                </tr>
+            </thead>
+            {gruppi.map((gruppo) => (
+                <tbody>
+                    <tr>
+                        <th scope="colgroup" colspan="5" class="gruppo">{gruppo.titolo}</th>
+                    </tr>
+                    {gruppo.righe.map((riga) => (
+                        <tr>
+                            <th scope="row">{riga.voce}</th>
+                            {riga.valori.map((chi) => (
+                                <td class={chi}>{etichette[chi]}</td>
+                            ))}
+                        </tr>
+                    ))}
+                </tbody>
+            ))}
+        </table>
+    </div>
+
+    <p class="nota">
+        Schema secondo il modulo AZ-900 di Microsoft Learn. La documentazione di sicurezza
+        di Azure ne usa una versione più dettagliata, in cui nel SaaS anche dispositivi e
+        applicazioni risultano condivisi: per l'esame vale quella qui sopra.
+    </p>
+</section>
+
+<style>
+    .schema {
+        margin: 2.5rem 0;
+    }
+
+    .schema h2 {
+        margin: 0 0 0.25rem;
+    }
+
+    .intro {
+        margin: 0 0 1rem;
+        color: var(--colore-testo-tenue);
+    }
+
+    .scorrimento {
+        overflow-x: auto;
+        background: var(--colore-superficie);
+        border: 1px solid var(--colore-bordo);
+        border-radius: var(--raggio);
+    }
+
+    .scorrimento:focus-visible {
+        outline: 2px solid var(--colore-accento);
+        outline-offset: 2px;
+    }
+
+    table {
+        width: 100%;
+        min-width: 32rem;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+    }
+
+    th,
+    td {
+        padding: 0.5rem 0.6rem;
+        border-bottom: 1px solid var(--colore-bordo);
+        text-align: left;
+    }
+
+    thead th {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 600;
+        border-bottom-color: var(--colore-testo);
+    }
+
+    thead th:not(:first-child),
+    td {
+        text-align: center;
+    }
+
+    th[scope='row'] {
+        font-weight: 400;
+    }
+
+    .gruppo {
+        padding-top: 1rem;
+        font-family: var(--font-titoli);
+        font-size: 1rem;
+        font-weight: 600;
+        background: var(--colore-sfondo);
+    }
+
+    td {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+    }
+
+    .cliente {
+        background: color-mix(in srgb, var(--colore-accento) 16%, var(--colore-superficie));
+        color: var(--colore-accento);
+        font-weight: 600;
+    }
+
+    .condivisa {
+        background: color-mix(in srgb, var(--colore-accento) 7%, var(--colore-superficie));
+    }
+
+    .microsoft {
+        color: var(--colore-testo-tenue);
+    }
+
+    .nota {
+        margin: 0.75rem 0 0;
+        font-size: 0.85rem;
+        color: var(--colore-testo-tenue);
+    }
+</style>

@@ -2,6 +2,7 @@
 import type { InferGetStaticPropsType } from "astro";
 import { getCollection } from "astro:content";
 import Base from '../../layouts/Base.astro'
+import  ResponsabilitaCondivisa  from "../../components/schemi/ResponsabilitaCondivisa.astro";
 
 export async function getStaticPaths(){
     const argomenti = await getCollection('argomenti');
@@ -19,16 +20,21 @@ export async function getStaticPaths(){
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { nome, flashcards } = Astro.props;
+
+const schemi: Partial<Record<string, typeof ResponsabilitaCondivisa>> = { concetti: ResponsabilitaCondivisa };
+
+const Schema = schemi[Astro.params.id];
 ---
 
 <Base titolo={nome}>
     <h1>{nome}</h1>
-    <!-- .pulsante è definito in global.css: è lo stesso della home -->
     <p class="azioni">
         <span>{flashcards.length} flashcard</span>
         <a class="pulsante" href={`/argomenti/${Astro.params.id}/flashcard`}>Studia con le flashcard</a>
         <a class="pulsante" href={`/argomenti/${Astro.params.id}/quiz`}>Esercitati con il quiz</a>
     </p>
+    {Schema && <Schema />
+    }
     <dl class="glossario">
         {flashcards.map((fc) => (
             <div class="voce">
