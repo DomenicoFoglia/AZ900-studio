@@ -28,13 +28,12 @@ const Schema = schemi[Astro.params.id];
 
 <Base titolo={nome}>
     <h1>{nome}</h1>
-    <p class="azioni">
-        <span>{flashcards.length} flashcard</span>
+        <p class="conteggio mono">{flashcards.length} flashcard</p>
+    <div class="azioni">
         <a class="pulsante" href={`/argomenti/${Astro.params.id}/flashcard`}>Studia con le flashcard</a>
-        <a class="pulsante" href={`/argomenti/${Astro.params.id}/quiz`}>Esercitati con il quiz</a>
-    </p>
-    {Schema && <Schema />
-    }
+        <a class="pulsante secondario" href={`/argomenti/${Astro.params.id}/quiz`}>Esercitati con il quiz</a>
+    </div>
+    {Schema && <Schema />}
     <dl class="glossario">
         {flashcards.map((fc) => (
             <div class="voce">
@@ -49,13 +48,14 @@ const Schema = schemi[Astro.params.id];
 </Base>
 
 <style>
-    .azioni {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
+    .conteggio {
+        margin: 0 0 0.75rem;
         color: var(--colore-testo-tenue);
+    }
+
+    .azioni {
+        display: grid;
+        gap: 0.75rem;
     }
 
     .glossario {
@@ -93,6 +93,11 @@ const Schema = schemi[Astro.params.id];
         .voce {
             grid-template-columns: 1fr 1fr;
             gap: 1.5rem;
+        }
+
+        .azioni {
+            grid-template-columns: auto auto;
+            justify-content: start;
         }
     }
 </style>
