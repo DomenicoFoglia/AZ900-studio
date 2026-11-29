@@ -1,0 +1,177 @@
+---
+// Ogni voce dell'albero: livello di rientro, tipo di livello e nome d'esempio.
+// L'ordine dell'array è l'ordine in cui le righe compaiono dall'alto in basso.
+const voci = [
+    { livello: 0, tipo: 'radice del tenant', nome: 'Tenant Root Group' },
+    { livello: 1, tipo: 'gruppo di gestione', nome: 'Produzione' },
+    { livello: 2, tipo: 'sottoscrizione', nome: 'Produzione' },
+    { livello: 3, tipo: 'gruppo di risorse', nome: 'rg-az900' },
+    { livello: 4, tipo: 'risorsa', nome: 'Static Web App' },
+    { livello: 4, tipo: 'risorsa', nome: 'Account di archiviazione' },
+    { livello: 1, tipo: 'gruppo di gestione', nome: 'Sviluppo' },
+    { livello: 2, tipo: 'sottoscrizione', nome: 'Sviluppo e test' },
+];
+
+// Misure in unità del viewBox (360 x 452)
+const passo = 56;      // distanza verticale tra una riga e la successiva
+const altezza = 44;    // altezza di ogni riquadro
+const rientro = 22;    // spostamento a destra per ogni livello
+const inizioX = 48;    // lascia spazio a sinistra per la freccia
+const inizioY = 8;
+const fineX = 352;
+
+const righe = voci.map((voce, indice) => ({
+    ...voce,
+    x: inizioX + voce.livello * rientro,
+    y: inizioY + indice * passo,
+}));
+
+// Per ogni riga (tranne la radice) cerca il genitore: la riga più vicina,
+// risalendo verso l'alto, che ha un livello in meno. Poi disegna una "L"
+// che scende dal genitore e piega a destra verso la riga.
+const collegamenti = righe.flatMap((riga, indice) => {
+    if (riga.livello === 0) return [];
+    const genitore = [...righe.slice(0, indice)].reverse().find((r) => r.livello === riga.livello - 1);
+    if (!genitore) return [];
+    return [`M ${genitore.x + 11} ${genitore.y + altezza} V ${riga.y + altezza / 2} H ${riga.x}`];
+});
+---
+
+<section class="schema">
+    <h2>Gerarchia di gestione</h2>
+    <figure>
+        <svg viewBox="0 0 360 452" role="img" aria-labelledby="gerarchia-titolo gerarchia-desc">
+            <title id="gerarchia-titolo">Gerarchia di gestione di Azure</title>
+            <desc id="gerarchia-desc">
+                In cima c'è il Tenant Root Group. Sotto ci sono due gruppi di gestione, Produzione e Sviluppo.
+                Ognuno contiene una sottoscrizione. La sottoscrizione Produzione contiene il gruppo di risorse rg-az900,
+                che contiene una Static Web App e un account di archiviazione. Criteri e permessi si ereditano
+                dall'alto verso il basso.
+            </desc>
+
+            <line class="freccia" x1="28" y1="16" x2="28" y2="434" />
+            <polygon class="punta" points="22,432 34,432 28,444" />
+            <text class="t-freccia" x="14" y="226" transform="rotate(-90 14 226)" text-anchor="middle">
+                criteri e permessi si ereditano
+            </text>
+
+            {collegamenti.map((d) => (
+                <path class="collegamento" d={d} />
+            ))}
+
+            {righe.map((riga) => (
+                <g>
+                    <rect
+                        class:list={['voce', { radice: riga.livello === 0 }]}
+                        x={riga.x}
+                        y={riga.y}
+                        width={fineX - riga.x}
+                        height={altezza}
+                        rx="3"
+                    />
+                    <text class="t-tipo" x={riga.x + 10} y={riga.y + 17}>{riga.tipo}</text>
+                    <text class="t-nome" x={riga.x + 10} y={riga.y + 34}>{riga.nome}</text>
+                </g>
+            ))}
+        </svg>
+        <figcaption>
+            <ul>
+                <li>I gruppi di gestione si annidano fino a sei livelli (radice e sottoscrizioni escluse), fino a 10.000 per directory.</li>
+                <li>Ogni gruppo di gestione e ogni sottoscrizione ha un solo genitore.</li>
+                <li>Ogni sottoscrizione è un confine di fatturazione e di controllo degli accessi.</li>
+                <li>Ogni risorsa sta in un solo gruppo di risorse, e i gruppi di risorse non si annidano.</li>
+                <li>Eliminare un gruppo di risorse elimina tutto quello che contiene.</li>
+            </ul>
+            Fonte: modulo AZ-900 di Microsoft Learn, novembre 2026.
+        </figcaption>
+    </figure>
+</section>
+
+<style>
+    .schema {
+        margin: 2rem 0;
+    }
+
+    figure {
+        margin: 0;
+    }
+
+    svg {
+        display: block;
+        width: 100%;
+        max-width: 26rem;
+        height: auto;
+    }
+
+    figcaption {
+        margin-top: 0.75rem;
+        font-size: 0.9rem;
+        color: var(--colore-testo-tenue);
+    }
+
+    figcaption ul {
+        margin: 0 0 0.5rem;
+        padding-left: 1.1rem;
+    }
+
+    figcaption li + li {
+        margin-top: 0.35rem;
+    }
+
+    .voce {
+        fill: var(--colore-superficie);
+        stroke: var(--colore-bordo);
+    }
+
+    .voce.radice {
+        fill: color-mix(in srgb, var(--colore-accento) 6%, var(--colore-superficie));
+        stroke: var(--colore-accento);
+        stroke-width: 1.5;
+    }
+
+    .collegamento {
+        fill: none;
+        stroke: var(--colore-testo-tenue);
+    }
+
+    .freccia {
+        stroke: var(--colore-accento);
+        stroke-width: 1.5;
+    }
+
+    .punta {
+        fill: var(--colore-accento);
+    }
+
+    .t-freccia {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        fill: var(--colore-accento);
+    }
+
+    .t-tipo {
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        fill: var(--colore-testo-tenue);
+    }
+
+    .t-nome {
+        font-family: var(--font-testo);
+        font-size: 14px;
+        font-weight: 600;
+        fill: var(--colore-testo);
+    }
+
+    @media (min-width: 700px) {
+        figure {
+            display: grid;
+            grid-template-columns: minmax(0, 24rem) minmax(12rem, 1fr);
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        figcaption {
+            margin-top: 0;
+        }
+    }
+</style>

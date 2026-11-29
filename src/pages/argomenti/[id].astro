@@ -4,6 +4,7 @@ import { getCollection } from "astro:content";
 import Base from '../../layouts/Base.astro'
 import  ResponsabilitaCondivisa  from "../../components/schemi/ResponsabilitaCondivisa.astro";
 import Architettura from "../../components/schemi/Architettura.astro";
+import Gerarchia from "../../components/schemi/Gerarchia.astro";
 
 export async function getStaticPaths(){
     const argomenti = await getCollection('argomenti');
@@ -25,6 +26,7 @@ const { nome, flashcards } = Astro.props;
 const schemi: Partial<Record<string, typeof ResponsabilitaCondivisa>> = { 
     concetti: ResponsabilitaCondivisa,
     architettura: Architettura,
+    governance: Gerarchia,
 };
 
 const Schema = schemi[Astro.params.id];
