@@ -1,0 +1,16 @@
+.ripasso {
+    margin: 2rem 0;
+    padding: 1rem 1.25rem;
+    background: var(--colore-superficie);
+    border: 1px solid var(--colore-bordo);
+    border-radius: var(--raggio);
+}
+
+.ripasso h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.25rem;
+}
+
+.ripasso p {
+    margin: 0.25rem 0;
+}

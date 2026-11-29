@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import styles from './Flashcard.module.css';
 import { mescola } from '../lib/mescola';
+import { CHIAVE, leggiRisposte, type Esito, type Risposte } from '../lib/risposte';
 
 // Forma di una carta passata dalla pagina .astro.
 // Contiene solo campi semplici perché le props vengono serializzate nell'HTML.
@@ -15,28 +16,7 @@ interface Props {
     carte: Carta[];
 }
 
-// I due esiti possibili.
-type Esito = 'sapevo' | 'nonSapevo';
 
-// Oggetto con gli id delle carte come chiavi, per esempio
-// { "fc-012": "sapevo", "fc-013": "nonSapevo" }.
-// Legato all'id e non alla posizione, resta valido anche se l'ordine cambia.
-type Risposte = Record<string, Esito>;
-
-// Nome della voce in localStorage.
-const CHIAVE = 'az900-risposte';
-
-// Legge le risposte salvate. localStorage conserva solo stringhe,
-// quindi serve JSON.parse per riavere l'oggetto.
-// Se non c'è niente, o il dato è rovinato, si riparte da un oggetto vuoto.
-function leggiRisposte(): Risposte {
-    try {
-        const testo = localStorage.getItem(CHIAVE);
-        return testo ? JSON.parse(testo) : {};
-    } catch {
-        return {};
-    }
-}
 
 export default function Flashcard({ carte }: Props) {
     const [indice, setIndice] = useState(0);
