@@ -1,0 +1,158 @@
+---
+// Dati dello schema: due regioni di una coppia, tre zone ciascuna,
+// due datacenter per zona. Le coordinate sono nelle unità del viewBox (360 x 424).
+const regioni = [
+    { nome: 'West Europe', paese: 'Paesi Bassi', y: 44 },
+    { nome: 'North Europe', paese: 'Irlanda', y: 254 },
+];
+
+const zone = [1, 2, 3].map((numero, indice) => ({ numero, x: 32 + indice * 102 }));
+
+// Posizione orizzontale dei due datacenter dentro una zona
+const datacenter = [12, 50];
+
+// Le tre righe del "rack" disegnate dentro ogni datacenter
+const righeRack = [12, 20, 28];
+---
+
+<section class="schema">
+    <h2>Regioni, zone e coppie</h2>
+    <figure>
+        <svg viewBox="0 0 360 424" role="img" aria-labelledby="architettura-titolo architettura-desc">
+            <title id="architettura-titolo">Infrastruttura fisica di Azure</title>
+            <desc id="architettura-desc">
+                Nella geografia Europa, la regione West Europe nei Paesi Bassi e la regione North Europe in Irlanda
+                formano una coppia di regioni, distanti almeno 300 miglia. Ogni regione ha tre zone di disponibilità,
+                e ogni zona contiene uno o più datacenter.
+            </desc>
+
+            <rect class="geografia" x="4" y="4" width="352" height="416" rx="4" />
+            <text class="t-mono" x="20" y="30">Geografia: Europa</text>
+
+            {regioni.map((regione) => (
+                <g>
+                    <rect class="regione" x="20" y={regione.y} width="320" height="150" rx="4" />
+                    <text class="t-titolo" x="34" y={regione.y + 26}>{regione.nome}</text>
+                    <text class="t-mono" x="326" y={regione.y + 26} text-anchor="end">{regione.paese}</text>
+
+                    {zone.map((zona) => (
+                        <g>
+                            <rect class="zona" x={zona.x} y={regione.y + 52} width="92" height="84" rx="3" />
+                            <text class="t-zona" x={zona.x + 46} y={regione.y + 70} text-anchor="middle">Zona {zona.numero}</text>
+
+                            {datacenter.map((dx) => (
+                                <g>
+                                    <rect class="dc" x={zona.x + dx} y={regione.y + 82} width="30" height="40" rx="2" />
+                                    {righeRack.map((dy) => (
+                                        <line class="rack" x1={zona.x + dx + 6} x2={zona.x + dx + 24} y1={regione.y + 82 + dy} y2={regione.y + 82 + dy} />
+                                    ))}
+                                </g>
+                            ))}
+                        </g>
+                    ))}
+                </g>
+            ))}
+
+            <line class="coppia" x1="60" x2="60" y1="194" y2="254" />
+            <text class="t-testo" x="76" y="220">coppia di regioni</text>
+            <text class="t-mono" x="76" y="238">almeno 300 miglia (circa 480 km)</text>
+        </svg>
+        <figcaption>
+            I rettangoli piccoli sono i datacenter: ogni zona ne ha uno o più, con alimentazione, raffreddamento e rete
+            indipendenti. Non tutte le regioni hanno una coppia: Italy North, per esempio, non ce l'ha e conta sulle sue
+            zone di disponibilità. Fonte: modulo AZ-900 di Microsoft Learn, novembre 2026.
+        </figcaption>
+    </figure>
+</section>
+
+<style>
+    .schema {
+        margin: 2rem 0;
+    }
+
+    figure {
+        margin: 0;
+    }
+
+    svg {
+        display: block;
+        width: 100%;
+        max-width: 30rem;
+        height: auto;
+    }
+
+    figcaption {
+        margin-top: 0.75rem;
+        font-size: 0.9rem;
+        color: var(--colore-testo-tenue);
+    }
+
+    .geografia {
+        fill: none;
+        stroke: var(--colore-bordo);
+    }
+
+    .regione {
+        fill: var(--colore-superficie);
+        stroke: var(--colore-accento);
+        stroke-width: 1.5;
+    }
+
+    .zona {
+        fill: color-mix(in srgb, var(--colore-accento) 6%, var(--colore-superficie));
+        stroke: var(--colore-bordo);
+    }
+
+    .dc {
+        fill: var(--colore-superficie);
+        stroke: var(--colore-testo-tenue);
+    }
+
+    .rack {
+        stroke: var(--colore-bordo);
+    }
+
+    .coppia {
+        stroke: var(--colore-accento);
+        stroke-width: 1.5;
+        stroke-dasharray: 4 4;
+    }
+
+    .t-titolo {
+        font-family: var(--font-titoli);
+        font-weight: 600;
+        font-size: 17px;
+        fill: var(--colore-testo);
+    }
+
+    .t-testo {
+        font-family: var(--font-testo);
+        font-size: 13px;
+        fill: var(--colore-testo);
+    }
+
+    .t-zona {
+        font-family: var(--font-testo);
+        font-size: 12px;
+        fill: var(--colore-testo-tenue);
+    }
+
+    .t-mono {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        fill: var(--colore-testo-tenue);
+    }
+
+    @media (min-width: 700px) {
+        figure {
+            display: grid;
+            grid-template-columns: minmax(0, 26rem) minmax(12rem, 1fr);
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        figcaption {
+            margin-top: 0;
+        }
+    }
+</style>
