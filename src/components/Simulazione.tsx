@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { mescolaOpzioni } from '../lib/quiz';
 import { mescola } from '../lib/mescola';
 import stili from "./Quiz.module.css";
+import { salvaSimulazione } from "../lib/simulazioni";
 
 interface Props {
     domande: Domanda[];
@@ -57,6 +58,25 @@ export default function Simulazione({ domande }: Props) {
 
         return () => clearInterval(id);
     }, [scadenza, consegnato]);
+
+    // Salva l'esito una volta sola, quando la simulazione viene consegnata
+    useEffect(() => {
+        if (!consegnato || prova === null) {
+            return;
+        }
+
+        const corrette = prova.filter((d) => risposte[d.id] === d.indiceCorretto).length;
+        const sbagliate = prova
+            .filter((d) => risposte[d.id] !== d.indiceCorretto)
+            .map((d) => d.id);
+
+        salvaSimulazione({
+            data: Date.now(),
+            totale: prova.length,
+            corrette,
+            sbagliate,
+        });
+    }, [consegnato, prova, risposte]);
 
     if (prova !== null) {
         const domanda = prova[indice];
