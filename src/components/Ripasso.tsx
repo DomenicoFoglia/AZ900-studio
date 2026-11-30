@@ -1,24 +1,45 @@
 import { useState, useEffect } from 'react';
 import { leggiRisposte, type Risposte } from '../lib/risposte';
+import { leggiSimulazione, type EsitoSimulazione } from '../lib/simulazioni';
 import styles from './Ripasso.module.css';
 
 interface Props {
-    argomentoDi: Record<string, string>;   // id carta → id argomento
-    nomi: Record<string, string>;          // id argomento → nome da mostrare
+    argomentoDi: Record<string, string>;             // id carta → id argomento
+    argomentoDellaDomanda: Record<string, string>;   // id domanda → id argomento
+    nomi: Record<string, string>;                    // id argomento → nome da mostrare
 }
 
-export default function Ripasso({ argomentoDi, nomi }: Props) {
+// Trova l'argomento con più errori in un conteggio come { rete: 3, calcolo: 1 }.
+// Restituisce argomento e numero di errori, oppure null se non ci sono errori.
+// A parità vince il primo trovato.
+function trovaPeggiore(conteggi: Record<string, number>): { argomento: string; quanti: number } | null {
+    let peggiore: string | null = null;
+    let massimo = 0;
+
+    for (const [argomento, quanti] of Object.entries(conteggi)) {
+        if (quanti > massimo) {
+            peggiore = argomento;
+            massimo = quanti;
+        }
+    }
+
+    return peggiore === null ? null : { argomento: peggiore, quanti: massimo };
+}
+
+export default function Ripasso({ argomentoDi, argomentoDellaDomanda, nomi }: Props) {
     const [risposte, setRisposte] = useState<Risposte>({});
+    const [simulazione, setSimulazione] = useState<EsitoSimulazione | null>(null);
     const [pronto, setPronto] = useState(false);
 
     useEffect(() => {
         setRisposte(leggiRisposte());
+        setSimulazione(leggiSimulazione());
         setPronto(true);
     }, []);
 
-    const totale = Object.keys(argomentoDi).length;
+    const totaleFlashcard = Object.keys(argomentoDi).length;
 
-    // Conteggio degli errori per argomento, per esempio { rete: 3, calcolo: 1 }
+    // Errori delle flashcard per argomento, per esempio { rete: 3, calcolo: 1 }
     const errori: Record<string, number> = {};
 
     let sapute = 0;
@@ -27,42 +48,76 @@ export default function Ripasso({ argomentoDi, nomi }: Props) {
         const argomento = argomentoDi[id];
         if (argomento === undefined) continue;   // carta non più esistente, saltala
 
-        if(esito === 'nonSapevo'){
+        if (esito === 'nonSapevo') {
             errori[argomento] = (errori[argomento] ?? 0) + 1;   // se non c'è, parte da 0
-        }else if(esito === 'sapevo' && argomento !== undefined )
+        } else if (esito === 'sapevo') {
             sapute++;
-    }
-
-    let peggiore: string | null = null;
-    let massimo = 0;
-
-    for(const [argomento, quanti] of Object.entries(errori)){
-        if( quanti > massimo){
-            peggiore = argomento;
-            massimo = quanti;
         }
     }
 
+    // Errori dell'ultima simulazione per argomento, per esempio { rete: 2, sicurezza: 1 }
+    const erroriSimulazione: Record<string, number> = {};
+
+    if (simulazione !== null) {
+        for (const id of simulazione.sbagliate) {
+            const argomento = argomentoDellaDomanda[id];
+            if (argomento === undefined) continue;   // domanda non più esistente, saltala
+
+            erroriSimulazione[argomento] = (erroriSimulazione[argomento] ?? 0) + 1;
+        }
+    }
+
+    const peggioreFlashcard = trovaPeggiore(errori);
+    const peggioreSimulazione = trovaPeggiore(erroriSimulazione);
+
     if (!pronto) return null;
+
+    const nienteDaMostrare = sapute === 0 && peggioreFlashcard === null && simulazione === null;
 
     return (
         <section className={styles.ripasso} aria-labelledby="ripasso-titolo">
             <h2 id="ripasso-titolo">Il tuo ripasso</h2>
-            {sapute === 0 && peggiore === null ? (
-                <p>Non hai ancora segnato nessuna flashcard. Quando lo farai, qui vedrai a che punto sei.</p>
+            {nienteDaMostrare ? (
+                <p>
+                    Non hai ancora segnato flashcard né fatto simulazioni.
+                    Quando lo farai, qui vedrai a che punto sei.
+                </p>
             ) : (
                 <>
                     <p>
-                        <span className="mono">{sapute}</span> flashcard sapute su <span className="mono">{totale}</span>
+                        <span className="mono">{sapute}</span> flashcard sapute su <span className="mono">{totaleFlashcard}</span>
                     </p>
-                    {peggiore && (
+                    {peggioreFlashcard && (
                         <p>
-                            Da ripassare: <a href={`/argomenti/${peggiore}/flashcard`}>{nomi[peggiore]}</a>,
-                            con <span className="mono">{massimo}</span> {massimo === 1 ? 'carta' : 'carte'} da rivedere
+                            Da ripassare: <a href={`/argomenti/${peggioreFlashcard.argomento}/flashcard`}>{nomi[peggioreFlashcard.argomento]}</a>,
+                            con <span className="mono">{peggioreFlashcard.quanti}</span> {peggioreFlashcard.quanti === 1 ? 'carta' : 'carte'} da rivedere
                         </p>
+                    )}
+
+                    {simulazione ? (
+                        <>
+                            <p>
+                                Ultima simulazione, il {formattaData(simulazione.data)}:{' '}
+                                <span className="mono">{Math.round((simulazione.corrette / simulazione.totale) * 100)}%</span>,{' '}
+                                <span className="mono">{simulazione.corrette}</span> giuste su <span className="mono">{simulazione.totale}</span>
+                            </p>
+                            {peggioreSimulazione && (
+                                <p>
+                                    Argomento più debole: <a href={`/argomenti/${peggioreSimulazione.argomento}/quiz`}>{nomi[peggioreSimulazione.argomento]}</a>,
+                                    con <span className="mono">{peggioreSimulazione.quanti}</span> {peggioreSimulazione.quanti === 1 ? 'risposta sbagliata' : 'risposte sbagliate'}
+                                </p>
+                            )}
+                        </>
+                    ) : (
+                        <p>Non hai ancora fatto una simulazione d'esame.</p>
                     )}
                 </>
             )}
         </section>
     );
+}
+
+// Trasforma i millisecondi salvati in una data leggibile.
+function formattaData(millisecondi: number): string {
+    return new Date(millisecondi).toLocaleDateString('it-IT', { day: 'numeric', month: 'long' });
 }

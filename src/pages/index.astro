@@ -26,6 +26,12 @@ const nomi: Record<string, string> = {};
 for (const ag of argomenti){
     nomi[ag.id] = ag.data.nome;
 }
+
+const argomentoDellaDomanda: Record<string, string> = {};
+
+for (const d of domande) {
+    argomentoDellaDomanda[d.id] = d.data.argomento.id;
+}
 ---
 
 <Base titolo="Home">
@@ -45,7 +51,12 @@ for (const ag of argomenti){
         <a class="pulsante" href="/simulazione">Inizia una simulazione</a>
     </section>
 
-    <Ripasso client:load argomentoDi={argomentoDi} nomi={nomi} />
+    <Ripasso
+        client:load
+        argomentoDi={argomentoDi}
+        argomentoDellaDomanda={argomentoDellaDomanda}
+        nomi={nomi}
+    />
 
     <h2 class="titolo-sezione">Argomenti</h2>
     <ol class="indice">
