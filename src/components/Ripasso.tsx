@@ -85,12 +85,12 @@ export default function Ripasso({ argomentoDi, argomentoDellaDomanda, nomi }: Pr
             ) : (
                 <>
                     <p>
-                        <span className="mono">{sapute}</span> flashcard sapute su <span className="mono">{totaleFlashcard}</span>
+                        <span className="cifre">{sapute}</span> flashcard sapute su <span className="cifre">{totaleFlashcard}</span>
                     </p>
                     {peggioreFlashcard && (
                         <p>
                             Da ripassare: <a href={`/argomenti/${peggioreFlashcard.argomento}/flashcard`}>{nomi[peggioreFlashcard.argomento]}</a>,
-                            con <span className="mono">{peggioreFlashcard.quanti}</span> {peggioreFlashcard.quanti === 1 ? 'carta' : 'carte'} da rivedere
+                            con <span className="cifre">{peggioreFlashcard.quanti}</span> {peggioreFlashcard.quanti === 1 ? 'carta' : 'carte'} da rivedere
                         </p>
                     )}
 
@@ -98,13 +98,13 @@ export default function Ripasso({ argomentoDi, argomentoDellaDomanda, nomi }: Pr
                         <>
                             <p>
                                 Ultima simulazione, il {formattaData(simulazione.data)}:{' '}
-                                <span className="mono">{Math.round((simulazione.corrette / simulazione.totale) * 100)}%</span>,{' '}
-                                <span className="mono">{simulazione.corrette}</span> giuste su <span className="mono">{simulazione.totale}</span>
+                                <span className="cifre">{Math.round((simulazione.corrette / simulazione.totale) * 100)}%</span>,{' '}
+                                <span className="cifre">{simulazione.corrette}</span> giuste su <span className="cifre">{simulazione.totale}</span>
                             </p>
                             {peggioreSimulazione && (
                                 <p>
                                     Argomento più debole: <a href={`/argomenti/${peggioreSimulazione.argomento}/quiz`}>{nomi[peggioreSimulazione.argomento]}</a>,
-                                    con <span className="mono">{peggioreSimulazione.quanti}</span> {peggioreSimulazione.quanti === 1 ? 'risposta sbagliata' : 'risposte sbagliate'}
+                                    con <span className="cifre">{peggioreSimulazione.quanti}</span> {peggioreSimulazione.quanti === 1 ? 'risposta sbagliata' : 'risposte sbagliate'}
                                 </p>
                             )}
                         </>

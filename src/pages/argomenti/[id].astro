@@ -34,7 +34,7 @@ const Schema = schemi[Astro.params.id];
 
 <Base titolo={nome}>
     <h1>{nome}</h1>
-        <p class="conteggio mono">{flashcards.length} flashcard</p>
+        <p class="conteggio cifre">{flashcards.length} flashcard</p>
     <div class="azioni">
         <a class="pulsante" href={`/argomenti/${Astro.params.id}/flashcard`}>Studia con le flashcard</a>
         <a class="pulsante secondario" href={`/argomenti/${Astro.params.id}/quiz`}>Esercitati con il quiz</a>

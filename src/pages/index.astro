@@ -46,7 +46,7 @@ for (const d of domande) {
             <p class="descrizione">
                 Domande da tutti gli argomenti, con timer e punteggio finale.
             </p>
-            <p class="dato mono">{domande.length} domande in archivio</p>
+            <p class="dato cifre">{domande.length} domande in archivio</p>
         </div>
         <a class="pulsante" href="/simulazione">Inizia una simulazione</a>
     </section>
@@ -63,9 +63,9 @@ for (const d of domande) {
         {elenco.map((argomento) => (
             <li>
                 <a class="voce" href={`/argomenti/${argomento.id}`}>
-                    <span class="numero mono" aria-hidden="true">{argomento.numero}</span>
+                    <span class="numero cifre" aria-hidden="true">{argomento.numero}</span>
                     <span class="nome">{argomento.nome}</span>
-                    <span class="conteggi mono">
+                    <span class="conteggi cifre">
                         {argomento.numFlashcard} flashcard, {argomento.numDomande} domande
                     </span>
                 </a>
@@ -227,7 +227,8 @@ for (const d of domande) {
     }
 
     .firma .autore {
-        font-family: var(--font-mono);
+                font-family: var(--font-testo);
+        color: var(--colore-testo-tenue);
         font-size: 0.85rem;
         margin-top: 1rem;
     }
