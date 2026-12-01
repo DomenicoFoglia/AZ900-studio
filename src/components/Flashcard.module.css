@@ -78,12 +78,12 @@
 }
 
 .esitoSi {
-    background: color-mix(in srgb, var(--colore-successo) 12%, white);
+    background: color-mix(in srgb, var(--colore-successo) 12%, var(--colore-superficie));
     color: var(--colore-successo);
 }
 
 .esitoNo {
-    background: color-mix(in srgb, var(--colore-errore) 12%, white);
+    background: color-mix(in srgb, var(--colore-errore) 12%, var(--colore-superficie));
     color: var(--colore-errore);
 }
 

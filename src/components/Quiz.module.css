@@ -93,17 +93,17 @@
 
 .opzione.opzioneScelta {
     border-color: var(--colore-accento);
-    background: color-mix(in srgb, var(--colore-accento) 8%, white);
+    background: color-mix(in srgb, var(--colore-accento) 8%, var(--colore-superficie));
 }
 
 .opzione.opzioneGiusta {
     border-color: var(--colore-successo);
-    background: color-mix(in srgb, var(--colore-successo) 10%, white);
+    background: color-mix(in srgb, var(--colore-successo) 10%, var(--colore-superficie));
 }
 
 .opzione.opzioneSbagliata {
     border-color: var(--colore-errore);
-    background: color-mix(in srgb, var(--colore-errore) 10%, white);
+    background: color-mix(in srgb, var(--colore-errore) 10%, var(--colore-superficie));
 }
 
 .feedback {
@@ -224,12 +224,12 @@
 }
 
 .badgeSi {
-    background: color-mix(in srgb, var(--colore-successo) 12%, white);
+    background: color-mix(in srgb, var(--colore-successo) 12%, var(--colore-superficie));
     color: var(--colore-successo);
 }
 
 .badgeNo {
-    background: color-mix(in srgb, var(--colore-errore) 12%, white);
+    background: color-mix(in srgb, var(--colore-errore) 12%, var(--colore-superficie));
     color: var(--colore-errore);
 }
 
