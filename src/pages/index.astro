@@ -7,12 +7,18 @@ const argomenti = await getCollection('argomenti');
 const flashcards = await getCollection('flashcards');
 const domande = await getCollection('domande');
 
-const elenco = argomenti.map((argomento, indice) => ({
+const aree = [
+    { id: 'concetti-cloud', nome: 'Concetti di cloud', peso: '25-30%' },
+    { id: 'architettura-servizi', nome: 'Architettura e servizi', peso: '35-40%' },
+    { id: 'gestione-governance', nome: 'Gestione e governance', peso: '30-35%' },
+];
+
+const elenco = argomenti.map((argomento) => ({
     id: argomento.id,
-    numero: String(indice + 1).padStart(2, '0'),
     nome: argomento.data.nome,
     numFlashcard: flashcards.filter((fc) => fc.data.argomento.id === argomento.id).length,
     numDomande: domande.filter((d) => d.data.argomento.id === argomento.id).length,
+    area: argomento.data.area,
 }));
 
 const argomentoDi: Record<string, string> = {};
@@ -58,20 +64,29 @@ for (const d of domande) {
         nomi={nomi}
     />
 
-    <h2 class="titolo-sezione">Argomenti</h2>
-    <ol class="indice">
-        {elenco.map((argomento) => (
-            <li>
-                <a class="voce" href={`/argomenti/${argomento.id}`}>
-                    <span class="numero cifre" aria-hidden="true">{argomento.numero}</span>
-                    <span class="nome">{argomento.nome}</span>
-                    <span class="conteggi cifre">
-                        {argomento.numFlashcard} flashcard, {argomento.numDomande} domande
-                    </span>
-                </a>
-            </li>
-        ))}
-    </ol>
+        <h2 class="titolo-sezione">Argomenti</h2>
+            <div class="argomenti">
+                {aree.map((area) => (
+                    <div class="area">
+                        <h3>
+                            {area.nome}
+                            <span class="peso cifre">{area.peso} dell'esame</span>
+                        </h3>
+                        <ul class="indice">
+                            {elenco.filter((argomento) => argomento.area === area.id ).map((argomento) => (
+                                <li>
+                                    <a class="voce" href={`/argomenti/${argomento.id}`}>
+                                        <span class="nome">{argomento.nome}</span>
+                                        <span class="conteggi cifre">
+                                            {argomento.numFlashcard} flashcard, {argomento.numDomande} domande
+                                        </span>
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                ))}
+                </div>
         <section class="firma" aria-labelledby="titolo-firma">
             <h2 id="titolo-firma">Perché questo sito</h2>
             <p>
@@ -80,12 +95,23 @@ for (const d of domande) {
                 concetto quando mi serve.
             </p>
             <p>
-                Nel costruirlo ho approfondito Astro e
-                React, e l'ho messo online sul mio server, con il deploy automatico
-                a ogni modifica.
+                Le flashcard e le domande le ho scritte io con l'aiuto dell'IA, partendo dalla study guide ufficiale. 
+                <strong> Possono contenere errori</strong>, quindi, nel dubbio, vale sempre la documentazione di Microsoft.
             </p>
-            <p class="autore">
-                <a href="https://domenicofoglia.dev">Domenico Foglia</a>
+                <p class="autore">
+                <a class="con-icona" href="https://domenicofoglia.dev">
+                    <img src="/logo-domenico.svg" alt="" width="28" height="30" />
+                    Domenico Foglia
+                </a>
+                <a class="con-icona" href="https://github.com/DomenicoFoglia">
+                    <svg viewBox="1.5 1.8 15.6 15.6" width="18" height="18" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M9.356 1.85C5.05 1.85 1.57 5.356 1.57 9.694a7.84 7.84 0 0 0 5.324 7.44c.387.079.528-.168.528-.376 0-.182-.013-.805-.013-1.454-2.165.467-2.616-.935-2.616-.935-.349-.91-.864-1.143-.864-1.143-.71-.48.051-.48.051-.48.787.051 1.2.805 1.2.805.695 1.194 1.817.857 2.268.649.064-.507.27-.857.49-1.052-1.728-.182-3.545-.857-3.545-3.870 0-.857.31-1.558.8-2.104-.078-.195-.349-1 .077-2.078 0 0 .657-.208 2.14.805a7.5 7.5 0 0 1 1.946-.26c.657 0 1.328.092 1.946.26 1.483-1.013 2.14-.805 2.14-.805.426 1.078.155 1.883.078 2.078.502.546.799 1.247.799 2.104 0 3.013-1.818 3.675-3.558 3.870.284.247.528.714.528 1.454 0 1.052-.012 1.896-.012 2.156 0 .208.142.455.528.377a7.84 7.84 0 0 0 5.324-7.441c.013-4.338-3.48-7.844-7.773-7.844" />
+                    </svg>
+                    GitHub
+                </a>
+                <a class="ko-fi" href="https://ko-fi.com/domenicofoglia">
+                    <img src="/kofi-button.webp" alt="Sostienimi su Ko-fi" height="36" />
+                </a>
             </p>
         </section>
 </Base>
@@ -140,6 +166,35 @@ for (const d of domande) {
         margin: 3rem 0 0.75rem;
     }
 
+    .argomenti {
+        padding: 1rem;
+        background: var(--colore-superficie);
+        border: 1px solid var(--colore-bordo);
+        border-radius: var(--raggio);
+    }
+
+    .area + .area {
+        margin-top: 2rem;
+    }
+
+    .area h3 {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 0.25rem 1rem;
+        margin: 0 0 0.5rem;
+        font-family: var(--font-testo);
+        font-size: 1rem;
+        font-weight: 600;
+    }
+
+    .peso {
+        font-size: 0.85rem;
+        font-weight: 400;
+        color: var(--colore-testo-tenue);
+    }
+
     .indice {
         list-style: none;
         padding: 0;
@@ -153,8 +208,6 @@ for (const d of domande) {
 
     .voce {
         display: grid;
-        grid-template-columns: 2.5rem 1fr;
-        column-gap: 0.75rem;
         row-gap: 0.15rem;
         align-items: baseline;
         min-height: 44px;
@@ -165,7 +218,7 @@ for (const d of domande) {
     }
 
     .voce:hover {
-        background: var(--colore-superficie);
+        background: color-mix(in srgb, var(--colore-accento) 6%, var(--colore-superficie));
     }
 
     .voce:hover .nome {
@@ -179,12 +232,6 @@ for (const d of domande) {
         outline-offset: 2px;
     }
 
-    .numero {
-        grid-row: span 2;
-        font-size: 0.85rem;
-        color: var(--colore-testo-tenue);
-    }
-
     .nome {
         font-family: var(--font-titoli);
         font-size: 1.25rem;
@@ -193,21 +240,20 @@ for (const d of domande) {
     }
 
     .conteggi {
-        font-size: 0.8rem;
+        font-size: 0.85rem;
         color: var(--colore-testo-tenue);
     }
 
     @media (min-width: 600px) {
         .voce {
-            grid-template-columns: 2.5rem 1fr auto;
+            grid-template-columns: 1fr auto;
+            column-gap: 0.75rem;
         }
-
-        .numero {
-            grid-row: auto;
+        .argomenti {
+            padding: 1.25rem 1.5rem 1.5rem;
         }
     }
 
-        /* Firma: una nota scritta a mano in fondo al quaderno */
     .firma {
         margin-top: 3.5rem;
         padding-top: 1.5rem;
@@ -227,9 +273,34 @@ for (const d of domande) {
     }
 
     .firma .autore {
-                font-family: var(--font-testo);
-        color: var(--colore-testo-tenue);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 1.25rem;
+        margin-top: 1.25rem;
+        font-family: var(--font-testo);
+        font-size: 0.9rem;
+    }
+
+    .con-icona {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--colore-testo);
         font-size: 0.85rem;
-        margin-top: 1rem;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .con-icona:hover {
+        color: var(--colore-accento);
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+    }
+
+    .ko-fi img {
+        display: block;
+        height: 36px;
+        width: auto;
     }
 </style>
