@@ -1,11 +1,11 @@
 [
-  { "id": "concetti", "nome": "Concetti di cloud", "icona": "Cloud" },
-  { "id": "architettura", "nome": "Architettura", "icona": "Globe" },
-  { "id": "calcolo", "nome": "Calcolo", "icona": "Cpu" },
-  { "id": "rete", "nome": "Rete", "icona": "Network" },
-  { "id": "storage", "nome": "Storage e database", "icona": "Database" },
-  { "id": "sicurezza", "nome": "Identità e sicurezza", "icona": "ShieldCheck" },
-  { "id": "costi", "nome": "Costi", "icona": "PiggyBank" },
-  { "id": "governance", "nome": "Governance", "icona": "Scale" },
-  { "id": "monitor", "nome": "Monitoraggio", "icona": "Activity" }
+  { "id": "concetti", "nome": "Concetti di cloud", "icona": "Cloud", "area": "concetti-cloud" },
+  { "id": "architettura", "nome": "Architettura", "icona": "Globe", "area": "architettura-servizi" },
+  { "id": "calcolo", "nome": "Calcolo", "icona": "Cpu", "area": "architettura-servizi" },
+  { "id": "rete", "nome": "Rete", "icona": "Network", "area": "architettura-servizi" },
+  { "id": "storage", "nome": "Storage e database", "icona": "Database", "area": "architettura-servizi" },
+  { "id": "sicurezza", "nome": "Identità e sicurezza", "icona": "ShieldCheck", "area": "architettura-servizi" },
+  { "id": "costi", "nome": "Costi", "icona": "PiggyBank", "area": "gestione-governance" },
+  { "id": "governance", "nome": "Governance", "icona": "Scale", "area": "gestione-governance" },
+  { "id": "monitor", "nome": "Monitoraggio", "icona": "Activity", "area": "gestione-governance" }
 ]

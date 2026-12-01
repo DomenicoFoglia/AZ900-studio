@@ -19,6 +19,7 @@
     font-family: var(--font-testo);
     line-height: 1.55;
     color: var(--colore-testo);
+    scrollbar-gutter: stable;
 }
 
 *,

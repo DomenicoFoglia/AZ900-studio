@@ -23,6 +23,9 @@ const argomenti = defineCollection({
             'Cloud', 'Globe', 'Cpu', 'Network', 'Database',
             'ShieldCheck', 'PiggyBank', 'Scale', 'Activity',
         ]),
+        area: z.enum([
+            'concetti-cloud', 'architettura-servizi', 'gestione-governance',
+        ]),
     }),
 });
 
