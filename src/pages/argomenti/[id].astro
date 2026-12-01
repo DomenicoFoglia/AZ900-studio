@@ -34,7 +34,7 @@ const Schema = schemi[Astro.params.id];
 
 <Base titolo={nome}>
     <h1>{nome}</h1>
-        <p class="conteggio cifre">{flashcards.length} flashcard</p>
+    <p class="conteggio cifre">{flashcards.length} flashcard</p>
     <div class="azioni">
         <a class="pulsante" href={`/argomenti/${Astro.params.id}/flashcard`}>Studia con le flashcard</a>
         <a class="pulsante secondario" href={`/argomenti/${Astro.params.id}/quiz`}>Esercitati con il quiz</a>
@@ -43,9 +43,9 @@ const Schema = schemi[Astro.params.id];
     <dl class="glossario">
         {flashcards.map((fc) => (
             <div class="voce">
-                <dt>{fc.data.fronte}</dt>
+                <dt>{fc.data.retro}</dt>
                 <dd>
-                    {fc.data.retro}
+                    {fc.data.fronte}
                     {fc.data.nota && <small class="nota">{fc.data.nota}</small>}
                 </dd>
             </div>
@@ -80,12 +80,11 @@ const Schema = schemi[Astro.params.id];
     }
 
     dt {
-        color: var(--colore-testo-tenue);
+        font-weight: 600;
     }
 
     dd {
         margin: 0;
-        font-weight: 600;
     }
 
     .nota {
@@ -97,7 +96,7 @@ const Schema = schemi[Astro.params.id];
 
     @media (min-width: 600px) {
         .voce {
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1fr 2fr;
             gap: 1.5rem;
         }
 
