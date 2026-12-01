@@ -19,10 +19,6 @@ const argomenti = defineCollection({
     loader: file('src/data/argomenti.json'),
     schema: z.object({
         nome: z.string().min(1),
-        icona: z.enum([
-            'Cloud', 'Globe', 'Cpu', 'Network', 'Database',
-            'ShieldCheck', 'PiggyBank', 'Scale', 'Activity',
-        ]),
         area: z.enum([
             'concetti-cloud', 'architettura-servizi', 'gestione-governance',
         ]),
