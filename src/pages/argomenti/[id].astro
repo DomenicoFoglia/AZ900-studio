@@ -9,19 +9,21 @@ import Gerarchia from "../../components/schemi/Gerarchia.astro";
 export async function getStaticPaths(){
     const argomenti = await getCollection('argomenti');
     const flashcards = await getCollection('flashcards');
+    const domande = await getCollection('domande');
 
     return argomenti.map((argomento) => ({
         params: { id: argomento.id },
         props: {
             nome: argomento.data.nome,
             flashcards: flashcards.filter((fc) => fc.data.argomento.id === argomento.id),
+            numDomande: domande.filter((d) => d.data.argomento.id === argomento.id).length,
         },
     }));
 }
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
-const { nome, flashcards } = Astro.props;
+const { nome, flashcards, numDomande } = Astro.props;
 
 const schemi: Partial<Record<string, typeof ResponsabilitaCondivisa>> = { 
     concetti: ResponsabilitaCondivisa,
@@ -34,7 +36,7 @@ const Schema = schemi[Astro.params.id];
 
 <Base titolo={nome}>
     <h1>{nome}</h1>
-    <p class="conteggio cifre">{flashcards.length} flashcard</p>
+    <p class="conteggio cifre">{flashcards.length} flashcard, {numDomande} domande</p>
     <div class="azioni">
         <a class="pulsante" href={`/argomenti/${Astro.params.id}/flashcard`}>Studia con le flashcard</a>
         <a class="pulsante secondario" href={`/argomenti/${Astro.params.id}/quiz`}>Esercitati con il quiz</a>
