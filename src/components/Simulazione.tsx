@@ -242,13 +242,15 @@ export default function Simulazione({ domande }: Props) {
                     </label>
                 </div>
 
-                <p className={stili.suggerimento}>
+                                <p className={stili.suggerimento}>
                     Tempo consigliato: {numeroDomande} minuti. Domande disponibili: {domande.length}.
                 </p>
-            </div>
 
-            <div className={stili.azioni}>
-                <button type="button" className={stili.primario} onClick={estraiDomande}>Inizia</button>
+                <div className={stili.azioni}>
+                    <button type="button" className={stili.primario} onClick={estraiDomande}>
+                        Inizia la simulazione
+                    </button>
+                </div>
             </div>
         </div>
     );
