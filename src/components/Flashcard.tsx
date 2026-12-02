@@ -16,8 +16,6 @@ interface Props {
     carte: Carta[];
 }
 
-
-
 export default function Flashcard({ carte }: Props) {
     const [indice, setIndice] = useState(0);
     const [girata, setGirata] = useState(false);
@@ -85,8 +83,8 @@ export default function Flashcard({ carte }: Props) {
             <div className={styles.intestazione}>
                 <span>Carta {indice + 1} di {mazzo.length}</span>
                 <span>
-                    <span className={styles.testoSapute}>{sapute} sapute</span>,{' '}
-                    <span className={styles.testoNonSapute}>{nonSapute} non sapute</span>
+                    <span className={styles.testoSapute}>{sapute} {sapute === 1 ? 'saputa' : 'sapute'}</span>,{' '}
+                    <span className={styles.testoNonSapute}>{nonSapute} {nonSapute === 1 ? 'non saputa' : 'non sapute'}</span>
                 </span>
             </div>
 
