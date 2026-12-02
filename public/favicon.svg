@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- Quadrato verde acqua con angoli arrotondati -->
-  <rect width="32" height="32" rx="7" fill="#0f766e"/>
+  <!-- Quadrato blu inchiostro (accento del sito) con angoli arrotondati -->
+  <rect width="32" height="32" rx="7" fill="#2a4a8c"/>
   <!-- Nuvola di Lucide (licenza ISC), bianca, ridimensionata al centro -->
   <g transform="translate(4 4)" fill="none" stroke="#ffffff" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
     <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
