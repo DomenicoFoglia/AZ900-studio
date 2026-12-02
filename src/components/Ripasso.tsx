@@ -84,33 +84,39 @@ export default function Ripasso({ argomentoDi, argomentoDellaDomanda, nomi }: Pr
                 </p>
             ) : (
                 <>
-                    <p>
-                        <span className="cifre">{sapute}</span> flashcard sapute su <span className="cifre">{totaleFlashcard}</span>
-                    </p>
-                    {peggioreFlashcard && (
+                    <div className={styles.parte}>
+                        <h3>Flashcard</h3>
                         <p>
-                            Da ripassare: <a href={`/argomenti/${peggioreFlashcard.argomento}/flashcard`}>{nomi[peggioreFlashcard.argomento]}</a>,
-                            con <span className="cifre">{peggioreFlashcard.quanti}</span> {peggioreFlashcard.quanti === 1 ? 'carta' : 'carte'} da rivedere
+                            <span className="cifre">{sapute}</span> flashcard sapute su <span className="cifre">{totaleFlashcard}</span>
                         </p>
-                    )}
-
-                    {simulazione ? (
-                        <>
+                        {peggioreFlashcard && (
                             <p>
-                                Ultima simulazione, il {formattaData(simulazione.data)}:{' '}
-                                <span className="cifre">{Math.round((simulazione.corrette / simulazione.totale) * 100)}%</span>,{' '}
-                                <span className="cifre">{simulazione.corrette}</span> giuste su <span className="cifre">{simulazione.totale}</span>
+                                Da ripassare: <a href={`/argomenti/${peggioreFlashcard.argomento}/flashcard`}>{nomi[peggioreFlashcard.argomento]}</a>,
+                                con <span className="cifre">{peggioreFlashcard.quanti}</span> {peggioreFlashcard.quanti === 1 ? 'carta' : 'carte'} da rivedere
                             </p>
-                            {peggioreSimulazione && (
+                        )}
+                    </div>
+
+                    <div className={styles.parte}>
+                        <h3>Simulazione d'esame</h3>
+                        {simulazione ? (
+                            <>
                                 <p>
-                                    Argomento più debole: <a href={`/argomenti/${peggioreSimulazione.argomento}/quiz`}>{nomi[peggioreSimulazione.argomento]}</a>,
-                                    con <span className="cifre">{peggioreSimulazione.quanti}</span> {peggioreSimulazione.quanti === 1 ? 'risposta sbagliata' : 'risposte sbagliate'}
+                                    L'ultima, il {formattaData(simulazione.data)}:{' '}
+                                    <span className="cifre">{Math.round((simulazione.corrette / simulazione.totale) * 100)}%</span>,{' '}
+                                    <span className="cifre">{simulazione.corrette}</span> giuste su <span className="cifre">{simulazione.totale}</span>
                                 </p>
-                            )}
-                        </>
-                    ) : (
-                        <p>Non hai ancora fatto una simulazione d'esame.</p>
-                    )}
+                                {peggioreSimulazione && (
+                                    <p>
+                                        Argomento più debole: <a href={`/argomenti/${peggioreSimulazione.argomento}/quiz`}>{nomi[peggioreSimulazione.argomento]}</a>,
+                                        con <span className="cifre">{peggioreSimulazione.quanti}</span> {peggioreSimulazione.quanti === 1 ? 'risposta sbagliata' : 'risposte sbagliate'}
+                                    </p>
+                                )}
+                            </>
+                        ) : (
+                            <p>Non l'hai ancora fatta.</p>
+                        )}
+                    </div>
                 </>
             )}
         </section>
