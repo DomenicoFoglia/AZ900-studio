@@ -4,7 +4,7 @@
     "argomento": "concetti",
     "fronte": "Acquisto hardware e datacenter, spesa iniziale",
     "retro": "CapEx",
-    "nota": "Spesa in conto capitale, non ricorrente. Anche le riservazioni Azure sono trattate così"
+    "nota": "Spesa in conto capitale, fatta una volta e non ricorrente. Le riservazioni Azure invece restano OpEx, perché si paga un servizio e non si compra un bene"
   },
   {
     "id": "fc-002",
@@ -107,9 +107,9 @@
   {
     "id": "fc-016",
     "argomento": "architettura",
-    "fronte": "Due regioni della stessa area geografica, distanti almeno 300 miglia",
+    "fronte": "Due regioni della stessa area geografica, di solito distanti almeno 300 miglia",
     "retro": "Coppia di regioni",
-    "nota": "Non vengono mai aggiornate contemporaneamente. È la base di GRS"
+    "nota": "Gli aggiornamenti pianificati arrivano a una regione per volta. Molte regioni nuove non hanno una coppia, come Italy North, e quindi non offrono GRS"
   },
   {
     "id": "fc-017",
@@ -151,7 +151,7 @@
     "argomento": "calcolo",
     "fronte": "Controllo totale del SO, software personalizzato, lift-and-shift",
     "retro": "Azure Virtual Machines",
-    "nota": "L'unico servizio di calcolo IaaS"
+    "nota": "IaaS, come i Virtual Machine Scale Sets"
   },
   {
     "id": "fc-023",
@@ -340,7 +340,7 @@
     "argomento": "rete",
     "fronte": "Difesa da attacchi che saturano la banda",
     "retro": "Azure DDoS Protection",
-    "nota": "Il livello Basic è incluso e sempre attivo"
+    "nota": "La protezione dell'infrastruttura (l'ex Basic) è gratuita e sempre attiva. A pagamento ci sono Network Protection e IP Protection"
   },
   {
     "id": "fc-050",
@@ -637,13 +637,6 @@
     "nota": "File JSON dichiarativo e idempotente"
   },
   {
-    "id": "fc-092",
-    "argomento": "governance",
-    "fronte": "Pacchetto ripetibile di policy, ruoli e template",
-    "retro": "Azure Blueprints",
-    "nota": null
-  },
-  {
     "id": "fc-093",
     "argomento": "governance",
     "fronte": "Classificare e catalogare i dati aziendali",
@@ -733,5 +726,12 @@
     "fronte": "Dati letti quasi mai ma subito disponibili, permanenza minima 90 giorni",
     "retro": "Tier Cold",
     "nota": "Online come Cool, archiviazione più economica ma accesso più caro"
+  },
+  {
+    "id": "fc-106",
+    "argomento": "governance",
+    "fronte": "Descrivere le risorse in file versionati, da cui l'ambiente si ricrea sempre uguale",
+    "retro": "Infrastruttura come codice (IaC)",
+    "nota": "I template ARM e Bicep ne sono esempi"
   }
 ]

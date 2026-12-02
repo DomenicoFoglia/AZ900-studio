@@ -152,7 +152,7 @@
       "Azure Functions"
     ],
     "indiceCorretto": 0,
-    "spiegazione": "Quando serve il controllo totale del sistema operativo la risposta è la macchina virtuale, l'unico servizio di calcolo in modalità IaaS."
+    "spiegazione": "Quando serve il controllo totale del sistema operativo la risposta è la macchina virtuale, il servizio di calcolo IaaS per eccellenza."
   },
   {
     "id": "q-013",
@@ -264,7 +264,7 @@
       "No"
     ],
     "indiceCorretto": 1,
-    "spiegazione": "No. Come predefinito si possono scegliere solo Hot o Cool. Un singolo blob può comunque essere spostato in Archive manualmente o con una regola del ciclo di vita.",
+    "spiegazione": "No. Archive è un tier offline, e come predefinito dell'account si può scegliere solo un tier online come Hot o Cool. Un singolo blob può comunque essere spostato in Archive manualmente o con una regola del ciclo di vita.",
     "ordineFisso": true
   },
   {
@@ -353,7 +353,7 @@
       "Gruppi di gestione",
       "Gruppi di risorse",
       "Tag condivisi",
-      "Azure Blueprints su ogni sottoscrizione"
+      "Una policy assegnata a ogni sottoscrizione, una per una"
     ],
     "indiceCorretto": 0,
     "spiegazione": "I gruppi di gestione stanno sopra le sottoscrizioni: quello che assegni lì viene ereditato da tutto ciò che contengono."
@@ -757,7 +757,7 @@
       "Sono sempre nello stesso Paese"
     ],
     "indiceCorretto": 0,
-    "spiegazione": "Le coppie di regioni distano almeno 300 miglia, restano nella stessa area geografica e gli aggiornamenti pianificati non avvengono mai contemporaneamente in entrambe."
+    "spiegazione": "Le coppie di regioni restano quasi sempre nella stessa area geografica, di solito distano almeno 300 miglia e gli aggiornamenti pianificati arrivano a una regione per volta. Non tutte le regioni hanno una coppia, e molte delle più nuove, come Italy North, contano sulle zone di disponibilità."
   },
   {
     "id": "q-060",
