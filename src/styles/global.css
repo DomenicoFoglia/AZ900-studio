@@ -87,22 +87,34 @@ header {
 }
 
 header a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     font-family: var(--font-titoli);
     font-size: 1.15rem;
     font-weight: 600;
     text-decoration: none;
     color: var(--colore-testo);
+    transition: color 0.2s ease;
+}
+
+header a span {
     padding-bottom: 2px;
+    padding-top: 3px;
     background-image: linear-gradient(var(--colore-accento), var(--colore-accento));
     background-repeat: no-repeat;
     background-position: 0 100%;
     background-size: 0% 2px;
-    transition: background-size 0.2s ease, color 0.2s ease;
+    transition: background-size 0.2s ease;
 }
 
 header a:hover,
 header a:focus-visible {
     color: var(--colore-accento);
+}
+
+header a:hover span,
+header a:focus-visible span {
     background-size: 100% 2px;
 }
 
