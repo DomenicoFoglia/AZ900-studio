@@ -7,6 +7,7 @@
     --colore-accento: #2a4a8c;
     --colore-successo: #166534;
     --colore-errore: #b91c1c;
+    --colore-su-accento: #ffffff;
     --colore-quadretti: color-mix(in srgb, var(--colore-accento) 8%, transparent);
 
     --font-titoli: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
@@ -20,6 +21,22 @@
     line-height: 1.55;
     color: var(--colore-testo);
     scrollbar-gutter: stable;
+    color-scheme: light dark;
+}
+
+/* Modalità scura che segue l'impostazione del sistema operativo */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --colore-sfondo: #14171c;
+        --colore-superficie: #1c2027;
+        --colore-testo: #e3e6ea;
+        --colore-testo-tenue: #a2aab4;
+        --colore-bordo: #343b46;
+        --colore-accento: #8fb0ea;
+        --colore-successo: #6cc98f;
+        --colore-errore: #f08c8c;
+        --colore-su-accento: #14171c;
+    }
 }
 
 *,
@@ -161,7 +178,7 @@ button:disabled {
     min-height: 44px;
     padding: 0.5rem 1.1rem;
     background: var(--colore-accento);
-    color: #fff;
+    color: var(--colore-su-accento);
     border-radius: var(--raggio);
     font-weight: 600;
     text-decoration: none;
@@ -192,7 +209,7 @@ button:disabled {
     top: -3rem;
     padding: 0.5rem 1rem;
     background: var(--colore-accento);
-    color: #fff;
+    color: var(--colore-su-accento);
     border-radius: var(--raggio);
     z-index: 10;
 }

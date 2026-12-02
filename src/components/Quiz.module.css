@@ -149,7 +149,7 @@
 .primario {
     background: var(--colore-accento);
     border-color: var(--colore-accento);
-    color: white;
+    color: var(--colore-su-accento);
     font-weight: 600;
 }
 
