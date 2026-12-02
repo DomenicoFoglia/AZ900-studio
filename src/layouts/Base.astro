@@ -2,6 +2,7 @@
 import '@fontsource-variable/newsreader';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
+import CambiaTema from '../components/CambiaTema.astro';
 
 interface Props {
     titolo: string;
@@ -19,6 +20,13 @@ const {
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <!-- Applica il tema scelto -->
+        <script is:inline>
+            const tema = localStorage.getItem('az900-tema');
+            if (tema === 'chiaro' || tema === 'scuro') {
+                document.documentElement.setAttribute('data-tema', tema);
+            }
+        </script>
         <meta name="description" content={descrizione} />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="icon" href="/favicon.ico" />
@@ -34,11 +42,12 @@ const {
     <body>
 
         <a class="salta" href="#contenuto">Vai al contenuto</a>
-        <header>
+                <header>
             <a href="/">
                 <img src="/favicon.svg" alt="" width="24" height="24" />
                 <span>AZ-900 Studio</span>
             </a>
+            <CambiaTema />
         </header>
         <main id="contenuto">
             <slot />

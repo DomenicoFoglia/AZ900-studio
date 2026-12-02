@@ -1,0 +1,72 @@
+---
+// Pulsante per passare dal tema chiaro a quello scuro e viceversa.
+// La scelta si salva in localStorage ('az900-tema'); lo script nell'head
+// di Base.astro la applica prima che la pagina venga disegnata.
+---
+
+<button type="button" class="cambia-tema" id="cambia-tema" aria-label="Tema scuro" title="Tema scuro" aria-pressed="false">
+    <!-- Icone di Lucide (licenza ISC) -->
+    <svg class="luna" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+    </svg>
+    <svg class="sole" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+    </svg>
+</button>
+
+<script>
+    // Il tema che si vede adesso scelto con il pulsante, oppure quello del sistema.
+    function temaAttuale() {
+        const scelto = document.documentElement.getAttribute('data-tema');
+        if (scelto === 'chiaro' || scelto === 'scuro') {
+            return scelto;
+        }
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'scuro' : 'chiaro';
+    }
+
+    // aria-pressed="true" quando il tema scuro è attivo: lo legge chi usa
+    // un lettore di schermo, e il CSS lo usa per scegliere l'icona.
+    function aggiornaPulsante(pulsante: Element) {
+        pulsante.setAttribute('aria-pressed', String(temaAttuale() === 'scuro'));
+    }
+
+    const pulsante = document.querySelector('#cambia-tema');
+
+    if (pulsante) {
+        pulsante.addEventListener('click', () => {
+            const nuovo = temaAttuale() === 'chiaro' ? 'scuro' : 'chiaro';
+            document.documentElement.setAttribute('data-tema', nuovo);
+            localStorage.setItem('az900-tema', nuovo);
+            aggiornaPulsante(pulsante);
+        });
+
+        aggiornaPulsante(pulsante);
+    }
+</script>
+
+<style>
+    .cambia-tema {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        background: transparent;
+        color: var(--colore-testo);
+        border: 1px solid var(--colore-bordo);
+        border-radius: var(--raggio);
+    }
+
+    .cambia-tema:hover {
+        color: var(--colore-accento);
+    }
+
+    /* Tema chiaro: si vede la luna (premi per il tema scuro).
+       Tema scuro: si vede il sole (premi per tornare al chiaro). */
+    .cambia-tema[aria-pressed="true"] .luna,
+    .cambia-tema[aria-pressed="false"] .sole {
+        display: none;
+    }
+</style>

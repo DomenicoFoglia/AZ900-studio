@@ -1,13 +1,19 @@
 :root {
-    --colore-sfondo: #f4f6f7;
-    --colore-superficie: #ffffff;
-    --colore-testo: #1b1d21;
-    --colore-testo-tenue: #535a63;
-    --colore-bordo: #d5dbe1;
-    --colore-accento: #2a4a8c;
-    --colore-successo: #166534;
-    --colore-errore: #b91c1c;
-    --colore-su-accento: #ffffff;
+    /* Il sito supporta tutti e due i temi. Senza scelta dell'utente
+       il browser segue il sistema operativo. */
+    color-scheme: light dark;
+
+    /* Ogni colore ha due valori: light-dark(tema chiaro, tema scuro).
+       Il browser usa il primo o il secondo in base a color-scheme. */
+    --colore-sfondo: light-dark(#f4f6f7, #14171c);
+    --colore-superficie: light-dark(#ffffff, #1c2027);
+    --colore-testo: light-dark(#1b1d21, #e3e6ea);
+    --colore-testo-tenue: light-dark(#535a63, #a2aab4);
+    --colore-bordo: light-dark(#d5dbe1, #343b46);
+    --colore-accento: light-dark(#2a4a8c, #8fb0ea);
+    --colore-successo: light-dark(#166534, #6cc98f);
+    --colore-errore: light-dark(#b91c1c, #f08c8c);
+    --colore-su-accento: light-dark(#ffffff, #14171c);
     --colore-quadretti: color-mix(in srgb, var(--colore-accento) 8%, transparent);
 
     --font-titoli: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
@@ -21,22 +27,15 @@
     line-height: 1.55;
     color: var(--colore-testo);
     scrollbar-gutter: stable;
-    color-scheme: light dark;
 }
 
-/* Modalità scura che segue l'impostazione del sistema operativo */
-@media (prefers-color-scheme: dark) {
-    :root {
-        --colore-sfondo: #14171c;
-        --colore-superficie: #1c2027;
-        --colore-testo: #e3e6ea;
-        --colore-testo-tenue: #a2aab4;
-        --colore-bordo: #343b46;
-        --colore-accento: #8fb0ea;
-        --colore-successo: #6cc98f;
-        --colore-errore: #f08c8c;
-        --colore-su-accento: #14171c;
-    }
+/* Scelta fatta con il pulsante dell'header */
+:root[data-tema="chiaro"] {
+    color-scheme: light;
+}
+
+:root[data-tema="scuro"] {
+    color-scheme: dark;
 }
 
 *,
@@ -101,6 +100,10 @@ kbd {
 
 header {
     border-bottom: 1px solid var(--colore-bordo);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
 }
 
 header a {
