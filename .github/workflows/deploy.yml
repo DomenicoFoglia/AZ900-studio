@@ -31,6 +31,9 @@ jobs:
             - name: Costruisci il sito
               run: npm run build
 
+            - name: Controlla i link
+              run: npx linkinator ./dist
+
             - name: Prepara la chiave SSH
               env:
                   SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
