@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Ripasso from '../components/Ripasso';
+import Ricerca, { type Voce } from '../components/Ricerca';
 
 const argomenti = await getCollection('argomenti');
 const flashcards = await getCollection('flashcards');
@@ -33,6 +34,15 @@ for (const ag of argomenti){
     nomi[ag.id] = ag.data.nome;
 }
 
+const voci: Voce[] = flashcards.map((fc) => ({
+    id: fc.id,
+    fronte: fc.data.fronte,
+    retro: fc.data.retro,
+    nota: fc.data.nota,
+    argomento: fc.data.argomento.id,
+    nomeArgomento: nomi[fc.data.argomento.id],
+}));
+
 const argomentoDellaDomanda: Record<string, string> = {};
 
 for (const d of domande) {
@@ -63,6 +73,8 @@ for (const d of domande) {
         argomentoDellaDomanda={argomentoDellaDomanda}
         nomi={nomi}
     />
+
+    <Ricerca client:load voci={voci} />
 
         <h2 class="titolo-sezione">Argomenti</h2>
             <div class="argomenti">

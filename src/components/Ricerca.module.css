@@ -1,0 +1,121 @@
+.ricerca {
+    margin-top: 3rem;
+}
+
+.ricerca h2 {
+    margin: 0 0 0.75rem;
+}
+
+.etichetta {
+    display: block;
+    margin-bottom: 0.4rem;
+    color: var(--colore-testo-tenue);
+}
+
+.campo {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.6rem 0.85rem;
+    font: inherit;
+    color: var(--colore-testo);
+    background: var(--colore-superficie);
+    border: 1px solid var(--colore-bordo);
+    border-radius: var(--raggio);
+}
+
+.campo:hover {
+    border-color: var(--colore-testo-tenue);
+}
+
+.campo:focus-visible {
+    outline: 2px solid var(--colore-accento);
+    outline-offset: 2px;
+    border-color: var(--colore-accento);
+}
+
+.conteggio {
+    margin: 0.5rem 0 0;
+    font-size: 0.85rem;
+    color: var(--colore-testo-tenue);
+}
+
+.risultati {
+    list-style: none;
+    margin: 0.5rem 0 0;
+    padding: 0 1rem;
+    background: var(--colore-superficie);
+    border: 1px solid var(--colore-bordo);
+    border-radius: var(--raggio);
+}
+
+.risultati li + li {
+    border-top: 1px solid var(--colore-bordo);
+}
+
+.voce {
+    display: grid;
+    row-gap: 0.2rem;
+    padding: 0.9rem 0.5rem;
+    color: var(--colore-testo);
+    text-decoration: none;
+    transition: background-color 0.15s;
+}
+
+.voce:hover {
+    background: color-mix(in srgb, var(--colore-accento) 6%, var(--colore-superficie));
+}
+
+.voce:hover .termine {
+    color: var(--colore-accento);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.voce:focus-visible {
+    outline: 2px solid var(--colore-accento);
+    outline-offset: 2px;
+}
+
+.termine {
+    font-family: var(--font-titoli);
+    font-size: 1.2rem;
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+.descrizione {
+    color: var(--colore-testo-tenue);
+}
+
+.argomento {
+    font-size: 0.85rem;
+    color: var(--colore-testo-tenue);
+}
+
+@media (min-width: 600px) {
+    .risultati {
+        padding: 0 1.5rem;
+    }
+
+    .voce {
+        grid-template-columns: 1fr auto;
+        column-gap: 0.75rem;
+        align-items: baseline;
+    }
+
+    .termine {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .argomento {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .descrizione {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+}
