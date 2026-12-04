@@ -50,3 +50,7 @@ jobs:
                   SSH_USER: ${{ secrets.SSH_USER }}
                   SSH_HOST: ${{ secrets.SSH_HOST }}
               run: rsync -az --delete -e "ssh -i ~/.ssh/deploy_key" dist/ "$SSH_USER@$SSH_HOST:/var/www/az900.domenicofoglia.dev/"
+
+            - name: Controlla la qualità con Lighthouse
+              continue-on-error: true
+              run: npx lhci autorun
