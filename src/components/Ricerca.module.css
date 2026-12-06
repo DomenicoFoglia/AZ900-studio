@@ -101,6 +101,13 @@
     color: var(--colore-testo-tenue);
 }
 
+.evidenziato {
+    padding: 0 0.1em;
+    border-radius: 2px;
+    color: light-dark(#1b1d21, #14171c);
+    background: light-dark(#fff176, #e8c547);
+}
+
 @media (min-width: 600px) {
     .risultati {
         padding: 0 1.5rem;

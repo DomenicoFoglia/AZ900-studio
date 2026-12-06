@@ -29,6 +29,25 @@ export default function Ricerca({ voci }: Props) {
         );
     }
 
+    // Evidenzia parola ricercata nel testo
+    function evidenzia(testo: string) {
+        const posizione = testo.toLowerCase().indexOf(cercato);
+
+        if (posizione === -1) {
+            return testo;
+        }
+
+        const fine = posizione + cercato.length;
+
+        return (
+            <>
+                {testo.slice(0, posizione)}
+                <mark className={styles.evidenziato}>{testo.slice(posizione, fine)}</mark>
+                {testo.slice(fine)}
+            </>
+        );
+    }
+
     const risultati = cercato.length < 2 //Se e' vuoto o ci sono meno di 2 lettere nella ricerca, questa non parte
         ? []
         : voci.filter((v) =>
@@ -71,10 +90,10 @@ export default function Ricerca({ voci }: Props) {
                     {risultati.map((v) => (
                         <li key={v.id}>
                             <a className={styles.voce} href={`/argomenti/${v.argomento}`}>
-                                <span className={styles.termine}>{v.retro}</span>
-                                <span className={styles.descrizione}>{v.fronte}</span>
-                                {trovataSoloNellaNota(v) && (
-                                    <span className={styles.nota}>{v.nota}</span>
+                                <span className={styles.termine}>{evidenzia(v.retro)}</span>
+                                <span className={styles.descrizione}>{evidenzia(v.fronte)}</span>
+                                {v.nota !== null && trovataSoloNellaNota(v) && (
+                                    <span className={styles.nota}>{evidenzia(v.nota)}</span>
                                 )}
                                 <span className={styles.argomento}>{v.nomeArgomento}</span>
                             </a>
