@@ -4,6 +4,8 @@ Sito per prepararsi all'esame Microsoft Azure Fundamentals (AZ-900), con glossar
 
 **Online su [az900.domenicofoglia.dev](https://az900.domenicofoglia.dev)**
 
+<p> <img src="docs/home.webp" alt="Home del sito con la simulazione d'esame e il riquadro del ripasso" width="49%"> <img src="docs/ricerca.webp" alt="Ricerca nel glossario con la parola cercata evidenziata in giallo nei risultati" width="49%"> </p>
+
 L'ho costruito perché avevo bisogno di un mio strumento per poter studiare, un posto dove potermi esercitare.
 
 > Materiale di studio non ufficiale, non affiliato a Microsoft né approvato da Microsoft. Le domande sono scritte da zero a partire dalla study guide ufficiale e non provengono da domande reali d'esame.
