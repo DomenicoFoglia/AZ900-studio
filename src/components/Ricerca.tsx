@@ -19,6 +19,16 @@ export default function Ricerca({ voci }: Props) {
 
     const cercato = ricerca.trim().toLowerCase();
 
+    // La nota esiste, contiene la parola cercata, ma fronte e retro non la contengono
+    function trovataSoloNellaNota(v: Voce) {
+        return (
+            v.nota !== null &&
+            v.nota.toLowerCase().includes(cercato) &&
+            !v.fronte.toLowerCase().includes(cercato) &&
+            !v.retro.toLowerCase().includes(cercato)
+        );
+    }
+
     const risultati = cercato.length < 2 //Se e' vuoto o ci sono meno di 2 lettere nella ricerca, questa non parte
         ? []
         : voci.filter((v) =>
@@ -63,6 +73,9 @@ export default function Ricerca({ voci }: Props) {
                             <a className={styles.voce} href={`/argomenti/${v.argomento}`}>
                                 <span className={styles.termine}>{v.retro}</span>
                                 <span className={styles.descrizione}>{v.fronte}</span>
+                                {trovataSoloNellaNota(v) && (
+                                    <span className={styles.nota}>{v.nota}</span>
+                                )}
                                 <span className={styles.argomento}>{v.nomeArgomento}</span>
                             </a>
                         </li>

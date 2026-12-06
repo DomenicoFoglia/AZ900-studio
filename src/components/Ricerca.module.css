@@ -93,6 +93,14 @@
     color: var(--colore-testo-tenue);
 }
 
+.nota {
+    margin-top: 0.15rem;
+    padding-left: 0.6rem;
+    border-left: 2px solid var(--colore-bordo);
+    font-size: 0.85rem;
+    color: var(--colore-testo-tenue);
+}
+
 @media (min-width: 600px) {
     .risultati {
         padding: 0 1.5rem;
@@ -117,5 +125,10 @@
     .descrizione {
         grid-column: 1 / -1;
         grid-row: 2;
+    }
+
+    .nota {
+        grid-column: 1 / -1;
+        grid-row: 3;
     }
 }
