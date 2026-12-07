@@ -8,7 +8,7 @@ const idArgomenti = new Set(argomentiJson.map((argomento) => argomento.id));
 
 //se reference() punta ad un argomento che non esiste, Astro produce al massimo un avviso e non un errore
 //Uscira' con codice 0 e per GitHub Actions andra' bene. Per ovviare a cio' usiamo refine().
-//refine(): se l'argomento non esiste, Zod ci da errore e la build fallisce, e quindi avremo un codice 
+//Con refine() se l'argomento non esiste, Zod ci da errore e la build fallisce, e quindi avremo un codice 
 //diverso da 0 e la pipeline si interrompe.
 const riferimentoArgomento = reference('argomenti').refine(
     (rif) => idArgomenti.has(rif.id),
